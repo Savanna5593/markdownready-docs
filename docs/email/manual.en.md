@@ -1,0 +1,321 @@
+---
+title: MarkdownReady-Email User Manual
+---
+
+# MarkdownReady-Email User Manual
+
+**Convert Outlook and Thunderbird mail into AI-ready Markdown on Windows**
+
+<small>Version: v3.5.2 ・ Updated: 2026-12-09<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+
+## 1. Introduction
+
+MarkdownReady-Email batch-converts Outlook (`.pst` / `.ost` / `.msg`) and Thunderbird (`.mbox` / `.eml`) mail into Markdown (`.md`) files and attachments that ChatGPT, Claude, NotebookLM, Obsidian and similar tools read well.
+
+- **Fully offline**: conversion, cleanup and anonymization all run on your PC. The app makes no network connections at all.
+- **Your mail files are never modified**: they are opened read-only, and their SHA-256 hash is compared before and after conversion to confirm that nothing changed.
+- **Cleaned up for AI**: HTML styling, duplicate reply quotes, repeated signatures and disclaimers, and long Safe Links URLs are removed, so the same token budget holds more of your history.
+- **Cloud AI Safe mode**: names, companies, email addresses, phone numbers, bank numbers, passwords and more are replaced with consistent pseudonyms such as `[PERSON_01]`, using a bundled offline AI model and rules.
+
+### Requirements
+
+| Item | Details |
+|---|---|
+| OS | Windows 11 (64-bit) |
+| Not needed | Python, Java or Outlook do not have to be installed |
+| Distribution | Portable ZIP (no installer) |
+| Not supported | Windows Server, ARM64, macOS, Linux (Windows 10 is untested) |
+
+### Full version and Trial
+
+| Edition | Details |
+|---|---|
+| Full version | All features, no message limit |
+| Trial | Same features as the full version, but converts only the first 30 messages (the folder tree and message counts of the whole archive are still read). No expiry |
+
+## 2. Getting started
+
+### Extract and start
+
+1. Right-click the downloaded ZIP → **Extract All**, and extract it anywhere you like. Do not run the app from inside the ZIP.
+2. Double-click `MarkdownReady-Email.exe` in the extracted folder.
+3. If Windows shows "Windows protected your PC" the first time, choose **More info** → **Run anyway**. This appears because the app is not code-signed.
+
+### Before you convert
+
+!!! info
+
+    Back up your original mail files before converting. The app opens them read-only, but keep a copy of important data just in case.
+
+
+- **Close Outlook completely** before converting `.pst` / `.ost` files. If Outlook (`OUTLOOK.EXE`) is running, the app stops for safety.
+- Choose a short path on a local SSD / HDD as the output folder (for example `C:\MailOut`). Writing directly to NAS / UNC paths or OneDrive-synced folders is not recommended. Locations that cannot be written are detected before the conversion starts.
+- Password-protected or encrypted PST files and repairing badly damaged PST files are not supported.
+
+### Folder contents
+
+| File | Description |
+|---|---|
+| `MarkdownReady-Email.exe` | The app (graphical interface) |
+| `MarkdownReady-Email-CLI.exe` | Command-line edition (automation, batch jobs) |
+| `_internal` folder | Parts of the app. Do not delete or move it |
+| `START_HERE.txt`, `QUICK_START.md`, `SETTINGS_GUIDE.md`, etc. | Quick guides, settings guide, known limitations, troubleshooting |
+| `LICENSE_TERMS.md` | License terms |
+| `LICENSES`, `THIRD_PARTY_NOTICES.*`, `SOURCE` | Third-party license texts and the corresponding source code of the LGPL library |
+| `SHA256SUMS.txt`, `sbom.cdx.json`, `BUILD_INFO.txt` | Hash list of all bundled files, software bill of materials (SBOM), build information |
+| `Collect-Diagnostics.bat` | Collects diagnostic information for support |
+
+## 3. The main window
+
+| Area | Description |
+|---|---|
+| Input | Mail files or folders to convert. Drag & drop them onto the window or use the browse button. You can also drag messages straight from Outlook or Thunderbird |
+| Output folder | Where the Markdown files are saved |
+| Output mode & split size | How messages are grouped and the maximum size of one file |
+| Masking switch | Turns anonymization of personal and secret data on or off, and chooses **Replace** (pseudonyms) or **Redact** (blacked out, cannot be restored) |
+| Start conversion automatically on drop | ON (default): dropping starts conversion at once. OFF: items are only added to the input list; press **Start conversion** to convert them together |
+| Parallel workers (`-` / `+`) | Number of merge/cleanup jobs that run at the same time after conversion. Can be changed while running |
+| Log (ON / OFF) | Shows or hides the log panel at the bottom. The log is always in English |
+| Start conversion | Starts converting |
+| Conversion settings (`F1` opens the settings guide) | Opens the detailed settings |
+
+The interface is available in 24 languages, with Dark and Light color themes.
+
+## 4. Basic use
+
+1. **Choose the input**: drop a `.pst` / `.ost` / `.mbox` / `.msg` / `.eml` file or a folder onto the window.
+2. **Choose the output folder**: for example `C:\Users\<name>\Documents\Mail_MD`.
+3. **Choose the output mode** (see "5. Output modes"). If unsure, keep the default **Monthly + Individual**.
+4. **Choose the split size**: the default is 2 MiB. Pick a size that fits the upload limit of your AI service.
+5. Press **Start conversion**.
+
+### While converting
+
+- **Pause**: pauses processing; **Resume** continues from there.
+- **Finish here**: stops after the current message, then writes the merged files and reports for what has been converted so far.
+- **Cancel**: stops safely. A checkpoint is saved, so running again with the same output folder continues where it stopped.
+
+### Resuming after an interruption
+
+If the conversion is cancelled or the PC shuts down, unfinished temporary files (`.partial`) are removed automatically, and completed files are recorded together with their hashes. Later, press **Start conversion** again with the **same output folder**: completed messages are skipped and the conversion continues.
+
+## 5. Output modes and splitting
+
+| Mode | Output | Best for |
+|---|---|---|
+| Monthly + Individual (`both`, default) | Monthly files and one file per message | Feeding AI and keeping per-message records at the same time |
+| Monthly (`monthly`) | One Markdown file per month | NotebookLM / ChatGPT / Copilot |
+| Threads (`threads`) | One Markdown file per conversation | Following a case or inquiry from start to finish |
+| Individual (`individual`) | One file per message | Managing messages one by one in Obsidian |
+| Combined (`combined`) | Everything in one file in date order (`Combined_YYYYMMDD_HHMMSS.md`) | Small to medium mailboxes |
+
+- **Split size**: 1 / 2 (default) / 3 / 5 / 10 / 20 MiB, no split, or custom. Files over the limit are split at message boundaries into `_part001`, `_part002`, … A single message that is larger than the limit is never cut.
+- MiB (1 MiB = 1,048,576 bytes) is used because Windows Explorer uses the same unit, which makes it easier to stay under the upload limits of AI services.
+- **Threads that span months** (monthly output): split by month (default) / keep in the starting month / keep in the last month.
+- **Skip duplicate messages** (default ON): identical messages are written only once. When several archives are converted together, duplicates across archives are skipped too.
+
+## 6. Conversion settings
+
+The **Conversion settings** window has three tabs (**Output & Split**, **Cleanup & Format**, and **Secret Detection**). Each item is also explained in the in-app **? Settings guide** (`F1`).
+
+### Tab 1: Output & split
+
+Output mode, also writing per-thread files (with `both`), split size, duplicate skipping, threads that span months, and **Also save the original HTML** (default OFF).
+
+When original HTML is ON, an `_original.html` file that shows the original layout in a browser is saved for each message in the same `…_files` folder as the attachments, and a `[View original HTML]` link is added at the top of the Markdown. Scripts and forms are removed, and images on external servers are not loaded, to prevent read tracking.
+
+### Tab 2: Quotes, signatures & format
+
+| Item | Details |
+|---|---|
+| Duplicate quote cleanup | Only quotes whose original message is present in the same conversion and verified to match are removed. Full-width `＞` multi-level quotes are supported as well as `>`. Quotes whose original is not found are kept to avoid losing information; only the leading quote marks are removed to make them easier to read |
+| Signatures | Keep / Remove duplicates (keep the first one per sender) / Remove all. Paragraphs with technical information such as case numbers, IP addresses, paths or error logs are kept |
+| Disclaimers | Keep / Remove duplicates / Remove all for boilerplate such as external-mail warnings, `CONFIDENTIALITY NOTICE` and unsubscribe footers |
+| Link normalization | Simplifies `mailto:` links, restores Microsoft Safe Links to the original URL and removes tracking parameters such as `utm_*` and `fbclid` (automatic) |
+
+### Tab 3: Secret detection
+
+Passwords, API keys, access tokens, PEM private keys and similar secrets are detected on your PC.
+
+| Mode | Effect on the text |
+|---|---|
+| `OFF` | No detection |
+| `WARN` (default) | Text is kept; findings are recorded in the reports |
+| `REDACT` | Replaced with `[REDACTED]` |
+| `REMOVE` | The line is deleted |
+
+With **Record in log (values are never written)** ON, the location of each finding (file name, subject, line number, type, hash) is recorded in `_reports`. The secret values themselves are never saved.
+
+This tab also holds the **Cloud AI Safe mode** settings (see "7. Cloud AI Safe mode").
+
+### Execution, resume policies & external config files (CLI / Config)
+
+In the GUI, safe defaults (manifest resume ON, SHA-256 verification ON, incremental PST updates) apply automatically. To customize execution or resume policies, use an external config file (YAML / JSON / TOML) or `MarkdownReady-Email-CLI.exe` options.
+
+| Item | Details |
+|---|---|
+| Dry-run | Writes no `.md` files; only checks counts, character encodings and secret detection and writes logs (CLI `--dry-run` / `inspect`) |
+| Back up the source (`.bak`) before processing | Saves a copy of the input in `_reports/backups/` first |
+| External config file | Loads shared settings from YAML / JSON / TOML (CLI `--config`) |
+| Resume with manifest/checkpoints (default ON) | Running again with the same output folder continues where it stopped |
+| Retry failed messages only | Processes only the messages that failed last time |
+| Verify existing output with SHA-256 (default ON) | Checks existing files for damage when resuming and rebuilds only damaged ones |
+| Existing output | `resume` (default) / `verify_reuse` / `new_output_set` / `restart` / `abort` |
+| Same message in several folders | `merge` (default) / `merge_keep_folders` / `keep_separate` |
+| When settings changed | `new_output_set` (default) / `restart` / `resume_append_mixed_warn` / `cancel` |
+| When the PST was updated | `incremental` (default, converts only new messages) / `new_output_set` / `restart` / `cancel` |
+| TNEF encoding diagnostics | For investigating garbled `winmail.dat` or Japanese mail (default OFF). Message bodies are not saved |
+
+## 7. Cloud AI Safe mode
+
+A mode for mail you will upload to a cloud AI such as ChatGPT, Copilot or NotebookLM. It anonymizes personal data as well as secrets. Turn it on in **Conversion settings → Secret detection → Enable Cloud AI Safe mode**. Secret detection then switches to `REDACT` and signatures and disclaimers to "Remove all".
+
+| Target | Example |
+|---|---|
+| Passwords, API keys, tokens | `[REDACTED_PASSWORD]`, `[REDACTED_API_KEY]`, … |
+| Email addresses, phone numbers, postal codes, addresses | `[EMAIL_01]`, `[PHONE_01]`, `[POSTAL_01]`, `[ADDRESS_01]` |
+| Person and company names (headers, signatures, body) | `[PERSON_01]`, `[ORG_01]` (the same person keeps the same number in every message) |
+| Credit cards, Japanese My Number, bank accounts | `[CREDIT_CARD_01]`, … |
+| Internal IP addresses, local paths | `[IP_01]`, `[LOCAL_PATH_01]` |
+| Message-ID / thread ID | A hash ID from which the original cannot be guessed |
+
+- Because the same person or company always gets the same pseudonym, the AI can still follow who asked whom to do what.
+- No table linking pseudonyms to real names is saved. To keep numbers consistent when you convert again into the same output folder, `_reports\.pseudonym_vault.sqlite` stores **only salted HMAC-SHA256 hashes**.
+- Honorifics, technical terms (Windows / AWS / Teams, …), code blocks and URLs are kept.
+
+### Main settings
+
+| Item | Default | Details |
+|---|---|---|
+| AI named-entity detection (local NER) | ON | Detects person, company and place names in the text with the bundled AI model. When OFF, only rules and dictionaries are used |
+| Do not export uninspected attachments | ON | PDF, Office and image contents cannot be inspected, so they are not exported |
+| Also anonymize internal IP addresses and local paths | ON | Turn OFF only when technical analysis needs them |
+| Also output To / CC / folder names / attachment names | OFF | When OFF, each message heading shows only subject, date and the sender's pseudonym |
+| Custom dictionary | — | Words to always anonymize (denylist), words to keep (allowlist) and regular expressions, in YAML / JSON |
+
+```yaml
+denylist:
+  - Project Phoenix
+  - ORG:Arktech
+allowlist:
+  - Salesforce
+regexes:
+  - pattern: "CASE-\\d{6}"
+    category: CASE_ID
+```
+
+### Upload Readiness Gate
+
+After conversion, the output folder is inspected again. The result is saved to `_reports\cloud_ai_readiness_report.md` (and `.json`) and shown as a badge on the completion screen. The report records only line numbers and types, never the detected values.
+
+| Result | Meaning |
+|---|---|
+| ✅ `READY` | No remaining secrets or personal data were found |
+| ⚠ `REVIEW_REQUIRED` | Uninspected attachments, remaining email addresses, or AI detection unavailable. Read the report |
+| ⛔ `BLOCKED` | Remaining passwords or card numbers, secrets in file or folder names, or insufficient settings |
+
+!!! warning
+
+    The result is an aid based on automatic detection. The final decision to upload is yours. Never upload `_reports`, `_state`, `conversion_manifest.json` or attachment folders.
+
+
+Attachments are saved separately in `<output name>_attachments_local`, outside the upload folder.
+
+## 8. Output files
+
+| Name | Contents |
+|---|---|
+| `*.md` | Converted Markdown (monthly, per thread, per message or combined, depending on the mode) |
+| `…_files` folders | Attachments and, when enabled, `_original.html` |
+| `_reports/conversion_summary.txt` | Totals: input, converted, skipped on resume, duplicates skipped, excluded, failed, reconciliation (`unexplained_diff`) and confirmation that the source hash did not change |
+| `_reports/messages.csv`, `issues_only.csv`, `failed_items.csv` | Result and error reason for each message |
+| `_reports/item_audit.jsonl` | Audit record for each message |
+| `_reports/cloud_ai_readiness_report.md` | Upload Readiness Gate result (Cloud AI Safe mode) |
+| `conversion_manifest.json` | Record used for resuming |
+
+!!! tip
+
+    When `unexplained_diff` in `conversion_summary.txt` is `0`, every input message is accounted for as converted, skipped, excluded or failed.
+
+
+## 9. Command line (CLI)
+
+`MarkdownReady-Email-CLI.exe` can be used from PowerShell or Command Prompt.
+
+```powershell
+# Inspect an archive (no files are written)
+.\MarkdownReady-Email-CLI.exe inspect --pst "C:\Mail\archive.pst" --report-dir "C:\Out\_inspect"
+
+# Convert (resumes automatically after an interruption)
+.\MarkdownReady-Email-CLI.exe convert --pst "C:\Mail\archive.pst" --output-dir "C:\Out" --mode both
+
+# Convert in Cloud AI Safe mode
+.\MarkdownReady-Email-CLI.exe convert --input mail.pst --output out --profile CLOUD_AI_SAFE
+
+# Anonymize an existing Markdown file
+.\MarkdownReady-Email-CLI.exe clean-md --input notes.md --output safe\notes.md --profile CLOUD_AI_SAFE
+
+# Diagnostics ZIP for support (contains no message bodies or attachments)
+.\MarkdownReady-Email-CLI.exe diagnostics --zip "C:\Out\diagnostics.zip"
+```
+
+| Option | Details |
+|---|---|
+| `--profile CLOUD_AI_SAFE` | Cloud AI Safe mode |
+| `--mask-pii` / `--no-mask-pii` | Turn anonymization of personal data on / off |
+| `--ner-mode auto\|on\|off` | AI named-entity detection. With `on`, the result is `BLOCKED` if the model cannot be used |
+| `--full-headers` | Output detailed headings (To, CC, …) even when anonymizing |
+| `--custom-dict PATH` | Custom dictionary |
+| `--readiness-gate` / `--no-readiness-gate` | Run / skip the Upload Readiness Gate |
+| `--html-archive` / `--no-html-archive` | Save the original HTML |
+
+When the gate result is `BLOCKED`, the CLI returns exit code `3` even if the conversion itself succeeded. Add `--help` to any command to see all options.
+
+## 10. FAQ & troubleshooting
+
+#### The PST cannot be opened or is locked
+
+Close Outlook completely and try again. Also check in Task Manager that `OUTLOOK.EXE` is not still running.
+
+#### Running again with the same output folder converts nothing
+
+Completed messages are skipped (the conversion resumes). To start over, choose a different output folder or set the existing-output policy to `restart` via the CLI or config file.
+
+#### A SmartScreen warning appears
+
+The app is not code-signed. Start it with **More info → Run anyway**. To make sure the file was not altered, compare the ZIP's hash with the SHA-256 shown on the download page:
+
+```powershell
+Get-FileHash .\MarkdownReady-Email-v3.5.2-portable.zip -Algorithm SHA256
+```
+
+#### The gate says REVIEW_REQUIRED
+
+Read the reason in `_reports\cloud_ai_readiness_report.md`. When attachments are exported, their contents cannot be inspected, so the result is always `REVIEW_REQUIRED`.
+
+#### Japanese text is garbled
+
+Enable TNEF encoding diagnostics via the CLI or external config file, convert again, and inspect `_reports/tnef_decode_diagnostic.*`. To send information to support, create a diagnostics ZIP with the CLI `diagnostics` command (or `Collect-Diagnostics.bat`); it contains no message bodies or attachments.
+
+## 11. Where data is stored / uninstall
+
+| What | Where |
+|---|---|
+| App settings | `%LOCALAPPDATA%\MarkdownReady-Email\settings.json` |
+| Temporary files | `%LOCALAPPDATA%\MarkdownReady-Email\temp\sessions\` (working files, removed when no longer needed) |
+| App logs | `%LOCALAPPDATA%\PST-to-Markdown\logs\` |
+| Allow-list diagnostics | `%LOCALAPPDATA%\MailToMarkdownConverter\diagnostics\` |
+| Converted files and reports | The output folder you chose |
+
+### Uninstall
+
+1. Delete the extracted folder.
+2. To remove settings and logs as well, delete `%LOCALAPPDATA%\MarkdownReady-Email`, `%LOCALAPPDATA%\PST-to-Markdown`, and `%LOCALAPPDATA%\MailToMarkdownConverter`.
+
+Converted Markdown files and output folders are not deleted. The app writes nothing to the registry.
+
+## 12. License & support
+
+- See the bundled `LICENSE_TERMS.md` for the terms of use. Redistribution and resale are prohibited.
+- Licenses of bundled third-party software are in the bundled license files and in the Technical Whitepaper.
+- Support covers reproducible bug reports. Reply to your purchase receipt email.

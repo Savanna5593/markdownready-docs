@@ -1,0 +1,94 @@
+site_name: MarkdownReady ドキュメント
+site_url: https://savanna5593.github.io/markdownready-docs/
+site_description: MarkdownReady シリーズ（Doc / Email / Media / Archive）のユーザーマニュアルと技術ホワイトペーパー
+repo_url: https://github.com/Savanna5593/markdownready-docs
+repo_name: markdownready-docs
+edit_uri: ""
+copyright: © Savanna — MarkdownReady series
+
+theme:
+  name: material
+  language: ja
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: ダークモード
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: ライトモード
+  icon:
+    logo: material/language-markdown
+
+plugins:
+  - search:
+      lang:
+        - ja
+        - en
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: ja
+          default: true
+          name: 日本語
+          build: true
+        - locale: en
+          name: English
+          build: true
+          site_name: MarkdownReady Documentation
+          nav_translations:
+            ホーム: Home
+            ユーザーマニュアル: User Manual
+            技術ホワイトペーパー: Technical Whitepaper
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - ホーム: index.md
+  - Doc:
+      - ユーザーマニュアル: doc/manual.md
+      - 技術ホワイトペーパー: doc/whitepaper.md
+  - Email:
+      - ユーザーマニュアル: email/manual.md
+      - 技術ホワイトペーパー: email/whitepaper.md
+  - Media:
+      - ユーザーマニュアル: media/manual.md
+      - 技術ホワイトペーパー: media/whitepaper.md
+  - Archive:
+      - ユーザーマニュアル: archive/manual.md
+      - 技術ホワイトペーパー: archive/whitepaper.md
