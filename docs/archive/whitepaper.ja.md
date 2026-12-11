@@ -131,7 +131,7 @@ MarkdownReady-Archive v1.0.0.0 (CPython 3.13.15 / PySide6 6.12.1 / Win x64)
 
 ## 7. ビルド・パッケージング・改ざん検証
 
-- **ビルド手順**：`python build_portable.py`（PyInstaller OneDir `dist/MarkdownReady-Archive/`）→ `python tools/package_booth.py`（ポータブル ZIP 約 24.3 MB・144 ファイル＋`.sha256`）および `python tools/build_msix.py`（Windows SDK `makepri`/`makeappx` による Store 用 MSIX 約 26.9 MB・204 ファイル＋`.sha256`）。
+- **ビルド手順**：`python build_portable.py`（PyInstaller OneDir `dist/MarkdownReady-Archive/`）→ `python tools/package_booth.py`（ポータブル ZIP 約 27.9 MB・175 ファイル＋`.sha256`）および `python tools/build_msix.py`（Windows SDK `makepri`/`makeappx` による Store 用 MSIX 約 29.2 MB・231 ファイル＋`.sha256`）。
 - **コード署名**：ポータブル ZIP 版 EXE は現時点で **未署名** のため初回 SmartScreen 警告が表示されます（配布ページの SHA-256 と照合可能）。Microsoft Store MSIX 版は Partner Center 提出後に Microsoft により署名されます。
 - **`OpenVOS_Local_Extractor` について**：リポジトリ内に存在する `OpenVOS_Local_Extractor/` は初期の独立試作版（v0.5、上限 128 MiB）であり配布物には含まれません。本製品では強化版（上限 512 MiB、Intel ISA-L 高速化、ネスト ZIP 再帰スキャン対応）が `core/openvos.py` として正式統合されています。
 

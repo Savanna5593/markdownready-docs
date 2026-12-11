@@ -131,7 +131,7 @@ All components verified directly from build manifests (`PYZ-00.toc` / `COLLECT-0
 
 ## 7. Build, Packaging, and Integrity Verification
 
-- **Build pipeline**: `python build_portable.py` (PyInstaller OneDir `dist/MarkdownReady-Archive/`) → `python tools/package_booth.py` (Portable ZIP ~24.3 MB, 144 entries + `.sha256`) and `python tools/build_msix.py` (Windows SDK `makepri`/`makeappx` Store MSIX ~26.9 MB, 204 entries + `.sha256`).
+- **Build pipeline**: `python build_portable.py` (PyInstaller OneDir `dist/MarkdownReady-Archive/`) → `python tools/package_booth.py` (Portable ZIP ~27.9 MB, 175 entries + `.sha256`) and `python tools/build_msix.py` (Windows SDK `makepri`/`makeappx` Store MSIX ~29.2 MB, 231 entries + `.sha256`).
 - **Code signing**: Portable ZIP executables are currently **unsigned** (SmartScreen warns on first launch; verify integrity against the published SHA-256 hash). Microsoft Store MSIX packages are signed by Microsoft upon Store publication.
 - **Note on `OpenVOS_Local_Extractor`**: The legacy v0.5 prototype folder in the repository (128 MiB limit) is not part of release builds; its enhanced successor (512 MiB limit, Intel ISA-L acceleration, nested ZIP scanning) is fully integrated in `core/openvos.py`.
 
