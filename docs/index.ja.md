@@ -19,7 +19,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     PDF・Office・メール・ZIP・画像を完全ローカルで AI / RAG 向け Markdown へ一括変換
 
-    [ユーザーマニュアル](doc/manual.md) ・ [技術ホワイトペーパー](doc/whitepaper.md) ・ [BOOTH](https://savanna5593.booth.pm/items/8934667)
+    [ユーザーマニュアル](doc/manual.md) ・ [技術ホワイトペーパー](doc/whitepaper.md) ・ [Gumroad で購入](https://harbortide.gumroad.com/l/markdownready-doc) ・ [無料版（BOOTH）](https://savanna5593.booth.pm/items/9037877)
 
 -   :material-email-multiple: **MarkdownReady-Email** <small>v3.5.2</small>
 
@@ -27,7 +27,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     Outlook（PST / OST / MSG）・Thunderbird（MBOX / EML）のメールを AI 向け Markdown に変換
 
-    [ユーザーマニュアル](email/manual.md) ・ [技術ホワイトペーパー](email/whitepaper.md) ・ [BOOTH](https://savanna5593.booth.pm/items/8940326)
+    [ユーザーマニュアル](email/manual.md) ・ [技術ホワイトペーパー](email/whitepaper.md) ・ [Gumroad で購入](https://harbortide.gumroad.com/l/markdownready-email) ・ [無料体験版（BOOTH）](https://savanna5593.booth.pm/items/8940194)
 
 -   :material-movie-open: **MarkdownReady-Media** <small>v1.6.1</small>
 
@@ -35,7 +35,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     動画・音声をローカルで文字起こし・スライド抽出・AI 要約し、Markdown と HTML ビューアへ変換
 
-    [ユーザーマニュアル](media/manual.md) ・ [技術ホワイトペーパー](media/whitepaper.md) ・ [BOOTH](https://savanna5593.booth.pm/items/9194549)
+    [ユーザーマニュアル](media/manual.md) ・ [技術ホワイトペーパー](media/whitepaper.md) ・ [Gumroad で購入](https://harbortide.gumroad.com/l/markdownready-media)
 
 -   :material-archive: **MarkdownReady-Archive** <small>v1.0.0</small>
 
@@ -43,7 +43,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     圧縮アーカイブを解凍せずに閲覧・検索・切り出し・機密マスクし、AI 向け Markdown へ抽出
 
-    [ユーザーマニュアル](archive/manual.md) ・ [技術ホワイトペーパー](archive/whitepaper.md) ・ [BOOTH](https://savanna5593.booth.pm/items/9340953)
+    [ユーザーマニュアル](archive/manual.md) ・ [技術ホワイトペーパー](archive/whitepaper.md) ・ [Gumroad で購入](https://harbortide.gumroad.com/l/markdownready-archive)
 
 </div>
 
@@ -51,4 +51,4 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     同じ内容の PDF（日本語・英語）を、各製品の ZIP 内 `docs` フォルダーに同梱しています。
 
-お問い合わせは、各商品ページの BOOTH メッセージ機能からお送りください。
+お問い合わせは、Gumroad の購入完了メールへの返信、または Gumroad 商品ページの問い合わせ機能からお送りください（BOOTH の無料版・体験版は BOOTH メッセージから）。

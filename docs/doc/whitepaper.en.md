@@ -162,3 +162,11 @@ Runtime and bundled third-party components verified from `_internal/` and `pdf_t
 | **Approximate token counts** | Lightweight offline formula (`CJK*1.15 + non_CJK_words*1.3`) instead of bundling model-specific tokenizers | Typically within a few percent to ~10% of actual tokenizer counts; labeled as estimates in UI |
 | **Windows OCR dependency** | Requires matching Windows OCR language packs installed in OS | Handwriting and severely degraded scans remain bounded by OS OCR engine capability |
 | **Out-of-scope formats** | Bulk PST mailboxes, video/audio transcription, and huge unpacked server log archives | Handled by sister apps **MarkdownReady-Email**, **MarkdownReady-Media**, and **MarkdownReady-Archive** |
+
+## Appendix: License activation (Gumroad ZIP edition only)
+
+- The ZIP edition sold on Gumroad asks for its license key on first launch. One key can be used on up to 2 PCs (a suite/bundle key is counted per PC: activating several apps on the same PC counts as one).
+- The app goes online only to activate and to re-check the license about every 30 days. It calls `https://api.gumroad.com/v2/licenses/verify` and sends only the license key, the product ID and whether to count this PC — never your files, their content, file names or usage data.
+- If the re-check cannot connect, the app keeps working. A refunded or revoked key stops working from the next launch after the re-check detects it.
+- The activation record (license key, hashed PC ID and a tamper-detection signature) is stored in `%LOCALAPPDATA%\MarkdownReady\Licenses\`. Copying the app folder to another PC does not carry the activation over.
+- The Microsoft Store, Trial and Free editions never perform this activation or any related network access.

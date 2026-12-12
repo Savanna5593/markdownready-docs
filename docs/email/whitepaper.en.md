@@ -187,3 +187,11 @@ Shipping in `one-directory` layout keeps `_internal/pypff.cp313-win_amd64.pyd` i
 | **Automated anonymization limits** | Best-effort 4-layer + local NER detection (e.g., standalone uncontextualized abbreviations may be missed) | Always review the Upload Readiness Gate report before sharing externally |
 | **NAS / OneDrive targets** | Direct output to network shares or cloud-synced folders is discouraged (auto-warned) | Output to a local SSD/HDD first to avoid SQLite lock errors or unintended sync |
 | **Two-stage knowledge distillation** | Scope is intentionally focused on faithful, auditable extraction | Feed the 2 MiB Markdown parts into an LLM for second-stage synthesis (decision logs, FAQs) |
+
+## Appendix: License activation (Gumroad ZIP edition only)
+
+- The ZIP edition sold on Gumroad asks for its license key on first launch. One key can be used on up to 2 PCs (a suite/bundle key is counted per PC: activating several apps on the same PC counts as one).
+- The app goes online only to activate and to re-check the license about every 30 days. It calls `https://api.gumroad.com/v2/licenses/verify` and sends only the license key, the product ID and whether to count this PC — never your files, their content, file names or usage data.
+- If the re-check cannot connect, the app keeps working. A refunded or revoked key stops working from the next launch after the re-check detects it.
+- The activation record (license key, hashed PC ID and a tamper-detection signature) is stored in `%LOCALAPPDATA%\MarkdownReady\Licenses\`. Copying the app folder to another PC does not carry the activation over.
+- The Microsoft Store, Trial and Free editions never perform this activation or any related network access.

@@ -148,3 +148,11 @@ All components verified directly from build manifests (`PYZ-00.toc` / `COLLECT-0
 | **Masking limits** | Deterministic rules, lexicon, and entropy only (no AI/LLM) | Unlabeled names or non-suffixed company names may be missed; use Dry-run Preview, Custom Dictionary, and Allowlist |
 | **Keep-original mode** | Original-format files remain unmasked even when masking is ON | Always share only the masked `.md` files with cloud AI or external vendors |
 | **General Zip-Bomb caps** | OpenVOS enforces entry-count and decompression-ratio guards; general ZIP/TAR extraction has no total-output cap | Ensure sufficient free disk space when extracting untrusted high-ratio archives |
+
+## Appendix: License activation (Gumroad ZIP edition only)
+
+- The ZIP edition sold on Gumroad asks for its license key on first launch. One key can be used on up to 2 PCs (a suite/bundle key is counted per PC: activating several apps on the same PC counts as one).
+- The app goes online only to activate and to re-check the license about every 30 days. It calls `https://api.gumroad.com/v2/licenses/verify` and sends only the license key, the product ID and whether to count this PC — never your files, their content, file names or usage data.
+- If the re-check cannot connect, the app keeps working. A refunded or revoked key stops working from the next launch after the re-check detects it.
+- The activation record (license key, hashed PC ID and a tamper-detection signature) is stored in `%LOCALAPPDATA%\MarkdownReady\Licenses\`. Copying the app folder to another PC does not carry the activation over.
+- The Microsoft Store, Trial and Free editions never perform this activation or any related network access.

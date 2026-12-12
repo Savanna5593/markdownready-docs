@@ -198,3 +198,11 @@ Full license texts are bundled in `THIRD_PARTY_LICENSES.txt` and `licenses\` (`C
 | **Package footprint** | ~454 MB ZIP (~860 MB extracted) | Deliberate trade-off for zero prerequisites, offline-out-of-the-box models, and LGPL-replaceable FFmpeg binaries |
 | **Local LLM quality vs. RAM** | Recommended 4B GGUF uses up to ~6 GB RAM during inference | 16 GB RAM recommended; optional cloud AI with Safe Mode is available for higher-complexity summaries |
 | **No URL downloading** | Does not bundle `yt-dlp` or download online streams | Keeps the app strictly local-file-only for copyright compliance and offline predictability |
+
+## Appendix: License activation (Gumroad ZIP edition only)
+
+- The ZIP edition sold on Gumroad asks for its license key on first launch. One key can be used on up to 2 PCs (a suite/bundle key is counted per PC: activating several apps on the same PC counts as one).
+- The app goes online only to activate and to re-check the license about every 30 days. It calls `https://api.gumroad.com/v2/licenses/verify` and sends only the license key, the product ID and whether to count this PC — never your files, their content, file names or usage data.
+- If the re-check cannot connect, the app keeps working. A refunded or revoked key stops working from the next launch after the re-check detects it.
+- The activation record (license key, hashed PC ID and a tamper-detection signature) is stored in `%LOCALAPPDATA%\MarkdownReady\Licenses\`. Copying the app folder to another PC does not carry the activation over.
+- The Microsoft Store, Trial and Free editions never perform this activation or any related network access.
