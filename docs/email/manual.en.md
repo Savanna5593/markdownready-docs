@@ -6,7 +6,7 @@ title: MarkdownReady-Email User Manual
 
 **Convert Outlook and Thunderbird mail into AI-ready Markdown on Windows**
 
-<small>Version: v3.5.2 ・ Updated: 2026-12-09<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v3.5.3 ・ Updated: 2026-12-13<br>A PDF edition ships in the docs folder of the product ZIP.</small>
 
 ## 1. Introduction
 
@@ -206,13 +206,42 @@ regexes:
 
 ### Upload Readiness Gate
 
-After conversion, the output folder is inspected again. The result is saved to `_reports\cloud_ai_readiness_report.md` (and `.json`) and shown as a badge on the completion screen. The report records only line numbers and types, never the detected values.
+After conversion, the files written by this run are inspected again. The result is saved to `_reports\cloud_ai_readiness_report.md` (and `.json`) and shown as a badge on the completion screen. The report records the file, line, type and the line's context; detected values in the context are replaced by their type, such as `«PASSWORD»`, and are never written.
 
 | Result | Meaning |
 |---|---|
 | ✅ `READY` | No remaining secrets or personal data were found |
 | ⚠ `REVIEW_REQUIRED` | Uninspected attachments, remaining email addresses, or AI detection unavailable. Read the report |
-| ⛔ `BLOCKED` | Remaining passwords or card numbers, secrets in file or folder names, or insufficient settings |
+| ⛔ `BLOCKED` | Remaining passwords or card numbers, secrets in file or folder names, insufficient settings, or older unmasked output in the same folder |
+
+#### What is checked
+
+- The gate checks the files written by this run. Earlier output left in other folders of the same output location is not counted.
+- If older **unmasked** output (for example monthly files converted without Cloud AI Safe mode) sits in the **same folder** as this run's files, the result is ⛔ with the reason "its folder also holds older unmasked output", because uploading that folder would leak it. Upload only this run's files, or convert into an empty output folder.
+
+#### Findings window
+
+When there are findings, a **Findings** window opens after you close the completion screen.
+
+| Column | Content |
+|---|---|
+| State | ⛔ Block / ⚠ Review / OK (reviewed) |
+| File, Line | Where it was found. File names that themselves contain personal data are withheld |
+| Category | `EMAIL`, `PHONE`, `PASSWORD`, … |
+| Context | The surrounding text, with detected values shown as `«CATEGORY»` |
+
+- Double-click a row (or **Open file**) to open the file. If VS Code is installed, it jumps to the line.
+- **Open report** opens `cloud_ai_readiness_report.md`.
+
+#### Marking findings as OK
+
+If you check a finding and it is harmless (for example a published main phone number), select it and click **Mark selected as OK**. The check runs again without it.
+
+- The file is not changed (nothing is masked), and future conversions still mask as before.
+- Decisions are saved to `_reports\cloud_ai_readiness_review.json` as hashes plus the file's timestamp and size; no values or file names are stored.
+- If the file changes later, the decision no longer applies.
+- Selecting high-risk findings (passwords, card numbers, …) shows a warning before recording.
+- Original HTML pages (`_original.html`) and older unmasked files in the same folder cannot be marked OK; move them out of the folder.
 
 !!! warning
 
@@ -286,12 +315,16 @@ Completed messages are skipped (the conversion resumes). To start over, choose a
 The app is not code-signed. Start it with **More info → Run anyway**. To make sure the file was not altered, compare the ZIP's hash with the SHA-256 shown on the download page:
 
 ```powershell
-Get-FileHash .\MarkdownReady-Email-v3.5.2-portable.zip -Algorithm SHA256
+Get-FileHash .\MarkdownReady-Email-v3.5.3-portable.zip -Algorithm SHA256
 ```
 
 #### The gate says REVIEW_REQUIRED
 
-Read the reason in `_reports\cloud_ai_readiness_report.md`. When attachments are exported, their contents cannot be inspected, so the result is always `REVIEW_REQUIRED`.
+Read the reason and location in `_reports\cloud_ai_readiness_report.md` or the Findings window. When attachments are exported, their contents cannot be inspected, so the result is always `REVIEW_REQUIRED`. Findings you have checked and found harmless can be marked OK.
+
+#### The gate says BLOCKED although masking was on
+
+If the reason is "its folder also holds older unmasked output", this run's output is masked correctly. Files from an earlier conversion without Cloud AI Safe mode are still in the same folder. Convert into an empty output folder, or upload only this run's files.
 
 #### Japanese text is garbled
 
