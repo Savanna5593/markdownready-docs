@@ -17,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SRC = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parent / "_DOCS" / "src"
 OUT = HERE / "docs"
-APPS = ("doc", "email", "media", "archive")
+APPS = ("doc", "email", "media", "archive", "mask")
 KINDS = ("manual", "whitepaper")
 LANGS = ("ja", "en")
 ALERT = {"note": "note", "tip": "tip", "important": "info", "warning": "warning", "caution": "danger"}

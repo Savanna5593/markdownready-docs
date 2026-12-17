@@ -1,6 +1,6 @@
 site_name: MarkdownReady ドキュメント
 site_url: https://savanna5593.github.io/markdownready-docs/
-site_description: MarkdownReady シリーズ（Doc / Email / Media / Archive）のユーザーマニュアルと技術ホワイトペーパー
+site_description: MarkdownReady シリーズ（Doc / Email / Media / Archive / Mask）のユーザーマニュアルと技術ホワイトペーパー
 repo_url: https://github.com/Savanna5593/markdownready-docs
 repo_name: markdownready-docs
 edit_uri: ""
@@ -92,3 +92,5 @@ nav:
   - Archive:
       - ユーザーマニュアル: archive/manual.md
       - 技術ホワイトペーパー: archive/whitepaper.md
+  - Mask:
+      - ユーザーマニュアル: mask/manual.md

@@ -45,6 +45,14 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
     [User Manual](archive/manual.md) · [Technical Whitepaper](archive/whitepaper.md) · [Buy on Gumroad](https://harbortide.gumroad.com/l/markdownready-archive)
 
+-   :material-shield-check: **MarkdownReady-Mask** <small>v1.0.0</small>
+
+    ---
+
+    Recheck masked documents with ease: review leftover personal data in one list and compare with the original
+
+    [User Manual](mask/manual.md) · [Buy on Gumroad](https://harbortide.gumroad.com/l/markdownready-mask)
+
 </div>
 
 !!! info "PDF editions"

@@ -45,6 +45,14 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     [ユーザーマニュアル](archive/manual.md) ・ [技術ホワイトペーパー](archive/whitepaper.md) ・ [Gumroad で購入](https://harbortide.gumroad.com/l/markdownready-archive)
 
+-   :material-shield-check: **MarkdownReady-Mask** <small>v1.0.0</small>
+
+    ---
+
+    マスクした文書をもう一度、簡単に確認。残った個人情報を一覧で確認し、原本と並べて比較
+
+    [ユーザーマニュアル](mask/manual.md) ・ [Gumroad で購入](https://harbortide.gumroad.com/l/markdownready-mask)
+
 </div>
 
 !!! info "PDF 版について"
