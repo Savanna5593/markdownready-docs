@@ -6,13 +6,13 @@ title: MarkdownReady-Doc Technical Whitepaper
 
 **Architecture, multi-format structural parsing, offline 12-category + ONNX NER privacy protection, and local stdio MCP integration**
 
-<small>Version: v2.0.2.0 ・ Updated: 2026-12-09<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v2.0.4.0 ・ Updated: 2026-12-22<br>A PDF edition ships in the docs folder of the product ZIP.</small>
 
 ## 1. Executive Summary
 
 Enterprise knowledge is scattered across PDFs, Word documents, Excel workbooks, PowerPoint decks, emails, ZIP bundles, and scanned images. Plain text extraction breaks Japanese vertical text and ruby annotations, flattens tables, leaves repeated headers/footers as RAG noise, and risks leaking confidential or personal information when uploaded to cloud AI tools (ChatGPT, Claude, NotebookLM).
 
-**MarkdownReady-Doc (v2.0.2.0)** is a 64-bit Windows desktop, CLI, and local MCP application designed to convert heterogeneous business documents into structured, AI-ready Markdown completely locally. This whitepaper gives buyers, IT teams, and security reviewers a code- and build-verified technical reference covering architecture, format parsers, the 9-stage structuring pipeline, hybrid offline privacy protection, network audit results, dependencies, and design trade-offs.
+**MarkdownReady-Doc (v2.0.4.0)** is a 64-bit Windows desktop, CLI, and local MCP application designed to convert heterogeneous business documents into structured, AI-ready Markdown completely locally. This whitepaper gives buyers, IT teams, and security reviewers a code- and build-verified technical reference covering architecture, format parsers, the 9-stage structuring pipeline, hybrid offline privacy protection, network audit results, dependencies, and design trade-offs.
 
 ### Four Design Principles
 
@@ -23,10 +23,10 @@ Enterprise knowledge is scattered across PDFs, Word documents, Excel workbooks, 
 
 ## 2. System Architecture and Module Structure
 
-MarkdownReady-Doc runs on **CPython 3.13.15** and **Tkinter (Tcl/Tk 8.6.15)** packaged in PyInstaller `one-directory` layout (`MarkdownReady-Doc.exe` + `MarkdownReady-Doc-CLI.exe` sharing `_internal/`). The `pdf_to_md/` package comprises **46 Python modules** plus **25 localization modules (24 languages)** verified by **48 automated test files (356 test functions)**.
+MarkdownReady-Doc runs on **CPython 3.13.15** and **Tkinter (Tcl/Tk 8.6.15)** packaged in PyInstaller `one-directory` layout (`MarkdownReady-Doc.exe` + `MarkdownReady-Doc-CLI.exe` sharing `_internal/`). The `pdf_to_md/` package comprises **48 Python modules** plus **25 localization modules (24 languages)** verified by **50 automated test files (359 test functions)**.
 
 ```text
-MarkdownReady-Doc v2.0.2.0 (CPython 3.13.15 / PyInstaller one-dir / Win x64)
+MarkdownReady-Doc v2.0.4.0 (CPython 3.13.15 / PyInstaller one-dir / Win x64)
 ├── Entry Points, UI & Windows Integration
 │   ├── gui.py / i18n.py / suite_terms.py     24 languages, Dark/Light themes, live comparison preview
 │   ├── cli.py                                9 subcommands (convert/inspect/restore/tokens/mcp/ner-pack, ...)
@@ -103,11 +103,12 @@ Continuous precision/recall/F1 benchmarking runs against a 143-case Japanese bus
 
 ## 5. Privacy, Security, and Network Audit
 
-Auditing all 46 Python modules for network APIs confirms:
+Auditing all 48 Python modules for network APIs confirms:
 
 | Operation | External Network | Details |
 |---|---|---|
-| Conversion, Windows OCR, rule masking, downloaded NER inference, preview, safety audit, restoration, token analysis, right-click convert, MCP server | **Zero bytes** | Zero telemetry, analytics, update checks, or license server traffic |
+| Conversion, Windows OCR, rule masking, downloaded NER inference, preview, safety audit, restoration, token analysis, right-click convert, MCP server | **Zero bytes** | Zero telemetry, analytics, or update checks |
+| License activation (Gumroad ZIP edition only; first activation and a re-check about every 30 days) | Activation and re-check only | `mr_license.py` uses the Windows built-in `curl.exe` to call `https://api.gumroad.com/v2/licenses/verify`; document content and file names are never sent (see Appendix) |
 | Optional local AI NER model download (only when user clicks Download or runs `ner-pack --download`) | Explicit opt-in | `ner_engine.py` downloads model files via `urllib.request` from `https://huggingface.co/{model_id}/resolve/main/...` into `%LOCALAPPDATA%\MarkdownReady-Doc\models\pii_ner\` |
 | Free Edition Store link (Free Edition only, on explicit user click) | On click only | `free_edition.py` passes `ms-windows-store://search/?query=MarkdownReady-Doc` to Windows |
 
@@ -148,7 +149,7 @@ Runtime and bundled third-party components verified from `_internal/` and `pdf_t
 
 ## 7. Build, Packaging, and Integrity Verification
 
-- **Build & startup optimization**: `build_exe.ps1` packages GUI and CLI sharing `_internal/` via PyInstaller `onedir` (`optimize=1`, `upx=False`, pruning ~750 unused Tcl/Tk files and lazy-importing OCR/NER), producing a ~61.4 MB Portable ZIP (309 entries + `.sha256`). `build_msix.ps1` builds the ~64.7 MB Store MSIX (355 entries + `.sha256`) using Windows SDK `makepri`/`makeappx`.
+- **Build & startup optimization**: `build_exe.ps1` packages GUI and CLI sharing `_internal/` via PyInstaller `onedir` (`optimize=1`, `upx=False`, pruning ~750 unused Tcl/Tk files and lazy-importing OCR/NER), producing a ~63.3 MB Portable ZIP (391 files + `.sha256`). `build_msix.ps1` builds the ~65.0 MB Store MSIX (441 files + `.sha256`) using Windows SDK `makepri`/`makeappx`.
 - **Code signing**: Portable ZIP executables are currently **unsigned** (SmartScreen warns on first launch; verify integrity via published SHA-256). Microsoft Store MSIX packages are signed by Microsoft upon publication.
 - **Registry footprint**: Zero registry writes during normal operation; only optional Explorer context-menu registration writes to `HKCU\Software\Classes\*\shell\MarkdownReadyConvert` (cleanly removed on unregister).
 

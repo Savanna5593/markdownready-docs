@@ -6,13 +6,13 @@ title: MarkdownReady-Doc 技術ホワイトペーパー
 
 **多形式ビジネス文書の構造認識変換・オフライン 12 カテゴリ＋ONNX NER 機密保護・ローカル MCP 連携を支える設計とセキュリティ**
 
-<small>対象バージョン: v2.0.2.0 ・ 更新日: 2026-12-09<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
+<small>対象バージョン: v2.0.4.0 ・ 更新日: 2026-12-22<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
 
 ## 1. エグゼクティブサマリー
 
 企業の業務知識は PDF・Word・Excel・PowerPoint・電子メール・ZIP アーカイブ・スキャン画像といった多様な形式に分散しています。これらを単にプレーンテキスト抽出して生成 AI（ChatGPT・Claude・NotebookLM 等）や社内 RAG に投入すると、**縦書き日本語やルビの崩れ**、**表構造の破壊**、**繰り返しヘッダー／フッターによるノイズ混入**、さらには **個人情報・社外秘の意図しないクラウド送信** という実務上の障壁が生じます。
 
-**MarkdownReady-Doc（v2.0.2.0）** は、これらの課題を 100% ローカル処理で解決する Windows 64 ビット向けデスクトップ／CLI／ローカル MCP アプリケーションです。本ホワイトペーパーでは、ユーザー・情報システム部門・セキュリティ監査担当者が本製品の技術的信頼性を客観的に評価できるよう、モジュール構成、フォーマット別パーサーと 9 段階構造化パイプライン、ハイブリッド機密保護（ルール＋日本語辞書＋任意 ONNX NER＋送信前監査）、ネットワーク通信の実測監査、依存コンポーネント一覧、および設計上のトレードオフを、ソースコードとビルド成果物の検証結果に基づいて詳述します。
+**MarkdownReady-Doc（v2.0.4.0）** は、これらの課題を 100% ローカル処理で解決する Windows 64 ビット向けデスクトップ／CLI／ローカル MCP アプリケーションです。本ホワイトペーパーでは、ユーザー・情報システム部門・セキュリティ監査担当者が本製品の技術的信頼性を客観的に評価できるよう、モジュール構成、フォーマット別パーサーと 9 段階構造化パイプライン、ハイブリッド機密保護（ルール＋日本語辞書＋任意 ONNX NER＋送信前監査）、ネットワーク通信の実測監査、依存コンポーネント一覧、および設計上のトレードオフを、ソースコードとビルド成果物の検証結果に基づいて詳述します。
 
 ### 設計の 4 原則
 
@@ -23,10 +23,10 @@ title: MarkdownReady-Doc 技術ホワイトペーパー
 
 ## 2. システムアーキテクチャとモジュール構成
 
-MarkdownReady-Doc は **CPython 3.13.15** と **Tkinter（Tcl/Tk 8.6.15）** を基盤とし、PyInstaller の `one-directory` 構成（GUI `MarkdownReady-Doc.exe`＋CLI `MarkdownReady-Doc-CLI.exe` が `_internal/` を共有）で配布されます。本体パッケージ `pdf_to_md/` は **46 Python モジュール** ＋ **25 ロケールモジュール（24 言語対応）** で構成され、**48 テストファイル（356 テスト関数）** により自動検証されています。
+MarkdownReady-Doc は **CPython 3.13.15** と **Tkinter（Tcl/Tk 8.6.15）** を基盤とし、PyInstaller の `one-directory` 構成（GUI `MarkdownReady-Doc.exe`＋CLI `MarkdownReady-Doc-CLI.exe` が `_internal/` を共有）で配布されます。本体パッケージ `pdf_to_md/` は **48 Python モジュール** ＋ **25 ロケールモジュール（24 言語対応）** で構成され、**50 テストファイル（359 テスト関数）** により自動検証されています。
 
 ```text
-MarkdownReady-Doc v2.0.2.0 (CPython 3.13.15 / PyInstaller one-dir / Win x64)
+MarkdownReady-Doc v2.0.4.0 (CPython 3.13.15 / PyInstaller one-dir / Win x64)
 ├── エントリポイント & UI / 連携層
 │   ├── gui.py / i18n.py / suite_terms.py     24言語・Dark/Light 2テーマ・ライブ比較プレビュー・ダイアログ群
 │   ├── cli.py                                9サブコマンド (convert/inspect/restore/tokens/mcp/ner-pack 等)
@@ -103,11 +103,12 @@ MarkdownReady-Doc v2.0.2.0 (CPython 3.13.15 / PyInstaller one-dir / Win x64)
 
 ## 5. プライバシー・セキュリティ・ネットワーク挙動監査
 
-全 46 Python モジュールに対してネットワーク API 呼び出しを網羅検証した結果は次の通りです。
+全 48 Python モジュールに対してネットワーク API 呼び出しを網羅検証した結果は次の通りです。
 
 | 動作・機能 | 外部通信 | 詳細 |
 |---|---|---|
-| 文書変換・Windows OCR・ルールマスク・取得済み NER 推論・プレビュー・送信前チェック・AI 回答復元・トークン分析・右クリック変換・MCP サーバー | **完全ゼロ（0 バイト）** | テレメトリ・利用統計・自動アップデート・ライセンス認証サーバー通信は一切存在しません |
+| 文書変換・Windows OCR・ルールマスク・取得済み NER 推論・プレビュー・送信前チェック・AI 回答復元・トークン分析・右クリック変換・MCP サーバー | **完全ゼロ（0 バイト）** | テレメトリ・利用統計・自動アップデートの通信は一切存在しません |
+| ライセンス認証（Gumroad で販売する ZIP 製品版のみ。初回認証と約 30 日ごとの再確認） | あり（認証・再確認時のみ） | `mr_license.py` が Windows 標準の `curl.exe` で `https://api.gumroad.com/v2/licenses/verify` へ接続。文書の内容・ファイル名は送信しません（詳細は付録） |
 | ローカル AI NER モデル取得（ユーザーが「📥 AIモデル取得」または `ner-pack --download` を実行した初回のみ） | あり（明示操作時のみ） | `ner_engine.py` が `urllib.request` で `https://huggingface.co/{model_id}/resolve/main/...` からモデルを取得し `%LOCALAPPDATA%\MarkdownReady-Doc\models\pii_ner\` へ配置 |
 | Free 版のストア案内リンク（Free 版でユーザーが明示クリックしたときのみ） | あり（クリック時のみ） | `free_edition.py` が `ms-windows-store://search/?query=MarkdownReady-Doc` を OS へ渡すのみ |
 
@@ -148,7 +149,7 @@ MarkdownReady-Doc v2.0.2.0 (CPython 3.13.15 / PyInstaller one-dir / Win x64)
 
 ## 7. ビルド・パッケージング・改ざん検証
 
-- **ビルド自動化と起動高速化**：`build_exe.ps1`（PyInstaller `onedir`, `optimize=1`, `upx=False`、不要な Tcl/Tk データ約 750 ファイルを剪定し、OCR/NER を遅延インポート）により GUI＋CLI 2 EXE 共有のポータブル ZIP（約 61.4 MB・309 エントリ＋`.sha256`）をビルドし、`build_msix.ps1` で Windows SDK `makepri`/`makeappx` により Store 用 MSIX（約 64.7 MB・355 エントリ＋`.sha256`）を生成します。
+- **ビルド自動化と起動高速化**：`build_exe.ps1`（PyInstaller `onedir`, `optimize=1`, `upx=False`、不要な Tcl/Tk データ約 750 ファイルを剪定し、OCR/NER を遅延インポート）により GUI＋CLI 2 EXE 共有のポータブル ZIP（約 63.3 MB・391 ファイル＋`.sha256`）をビルドし、`build_msix.ps1` で Windows SDK `makepri`/`makeappx` により Store 用 MSIX（約 65.0 MB・441 ファイル＋`.sha256`）を生成します。
 - **コード署名**：ポータブル ZIP 版 EXE は現時点で **未署名** のため初回 SmartScreen 警告が表示されます（公開 SHA-256 ハッシュと照合可能）。Microsoft Store MSIX 版は Partner Center 経由で Microsoft により署名されます。
 - **レジストリ**：通常利用では Windows レジストリへ書き込みません（ユーザーが「エクスプローラー右クリックメニュー登録」を明示実行した場合のみ `HKCU\Software\Classes\*\shell\MarkdownReadyConvert` 等へ登録し、解除時にクリーン削除します）。
 
