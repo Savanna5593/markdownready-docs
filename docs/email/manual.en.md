@@ -6,7 +6,7 @@ title: MarkdownReady-Email User Manual
 
 **Convert Outlook and Thunderbird mail into AI-ready Markdown on Windows**
 
-<small>Version: v3.5.3 ・ Updated: 2026-12-13<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v3.5.5 ・ Updated: 2026-12-22<br>A PDF edition ships in the docs folder of the product ZIP.</small>
 
 ## 1. Introduction
 
@@ -106,6 +106,7 @@ If the conversion is cancelled or the PC shuts down, unfinished temporary files 
 | Monthly + Individual (`both`, default) | Monthly files and one file per message | Feeding AI and keeping per-message records at the same time |
 | Monthly (`monthly`) | One Markdown file per month | NotebookLM / ChatGPT / Copilot |
 | Threads (`threads`) | One Markdown file per conversation | Following a case or inquiry from start to finish |
+| Case number or keyword (`cases`) | One Markdown file per number or keyword found in the subject (`01_Cases`) | Reading everything about a case in one file. Unmatched messages go into Other |
 | Individual (`individual`) | One file per message | Managing messages one by one in Obsidian |
 | Combined (`combined`) | Everything in one file in date order (`Combined_YYYYMMDD_HHMMSS.md`) | Small to medium mailboxes |
 
@@ -206,18 +207,20 @@ regexes:
 
 ### Upload Readiness Gate
 
-After conversion, the files written by this run are inspected again. The result is saved to `_reports\cloud_ai_readiness_report.md` (and `.json`) and shown as a badge on the completion screen. The report records the file, line, type and the line's context; detected values in the context are replaced by their type, such as `«PASSWORD»`, and are never written.
+After conversion, the files written by this run are inspected again. **Secrets or personal data still found in the text are masked automatically, and the files are checked once more before the verdict** (the completion screen and the report show how many). The result is saved to `_reports\cloud_ai_readiness_report.md` (and `.json`) and shown as a badge on the completion screen. The report records the file, line, type and the line's context; detected values in the context are replaced by their type, such as `«PASSWORD»`, and are never written.
 
 | Result | Meaning |
 |---|---|
 | ✅ `READY` | No remaining secrets or personal data were found |
-| ⚠ `REVIEW_REQUIRED` | Uninspected attachments, remaining email addresses, or AI detection unavailable. Read the report |
-| ⛔ `BLOCKED` | Remaining passwords or card numbers, secrets in file or folder names, insufficient settings, or older unmasked output in the same folder |
+| ⚠ `REVIEW_REQUIRED` | Uninspected attachments, AI detection unavailable, or a file that could not be rewritten to mask what was left. Read the report |
+| ⛔ `BLOCKED` | Remaining passwords or card numbers that could not be masked, AI detection required (`on`) but unavailable, or older unmasked output in the same folder |
 
 #### What is checked
 
 - The gate checks the files written by this run. Earlier output left in other folders of the same output location is not counted.
-- If older **unmasked** output (for example monthly files converted without Cloud AI Safe mode) sits in the **same folder** as this run's files, the result is ⛔ with the reason "its folder also holds older unmasked output", because uploading that folder would leak it. Upload only this run's files, or convert into an empty output folder.
+- While personal data is masked, secret detection is set to `REDACT` automatically, and personal data is removed from output file and folder names as they are created.
+- If the output folder holds older unmasked output, the conversion writes to a separate `<output>_cloud_ai` folder so the two do not mix. Older files are not changed. Dropping single messages onto the EXE and the CLI `clean-md` command do not switch folders.
+- Where the folder is not switched, if older **unmasked** output (for example monthly files converted without Cloud AI Safe mode) sits in the **same folder** as this run's files, the result is ⛔ with the reason "its folder also holds older unmasked output", because uploading that folder would leak it. Upload only this run's files, or convert into an empty output folder.
 
 #### Findings window
 
@@ -315,7 +318,7 @@ Completed messages are skipped (the conversion resumes). To start over, choose a
 The app is not code-signed. Start it with **More info → Run anyway**. To make sure the file was not altered, compare the ZIP's hash with the SHA-256 shown on the download page:
 
 ```powershell
-Get-FileHash .\MarkdownReady-Email-v3.5.3-portable.zip -Algorithm SHA256
+Get-FileHash .\MarkdownReady-Email-v3.5.5-portable.zip -Algorithm SHA256
 ```
 
 #### The gate says REVIEW_REQUIRED
@@ -324,7 +327,7 @@ Read the reason and location in `_reports\cloud_ai_readiness_report.md` or the F
 
 #### The gate says BLOCKED although masking was on
 
-If the reason is "its folder also holds older unmasked output", this run's output is masked correctly. Files from an earlier conversion without Cloud AI Safe mode are still in the same folder. Convert into an empty output folder, or upload only this run's files.
+If the reason is "its folder also holds older unmasked output", this run's output is masked correctly. Files from an earlier conversion without Cloud AI Safe mode are still in the same folder (normal conversions switch to `<output>_cloud_ai` automatically). Convert into an empty output folder, or upload only this run's files.
 
 #### Japanese text is garbled
 

@@ -6,13 +6,13 @@ title: MarkdownReady-Email Technical Whitepaper
 
 **Architecture, verifiable offline execution, 5-layer local anonymization, strict immutability, and compliance engineering**
 
-<small>Version: v3.5.3 ・ Updated: 2026-12-13<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v3.5.5 ・ Updated: 2026-12-22<br>A PDF edition ships in the docs folder of the product ZIP.</small>
 
 ## 1. Executive Summary
 
 Most organizational history—project decisions, customer communications, and incident resolutions—remains locked inside Microsoft Outlook (`.pst` / `.ost` / `.msg`) and Thunderbird (`.mbox` / `.eml`) archives. Feeding raw email exports directly into generative AI (ChatGPT, Claude, Copilot, NotebookLM) or enterprise RAG pipelines hits three structural barriers: **confidentiality and PII leakage risk**, **token waste from HTML markup, nested quotes, and boilerplate signatures**, and **context fragmentation caused by one-message-per-file splitting**.
 
-**MarkdownReady-Email (v3.5.3)** is a 64-bit Windows 11 desktop and CLI application engineered to solve all three problems locally. This whitepaper provides buyers, enterprise IT teams, and security auditors with a code- and binary-verified reference covering system architecture, native vs. pure-Python components, triple-layer offline proof, the 5-layer Cloud AI Safe anonymization stack, data integrity reconciliation, SBOM and LGPL compliance, and honest engineering boundaries.
+**MarkdownReady-Email (v3.5.5)** is a 64-bit Windows 11 desktop and CLI application engineered to solve all three problems locally. This whitepaper provides buyers, enterprise IT teams, and security auditors with a code- and binary-verified reference covering system architecture, native vs. pure-Python components, triple-layer offline proof, the 5-layer Cloud AI Safe anonymization stack, data integrity reconciliation, SBOM and LGPL compliance, and honest engineering boundaries.
 
 ### Four Architectural Principles
 
@@ -30,7 +30,7 @@ MarkdownReady-Email runs on **CPython 3.13.15** and standard **Tkinter (Tcl/Tk 8
 Choosing lightweight Tkinter with Canvas vector icons (bypassing Windows Tk GDI emoji-font lookup latency) and aggressive lazy loading of conversion, NER, and OLE subsystems delivers rapid startup with Per-Monitor DPI Awareness v2, DWM dark titlebar synchronization, 24 UI languages, and Dark/Light suite themes.
 
 ```text
-MarkdownReady-Email v3.5.3 (CPython 3.13.15 / PyInstaller one-dir / Win11 x64)
+MarkdownReady-Email v3.5.5 (CPython 3.13.15 / PyInstaller one-dir / Win11 x64)
 ├── Entry Points & UI Layer
 │   ├── MarkdownReady-Email.exe      GUI (gui.py, win_drop_target.py, i18n.py [24 languages])
 │   └── MarkdownReady-Email-CLI.exe  CLI (cli.py: inspect / convert / clean-md / gui / diagnostics)
@@ -137,7 +137,7 @@ The `CLOUD_AI_SAFE` profile anonymizes credentials and personal data locally acr
 | **Layer 3** | `entity_context.py` | Learns participant names, romanized email local-part aliases (`taro.yamada@` ↔ `山田 太郎`), and corporate domains (excluding 33 freemail domains) from headers to unify body mentions into consistent IDs, guarded by a ~100-term technical allowlist and user YAML/JSON custom dictionaries |
 | **Layer 4** | `ner_engine.py` | Runs the bundled offline INT8 ONNX NER model (`jiting/xlm-roberta-ner-japanese_onnx`, 278.7 MB) on CPU after verifying every model file's SHA-256 against `model_manifest.json` (tampered models fail closed). Blanks code blocks/URLs, uses a **20,000-paragraph SHA-256 LRU cache** to avoid redundant inference on quotes, and runs 510-token sliding windows (64-token overlap) |
 | **Layer 5a** | `pseudonymizer.py` | **Zero-plaintext HMAC-SHA256 vault** (`_reports\.pseudonym_vault.sqlite`). Stores only a 256-bit random salt and `HMAC-SHA256(salt, CATEGORY:normalized_value)` → `[PERSON_01]` mappings—**no plaintext real-name lookup table ever touches disk**. Obfuscates `Message-ID`/`Thread-ID` and trims visible headers to 3 fields (`minimal_headers.py`) |
-| **Layer 5b** | `upload_readiness.py` | **Upload Readiness Gate**. After conversion, re-runs the Layer 1–2 detectors at full strength on the files written by this run (file names, folder names, Markdown bodies), checks for stray `_original.html`, and flags older unmasked Markdown left in the same folders, issuing `READY`, `REVIEW_REQUIRED`, or `BLOCKED` (CLI exit code `3`). Each finding carries its line with every detected value replaced by `«CATEGORY»`; reports enforce `raw_values_included: false` and withhold sensitive filenames. Users can mark reviewed findings OK; decisions are stored as hashes plus a file fingerprint and lapse when the file changes |
+| **Layer 5b** | `upload_readiness.py` | **Upload Readiness Gate**. After conversion, re-runs the Layer 1–2 detectors at full strength on the files written by this run (file names, folder names, Markdown bodies). Anything left in the Markdown is masked by `residual_masking.py` and re-checked (up to 6 passes). It also checks for stray `_original.html`, and flags older unmasked Markdown left in the same folders, issuing `READY`, `REVIEW_REQUIRED`, or `BLOCKED` (CLI exit code `3`). Each finding carries its line with every detected value replaced by `«CATEGORY»`; reports enforce `raw_values_included: false` and withhold sensitive filenames. Users can mark reviewed findings OK; decisions are stored as hashes plus a file fingerprint and lapse when the file changes |
 
 - **Benchmark accuracy (v3.4.2, 103-case evaluation corpus)**: Verified at **0 partial leaks, 100% rule recall, and 0.99 overall recall** across rule, context, NER, overlap, and false-positive trap scenarios.
 - **Attachment isolation**: Uninspected binary attachments (PDF, Office, images) are written exclusively to `<output>_attachments_local`, outside the upload directory.

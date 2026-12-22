@@ -6,13 +6,13 @@ title: MarkdownReady-Email 技術ホワイトペーパー
 
 **完全オフラインのメール構造化・5 層匿名化・原本非破壊・完全会計照合を支えるアーキテクチャと検証可能なセキュリティ設計**
 
-<small>対象バージョン: v3.5.3 ・ 更新日: 2026-12-13<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
+<small>対象バージョン: v3.5.5 ・ 更新日: 2026-12-22<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
 
 ## 1. エグゼクティブサマリー
 
 企業の業務履歴、意思決定の経緯、顧客対応、技術トラブルの解決知見の大半は、Microsoft Outlook の `.pst` / `.ost` / `.msg` や Thunderbird の `.mbox` / `.eml` の中に閉じたまま蓄積されています。しかし、これらのメールアーカイブを生のまま生成 AI（ChatGPT・Claude・Copilot・NotebookLM 等）や社内 RAG へ投入すると、**機密・個人情報の流出リスク**、**HTML 装飾・多重引用・繰り返し署名によるトークン浪費**、そして**「1 通 1 ファイル」の過度な断片化による文脈崩壊**という 3 つの壁に直面します。
 
-**MarkdownReady-Email（v3.5.3）** は、これらの課題を根本から解決するために設計された Windows 11 64 ビット向けデスクトップ／CLI アプリケーションです。本ホワイトペーパーは、エンドユーザー・情報システム部門・セキュリティ監査担当者が本製品の技術的信頼性を客観的に評価できるよう、アーキテクチャ、採用技術と独自実装、オフライン動作の 3 重証明、5 層匿名化と Upload Readiness Gate、データ完全性保証、SBOM・LGPL 準拠、および設計上の制約事項を、ソースコードとビルド成果物の実測に基づいて網羅的に公開します。
+**MarkdownReady-Email（v3.5.5）** は、これらの課題を根本から解決するために設計された Windows 11 64 ビット向けデスクトップ／CLI アプリケーションです。本ホワイトペーパーは、エンドユーザー・情報システム部門・セキュリティ監査担当者が本製品の技術的信頼性を客観的に評価できるよう、アーキテクチャ、採用技術と独自実装、オフライン動作の 3 重証明、5 層匿名化と Upload Readiness Gate、データ完全性保証、SBOM・LGPL 準拠、および設計上の制約事項を、ソースコードとビルド成果物の実測に基づいて網羅的に公開します。
 
 ### 設計の 4 原則
 
@@ -30,7 +30,7 @@ MarkdownReady-Email は **CPython 3.13.15** と標準 **Tkinter（Tcl/Tk 8.6）*
 GUI には外部フレームワーク（Qt / Electron 等）を使用せず、軽量な Tkinter と Canvas ベクターアイコン描画（Windows Tk GDI の絵文字フォント探索ボトルネックを回避）を採用しました。変換エンジン・NER ランタイム・OLE ドロップ登録を遅延ロードすることで高速起動を実現し、Per-Monitor DPI Awareness v2、DWM ダークタイトルバー同期、24 言語 UI、Dark / Light 2 テーマを備えています。
 
 ```text
-MarkdownReady-Email v3.5.3 (CPython 3.13.15 / PyInstaller one-dir / Win11 x64)
+MarkdownReady-Email v3.5.5 (CPython 3.13.15 / PyInstaller one-dir / Win11 x64)
 ├── エントリポイント & UI 層
 │   ├── MarkdownReady-Email.exe      GUI (gui.py, win_drop_target.py, i18n.py [24言語])
 │   └── MarkdownReady-Email-CLI.exe  CLI (cli.py: inspect / convert / clean-md / gui / diagnostics)
@@ -140,7 +140,7 @@ MarkdownReady-Email v3.5.3 (CPython 3.13.15 / PyInstaller one-dir / Win11 x64)
 | **Layer 3** | `entity_context.py` | メールヘッダーから参加者氏名・ローマ字エイリアス（`taro.yamada@` ↔ `山田 太郎`）・法人ドメイン（フリーメール 33 ドメイン除外）を学習し、本文中の「山田様」や法人名を同一人物・同一組織 ID へ統合。技術用語約 100 語のホワイトリストとユーザー定義 YAML/JSON カスタム辞書（`denylist` / `allowlist` / `regexes`）を適用 |
 | **Layer 4** | `ner_engine.py` | 同梱オフライン INT8 量子化 ONNX NER モデル（`jiting/xlm-roberta-ner-japanese_onnx`, 278.7 MB）で本文中の人名・組織名・地名を検出。ロード前に `model_manifest.json` で全ファイル SHA-256 を検証（改ざん時はロード拒否）。コードブロック・URL をブランク化し、SHA-256 キーの **LRU 段落キャッシュ（最大 20,000 段落）**と 510 トークン窓（64 重複）の動的バッチ推論で高速化 |
 | **Layer 5a** | `pseudonymizer.py` | **ゼロ平文 HMAC-SHA256 仮名ボルト**（`_reports\.pseudonym_vault.sqlite`）。256-bit ランダムソルトと `HMAC-SHA256(salt, CATEGORY:正規化値)` → `[PERSON_01]` 等の連番のみを保存し、**ディスク上に氏名・住所・メールの平文対応表を一切残さない一方向設計**。`Message-ID` / `Thread-ID` も不透明ハッシュ化し、可視ヘッダーを最小 3 項目に制限（`minimal_headers.py`） |
-| **Layer 5b** | `upload_readiness.py` | **Upload Readiness Gate**。変換後、今回書き出したファイル（ファイル名・フォルダ名・Markdown 本文）に Layer 1〜2 の検出器を最大強度で再適用し、未マスク `_original.html` の混入と、同じフォルダーに残るマスクなしの過去 Markdown も検査して `READY` / `REVIEW_REQUIRED` / `BLOCKED`（CLI 終了コード `3`）を判定。各検出には該当行の文脈を、検出値を `«種別»` に置き換えた形で付与。レポートには検出値生文を一切書かず（`raw_values_included: false`）、問題ファイル名も秘匿。ユーザーは確認済みの検出を「問題なし」にでき、記録はハッシュとファイル指紋のみで、ファイル変更時に失効 |
+| **Layer 5b** | `upload_readiness.py` | **Upload Readiness Gate**。変換後、今回書き出したファイル（ファイル名・フォルダ名・Markdown 本文）に Layer 1〜2 の検出器を最大強度で再適用し、本文の残存は `residual_masking.py` が自動で追加マスクして再検査（最大 6 回）。さらに未マスク `_original.html` の混入と、同じフォルダーに残るマスクなしの過去 Markdown も検査して `READY` / `REVIEW_REQUIRED` / `BLOCKED`（CLI 終了コード `3`）を判定。各検出には該当行の文脈を、検出値を `«種別»` に置き換えた形で付与。レポートには検出値生文を一切書かず（`raw_values_included: false`）、問題ファイル名も秘匿。ユーザーは確認済みの検出を「問題なし」にでき、記録はハッシュとファイル指紋のみで、ファイル変更時に失効 |
 
 - **評価コーパス実測（v3.4.2 / 103 ケース）**：ルール検出・文脈・NER・重複・誤爆トラップを含む 103 ケースの評価コーパスにおいて、**部分漏洩 0 件・ルール再現率 100%・総合再現率 0.99** を自動テストで検証しています。
 - **添付ファイルの分離**：未検査のバイナリ添付（PDF・Office・画像等）はアップロード対象外フォルダー（`<出力先名>_attachments_local`）へ物理分離します。
