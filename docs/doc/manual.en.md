@@ -6,7 +6,7 @@ title: MarkdownReady-Doc User Manual
 
 **Local Windows app to convert PDF, Office, email, ZIP, and images into AI & RAG-ready Markdown**
 
-<small>Version: v2.0.2.0 ・ Updated: 2026-12-09<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v2.0.4.0 ・ Updated: 2026-12-22<br>A PDF edition ships in the docs folder of the product ZIP.</small>
 
 ## 1. Introduction
 
@@ -133,7 +133,7 @@ Redaction mapping JSON files (`redaction_map_*.json` or any file containing `mar
 | Expand ZIP/email attachments, skip hidden Excel sheets, include Office comments | All ON | Controls recursive attachment extraction and Office metadata |
 | Windows OCR | OFF | Runs offline OCR on scanned PDF pages (<15 chars) and images inside folders/ZIPs/emails |
 | Skip duplicates / Auto-skip encrypted files | Both ON | Turn OFF auto-skip to be prompted for passwords on encrypted PDF/ZIP files |
-| Save logs in output folder | ON | Turn OFF to store logs in a separate folder so logs are never uploaded accidentally |
+| Save logs in a separate folder | OFF | Turn ON to store logs in a separate folder so logs are never uploaded accidentally |
 
 ### Tab 2: Sensitive data masking
 
@@ -164,6 +164,9 @@ Audits your converted Markdown completely offline for **9 residual risk types** 
 
 Uses `<output>\_redaction\redaction_map_YYYYMMDD_HHMMSS.json` to restore `[PERSON_1]` and other tokens in an AI response back to their original values 100% locally.
 
+- **Paste to restore**: Paste the AI reply and click **🔓 Restore Now** to show the restored text, ready to copy.
+- **Restore from a file**: Click **Restore from file…** and choose the Markdown or text file that holds the AI reply (`.md`, `.markdown`, or `.txt`, UTF-8). After you confirm the mapping table, match count, and destination, the result is saved in the same folder as `<original name>_restored`. The original file is not changed.
+
 !!! warning
 
     Mapping JSON files in `_redaction` contain original sensitive values—never upload them to any cloud AI or external service. Automated masking is a best-effort aid; always review output before sharing externally.
@@ -186,6 +189,8 @@ Displays per-file estimated tokens and context-window consumption (green = OK, y
 ### Explorer right-click Quick Convert
 
 Register the Explorer context menu under **Settings → Display & Tools** (no admin rights required). Right-click one or more files/folders in Explorer and choose **Convert to output folder with MarkdownReady-Doc** to convert immediately using your latest GUI settings.
+
+When the after-conversion action is **Ask every time** (the default), the completion window offers **Copy for chat**, which copies the converted Markdown so you can paste it into an AI chat. It appears when the output is a single file of up to 8 MiB with no errors or skipped files.
 
 ### Local MCP Server
 
@@ -239,7 +244,7 @@ Run any subcommand with `--help` for full options.
 The portable ZIP is unsigned. Unblock the ZIP in Properties before extracting, then click **More info → Run anyway**. Verify integrity against the published SHA-256 hash:
 
 ```powershell
-Get-FileHash .\MarkdownReady-Doc-v2.0.2.0-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\MarkdownReady-Doc-v2.0.4.0-win-x64-portable.zip -Algorithm SHA256
 ```
 
 #### Windows OCR does not recognize Japanese (or another language)
