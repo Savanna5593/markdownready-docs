@@ -242,14 +242,14 @@ A new `Ready_<date-time>` folder is created outside the input folder. Existing f
 
 ## 12. Command line (CLI) and profiles
 
-!!! warning
+!!! note
 
-    In the Microsoft Store edition, Windows does not let PowerShell or Command Prompt start `MarkdownReady-Mask.exe` directly (it reports "Access is denied"). The commands below are not available in the current Store edition. Use the app window instead.
+    The command line works in Microsoft Store version **1.0.1.0 and later**. With the app installed, just type `MarkdownReady-Mask.exe` in PowerShell or Command Prompt; no folder path is needed. If you see "Access is denied" or "not recognized", update the app in the Microsoft Store.
 
 
 ```powershell
-.\MarkdownReady-Mask.exe --input "D:\Converted" --source-app email --profile default --auto-scan --output "D:\Ready\Batch01" --format markdown
-.\MarkdownReady-Mask.exe --verify "D:\Ready\Batch01\audit\certificate_manifest.json"
+MarkdownReady-Mask.exe --input "D:\Converted" --source-app email --profile default --auto-scan --output "D:\Ready\Batch01" --format markdown
+MarkdownReady-Mask.exe --verify "D:\Ready\Batch01\audit\certificate_manifest.json"
 ```
 
 | Option | Meaning |

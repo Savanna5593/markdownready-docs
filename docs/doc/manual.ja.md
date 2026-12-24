@@ -184,11 +184,16 @@ Microsoft Store からインストールし、スタートメニューから **M
 
 **設定 → 表示・連携** から右クリックメニューを登録すると（管理者権限不要）、エクスプローラーで複数ファイルやフォルダーを右クリック → **MarkdownReady-Doc で出力フォルダへ変換** を選ぶだけで、現在の GUI 設定を使って即座に変換できます。
 
+!!! warning
+
+    現在の Microsoft Store 版では、登録してもエクスプローラーの右クリックメニューに項目が表示されません（Windows が Store アプリの登録内容をアプリ内に隔離するため）。ファイルはアプリの画面へドラッグ＆ドロップしてください。
+
+
 変換完了後の動作が **毎回確認する**（既定）のときは、完了画面の **チャット用にコピー** で、変換した Markdown をそのまま AI チャットへ貼り付けられます。出力が 1 ファイルで 8 MiB 以下、かつエラーやスキップがない場合に表示されます。
 
 ### ローカル MCP サーバー連携
 
-Claude Desktop・Cursor・VS Code などの MCP 対応クライアントから、ローカル文書を安全に検索・オンデマンド変換できる **stdio 型 MCP サーバー**（ポート開放なし）を内蔵しています。**設定 → 表示・連携 → MCP サーバー連携設定…** で対象フォルダー（`--allowed-dir`）とマスクレベルを選び、生成された JSON 設定をクライアントへ貼り付けて利用します。Microsoft Store 版での制限は「9. コマンドライン（CLI）」をご確認ください。
+Claude Desktop・Cursor・VS Code などの MCP 対応クライアントから、ローカル文書を安全に検索・オンデマンド変換できる **stdio 型 MCP サーバー**（ポート開放なし）を内蔵しています。**設定 → 表示・連携 → MCP サーバー連携設定…** で対象フォルダー（`--allowed-dir`）とマスクレベルを選び、生成された JSON 設定をクライアントへ貼り付けて利用します。対応する版は「9. コマンドライン（CLI）」をご確認ください。
 
 ## 8. 出力ファイル構成
 
@@ -211,27 +216,27 @@ Claude Desktop・Cursor・VS Code などの MCP 対応クライアントから�
 
 `MarkdownReady-Doc-CLI.exe` は 9 つのサブコマンド（`convert`, `inspect`, `restore`, `tokens`, `mcp`, `quick-copy`, `context-menu`, `ner-pack`, `gui`）を備えています。
 
-!!! warning
+!!! note
 
-    Microsoft Store 版は、Windows の制限により PowerShell やコマンドプロンプトから `MarkdownReady-Doc-CLI.exe` を直接起動できません（「アクセスが拒否されました」と表示されます）。このため、次のコマンド例と、同じ EXE を外部から起動する MCP サーバー連携は、Store 版では利用できません。変換・マスク・AI 回答の復元はアプリの画面から行えます。
+    コマンド操作は Microsoft Store 版 **2.0.5.0 以降** で使えます。アプリをインストールした状態で、PowerShell やコマンドプロンプトに `MarkdownReady-Doc-CLI.exe` と入力するだけで起動します（フォルダーの指定は不要）。無料版（MarkdownReady-Doc Free）のコマンド名は `MarkdownReady-Doc-Free-CLI.exe` です。MCP サーバー連携も同じ版から使えます。以前の版で作成した MCP 設定は、更新後に作り直してください。「アクセスが拒否されました」や「認識されません」と表示される場合は、Microsoft Store でアプリを更新してください。
 
 
 ```powershell
 # フォルダー一括変換（全種類マスク・トークン分割・OCR 有効）
-.\MarkdownReady-Doc-CLI.exe convert --dir "C:\Docs" --output-dir "C:\Out" --redact all --split-tokens 50000 --ocr
+MarkdownReady-Doc-CLI.exe convert --dir "C:\Docs" --output-dir "C:\Out" --redact all --split-tokens 50000 --ocr
 
 # トークン予算の確認
-.\MarkdownReady-Doc-CLI.exe tokens --dir "C:\Out" --model claude
+MarkdownReady-Doc-CLI.exe tokens --dir "C:\Out" --model claude
 
 # AI 回答をローカルで復元
-.\MarkdownReady-Doc-CLI.exe restore --map "C:\Out\_redaction\redaction_map_20261209_120000.json" --input "C:\Temp\reply.md" --output "C:\Temp\restored.md"
+MarkdownReady-Doc-CLI.exe restore --map "C:\Out\_redaction\redaction_map_20261209_120000.json" --input "C:\Temp\reply.md" --output "C:\Temp\restored.md"
 
 # ローカル AI NER モデルの状態確認・取得
-.\MarkdownReady-Doc-CLI.exe ner-pack --status
-.\MarkdownReady-Doc-CLI.exe ner-pack --download
+MarkdownReady-Doc-CLI.exe ner-pack --status
+MarkdownReady-Doc-CLI.exe ner-pack --download
 
 # ローカル MCP サーバー起動（クライアント設定から自動呼び出し）
-.\MarkdownReady-Doc-CLI.exe mcp --allowed-dir "C:\Docs" --redact all --enforce-redaction
+MarkdownReady-Doc-CLI.exe mcp --allowed-dir "C:\Docs" --redact all --enforce-redaction
 ```
 
 各コマンドの詳細は `--help` で確認できます。

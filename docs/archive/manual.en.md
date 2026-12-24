@@ -180,29 +180,29 @@ Click **Preview** on any file to inspect the first 120 + last 250 lines (latest 
 
 `MarkdownReady-Archive.exe` works headlessly from PowerShell or Command Prompt (passing a single archive path launches the GUI with that archive open):
 
-!!! warning
+!!! note
 
-    In the Microsoft Store edition, Windows does not let PowerShell or Command Prompt start `MarkdownReady-Archive.exe` directly (it reports "Access is denied"). The commands below are not available in the current Store edition. Use the app window instead.
+    The command line works in Microsoft Store version **1.0.2.0 and later**. With the app installed, just type `MarkdownReady-Archive.exe` in PowerShell or Command Prompt; no folder path is needed. If you see "Access is denied" or "not recognized", update the app in the Microsoft Store.
 
 
 ```powershell
 # List files inside an archive
-.\MarkdownReady-Archive.exe --list "C:\Logs\bundle.tar.gz"
+MarkdownReady-Archive.exe --list "C:\Logs\bundle.tar.gz"
 
 # Full-text grep without unpacking
-.\MarkdownReady-Archive.exe --search "C:\Logs\bundle.tar.gz" -q "Timeout|ERROR" --regex
+MarkdownReady-Archive.exe --search "C:\Logs\bundle.tar.gz" -q "Timeout|ERROR" --regex
 
 # Extract with preset, cloud-safe masking, and merged Markdown
-.\MarkdownReady-Archive.exe --extract "C:\Logs\bundle.zip" -o "C:\Out" --preset error_logs --markdown --merge-markdown --mask-pii --mask-profile cloud_ai_infra
+MarkdownReady-Archive.exe --extract "C:\Logs\bundle.zip" -o "C:\Out" --preset error_logs --markdown --merge-markdown --mask-pii --mask-profile cloud_ai_infra
 
 # Time-window and keyword slicing
-.\MarkdownReady-Archive.exe --extract "C:\Logs\bundle.tar.gz" -o "C:\Out" -p "*.log" --time-from "10:00" --time-to "11:30" -q "Exception" -C 5 --markdown
+MarkdownReady-Archive.exe --extract "C:\Logs\bundle.tar.gz" -o "C:\Out" -p "*.log" --time-from "10:00" --time-to "11:30" -q "Exception" -C 5 --markdown
 
 # Merge existing Markdown files in a folder
-.\MarkdownReady-Archive.exe --merge-md-dir "C:\Out" -o "C:\Out\all_logs.md"
+MarkdownReady-Archive.exe --merge-md-dir "C:\Out" -o "C:\Out\all_logs.md"
 
 # Restore an AI answer locally
-.\MarkdownReady-Archive.exe --unmask "C:\Out_secret_map\pii_masking_map.json" -i "C:\Temp\ai_reply.md" -o "C:\Temp\restored.md"
+MarkdownReady-Archive.exe --unmask "C:\Out_secret_map\pii_masking_map.json" -i "C:\Temp\ai_reply.md" -o "C:\Temp\restored.md"
 ```
 
 Exit codes: `0` success, `1` execution error / partial failure, `2` invalid arguments / config error, `3` password required / wrong password, `4` SHA-256 hash mismatch. Run `--help` to view all options.

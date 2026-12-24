@@ -6,7 +6,7 @@ title: MarkdownReady-Email User Manual
 
 **Convert Outlook and Thunderbird mail into AI-ready Markdown on Windows**
 
-<small>Version: v3.5.5 ・ Updated: 2026-12-24</small>
+<small>Version: v3.5.6 ・ Updated: 2026-12-24</small>
 
 ## 1. Introduction
 
@@ -15,7 +15,7 @@ MarkdownReady-Email batch-converts Outlook (`.pst` / `.ost` / `.msg`) and Thunde
 - **Fully offline**: conversion, cleanup and anonymization all run on your PC. The app makes no network connections at all.
 - **Your mail files are never modified**: they are opened read-only, and their SHA-256 hash is compared before and after conversion to confirm that nothing changed.
 - **Cleaned up for AI**: HTML styling, duplicate reply quotes, repeated signatures and disclaimers, and long Safe Links URLs are removed, so the same token budget holds more of your history.
-- **Cloud AI Safe mode**: names, companies, email addresses, phone numbers, bank numbers, passwords and more are replaced with consistent pseudonyms such as `[PERSON_01]`, using a bundled offline AI model and rules.
+- **Cloud AI Safe mode**: names, email addresses, phone numbers, bank numbers, passwords and more are replaced with consistent pseudonyms such as `[PERSON_01]`, using a bundled offline AI model and rules. The masking level decides whether company names are hidden too.
 
 ### Requirements
 
@@ -154,15 +154,31 @@ In the GUI, safe defaults (manifest resume ON, SHA-256 verification ON, incremen
 
 ## 7. Cloud AI Safe mode
 
-A mode for mail you will upload to a cloud AI such as ChatGPT, Copilot or NotebookLM. It anonymizes personal data as well as secrets. Turn it on in **Conversion settings → Secret detection → Enable Cloud AI Safe mode**. Secret detection then switches to `REDACT` and signatures and disclaimers to "Remove all".
+A mode for mail you will upload to a cloud AI such as ChatGPT, Copilot or NotebookLM. It anonymizes personal data as well as secrets. Turn it on in **Conversion settings → Secret detection → Enable Cloud AI Safe mode**. Secret detection then switches to `REDACT` and signatures and disclaimers to "Remove all". On first use, masking is already ON at the Recommended level. Settings saved by an earlier version are not changed.
+
+### Masking level
+
+Choose it in the main window or in the conversion settings.
+
+| Level | Hides | Keeps |
+|---|---|---|
+| **Recommended** (first-run default) | Secrets such as passwords, and personal data such as names, phone numbers, email and postal addresses | Company names, internal IP addresses and file paths |
+| **Strict** | All of the above, plus company names, internal IP addresses and file paths | — |
+
+!!! warning
+
+    Recommended leaves company and client names readable. Choose Strict if they are confidential. To hide specific words only, add them to the custom dictionary; they are hidden at either level.
+
+
+### Examples
 
 | Target | Example |
 |---|---|
 | Passwords, API keys, tokens | `[REDACTED_PASSWORD]`, `[REDACTED_API_KEY]`, … |
 | Email addresses, phone numbers, postal codes, addresses | `[EMAIL_01]`, `[PHONE_01]`, `[POSTAL_01]`, `[ADDRESS_01]` |
-| Person and company names (headers, signatures, body) | `[PERSON_01]`, `[ORG_01]` (the same person keeps the same number in every message) |
+| Person and company names (headers, signatures, body) | `[PERSON_01]`, `[ORG_01]` (the same person keeps the same number in every message). Company names at Strict only |
 | Credit cards, Japanese My Number, bank accounts | `[CREDIT_CARD_01]`, … |
-| Internal IP addresses, local paths | `[IP_01]`, `[LOCAL_PATH_01]` |
+| Internal IP addresses, local paths | `[IP_01]`, `[LOCAL_PATH_01]` (at Strict) |
 | Message-ID / thread ID | A hash ID from which the original cannot be guessed |
 
 - Because the same person or company always gets the same pseudonym, the AI can still follow who asked whom to do what.
@@ -175,7 +191,7 @@ A mode for mail you will upload to a cloud AI such as ChatGPT, Copilot or Notebo
 |---|---|---|
 | AI named-entity detection (local NER) | ON | Detects person, company and place names in the text with the bundled AI model. When OFF, only rules and dictionaries are used |
 | Do not export uninspected attachments | ON | PDF, Office and image contents cannot be inspected, so they are not exported |
-| Also anonymize internal IP addresses and local paths | ON | Turn OFF only when technical analysis needs them |
+| Also anonymize internal IP addresses and local paths | Follows the level | OFF at Recommended, ON at Strict |
 | Also output To / CC / folder names / attachment names | OFF | When OFF, each message heading shows only subject, date and the sender's pseudonym |
 | Custom dictionary | — | Words to always anonymize (denylist), words to keep (allowlist) and regular expressions, in YAML / JSON |
 
@@ -259,31 +275,32 @@ Attachments are saved separately in `<output name>_attachments_local`, outside t
 
 `MarkdownReady-Email-CLI.exe` is the command-line edition bundled with the app.
 
-!!! warning
+!!! note
 
-    In the Microsoft Store edition, Windows does not let PowerShell or Command Prompt start `MarkdownReady-Email-CLI.exe` directly (it reports "Access is denied"). The commands below therefore do not work with the current Store edition. Convert in the app window.
+    The command line works in Microsoft Store version **3.5.7.0 and later**. With the app installed, just type `MarkdownReady-Email-CLI.exe` in PowerShell or Command Prompt; no folder path is needed. In the Trial the command is `MarkdownReady-Email-Trial-CLI.exe`. If you see "Access is denied" or "not recognized", update the app in the Microsoft Store.
 
 
 ```powershell
 # Inspect an archive (no files are written)
-.\MarkdownReady-Email-CLI.exe inspect --pst "C:\Mail\archive.pst" --report-dir "C:\Out\_inspect"
+MarkdownReady-Email-CLI.exe inspect --pst "C:\Mail\archive.pst" --report-dir "C:\Out\_inspect"
 
 # Convert (resumes automatically after an interruption)
-.\MarkdownReady-Email-CLI.exe convert --pst "C:\Mail\archive.pst" --output-dir "C:\Out" --mode both
+MarkdownReady-Email-CLI.exe convert --pst "C:\Mail\archive.pst" --output-dir "C:\Out" --mode both
 
 # Convert in Cloud AI Safe mode
-.\MarkdownReady-Email-CLI.exe convert --pst "C:\Mail\archive.pst" --output-dir "C:\Out" --profile CLOUD_AI_SAFE
+MarkdownReady-Email-CLI.exe convert --pst "C:\Mail\archive.pst" --output-dir "C:\Out" --profile CLOUD_AI_SAFE
 
 # Anonymize an existing Markdown file
-.\MarkdownReady-Email-CLI.exe clean-md --input notes.md --output safe\notes.md --profile CLOUD_AI_SAFE
+MarkdownReady-Email-CLI.exe clean-md --input notes.md --output safe\notes.md --profile CLOUD_AI_SAFE
 
 # Diagnostics ZIP for support (contains no message bodies or attachments)
-.\MarkdownReady-Email-CLI.exe diagnostics --zip "C:\Out\diagnostics.zip"
+MarkdownReady-Email-CLI.exe diagnostics --zip "C:\Out\diagnostics.zip"
 ```
 
 | Option | Details |
 |---|---|
-| `--profile CLOUD_AI_SAFE` | Cloud AI Safe mode |
+| `--profile CLOUD_AI_SAFE` | Cloud AI Safe mode (at the Strict level) |
+| `--mask-level recommended\|strict` | Masking level |
 | `--mask-pii` / `--no-mask-pii` | Turn anonymization of personal data on / off |
 | `--ner-mode auto\|on\|off` | AI named-entity detection. With `on`, the result is `BLOCKED` if the model cannot be used |
 | `--full-headers` | Output detailed headings (To, CC, …) even when anonymizing |

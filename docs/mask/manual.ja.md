@@ -242,14 +242,14 @@ AI の回答を実名に戻したい場合：
 
 ## 12. コマンドライン（CLI）とプロファイル
 
-!!! warning
+!!! note
 
-    Microsoft Store 版は、Windows の制限により PowerShell やコマンドプロンプトから `MarkdownReady-Mask.exe` を直接起動できません（「アクセスが拒否されました」と表示されます）。次のコマンド例は、現在の Store 版では利用できません。同じ処理はアプリの画面から行ってください。
+    コマンド操作は Microsoft Store 版 **1.0.1.0 以降** で使えます。アプリをインストールした状態で、PowerShell やコマンドプロンプトに `MarkdownReady-Mask.exe` と入力するだけで起動します（フォルダーの指定は不要）。「アクセスが拒否されました」や「認識されません」と表示される場合は、Microsoft Store でアプリを更新してください。
 
 
 ```powershell
-.\MarkdownReady-Mask.exe --input "D:\Converted" --source-app email --profile default --auto-scan --output "D:\Ready\Batch01" --format markdown
-.\MarkdownReady-Mask.exe --verify "D:\Ready\Batch01\audit\certificate_manifest.json"
+MarkdownReady-Mask.exe --input "D:\Converted" --source-app email --profile default --auto-scan --output "D:\Ready\Batch01" --format markdown
+MarkdownReady-Mask.exe --verify "D:\Ready\Batch01\audit\certificate_manifest.json"
 ```
 
 | オプション | 内容 |

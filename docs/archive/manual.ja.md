@@ -182,29 +182,29 @@ IP アドレス（IPv4/IPv6）、メールアドレス、API キー／JWT／パ�
 
 `MarkdownReady-Archive.exe` はそのままコマンドラインツールとしても動作します。引数にアーカイブパスを 1 つ渡すと GUI でそのアーカイブを開きます。
 
-!!! warning
+!!! note
 
-    Microsoft Store 版は、Windows の制限により PowerShell やコマンドプロンプトから `MarkdownReady-Archive.exe` を直接起動できません（「アクセスが拒否されました」と表示されます）。次のコマンド例は、現在の Store 版では利用できません。同じ処理はアプリの画面から行ってください。
+    コマンド操作は Microsoft Store 版 **1.0.2.0 以降** で使えます。アプリをインストールした状態で、PowerShell やコマンドプロンプトに `MarkdownReady-Archive.exe` と入力するだけで起動します（フォルダーの指定は不要）。「アクセスが拒否されました」や「認識されません」と表示される場合は、Microsoft Store でアプリを更新してください。
 
 
 ```powershell
 # アーカイブ内のファイル一覧を表示
-.\MarkdownReady-Archive.exe --list "C:\Logs\bundle.tar.gz"
+MarkdownReady-Archive.exe --list "C:\Logs\bundle.tar.gz"
 
 # 解凍せずに中身を全文検索 (grep)
-.\MarkdownReady-Archive.exe --search "C:\Logs\bundle.tar.gz" -q "Timeout|ERROR" --regex
+MarkdownReady-Archive.exe --search "C:\Logs\bundle.tar.gz" -q "Timeout|ERROR" --regex
 
 # プリセット指定＋クラウド AI 安全マスク付きで Markdown 抽出・結合
-.\MarkdownReady-Archive.exe --extract "C:\Logs\bundle.zip" -o "C:\Out" --preset error_logs --markdown --merge-markdown --mask-pii --mask-profile cloud_ai_infra
+MarkdownReady-Archive.exe --extract "C:\Logs\bundle.zip" -o "C:\Out" --preset error_logs --markdown --merge-markdown --mask-pii --mask-profile cloud_ai_infra
 
 # 時間範囲・キーワード切り出し
-.\MarkdownReady-Archive.exe --extract "C:\Logs\bundle.tar.gz" -o "C:\Out" -p "*.log" --time-from "10:00" --time-to "11:30" -q "Exception" -C 5 --markdown
+MarkdownReady-Archive.exe --extract "C:\Logs\bundle.tar.gz" -o "C:\Out" -p "*.log" --time-from "10:00" --time-to "11:30" -q "Exception" -C 5 --markdown
 
 # 既存 Markdown フォルダーを 1 ファイルに結合
-.\MarkdownReady-Archive.exe --merge-md-dir "C:\Out" -o "C:\Out\all_logs.md"
+MarkdownReady-Archive.exe --merge-md-dir "C:\Out" -o "C:\Out\all_logs.md"
 
 # AI の回答をローカル対応表で復元
-.\MarkdownReady-Archive.exe --unmask "C:\Out_secret_map\pii_masking_map.json" -i "C:\Temp\ai_reply.md" -o "C:\Temp\restored.md"
+MarkdownReady-Archive.exe --unmask "C:\Out_secret_map\pii_masking_map.json" -i "C:\Temp\ai_reply.md" -o "C:\Temp\restored.md"
 ```
 
 終了コード：`0`＝成功、`1`＝実行エラー／一部失敗、`2`＝引数・設定エラー、`3`＝パスワード必要／不一致、`4`＝SHA-256 ハッシュ不一致。全オプションは `--help` で確認できます。

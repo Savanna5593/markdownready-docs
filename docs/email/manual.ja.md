@@ -6,7 +6,7 @@ title: MarkdownReady-Email ユーザーマニュアル
 
 **Outlook / Thunderbird のメールを AI 向け Markdown に変換する Windows アプリ**
 
-<small>対象バージョン: v3.5.5 ・ 更新日: 2026-12-24</small>
+<small>対象バージョン: v3.5.6 ・ 更新日: 2026-12-24</small>
 
 ## 1. はじめに
 
@@ -15,7 +15,7 @@ MarkdownReady-Email は、Outlook（`.pst` / `.ost` / `.msg`）と Thunderbird�
 - **完全オフライン**：変換・整形・匿名化はすべてお使いの PC の中で行います。アプリはネットワーク通信を一切行いません。
 - **元データを書き換えない**：メールファイルは読み取り専用で開き、変換前後で SHA-256 ハッシュを照合して「元ファイルが変わっていないこと」を確認します。
 - **AI が読みやすい形に整形**：HTML の装飾、重複した引用、繰り返される署名・免責文、Safe Links の長い URL などを整理し、同じトークン量でより多くの履歴を AI に渡せます。
-- **クラウドAI安全モード**：人名・会社名・メールアドレス・電話番号・口座番号・パスワードなどを、同梱のオフライン AI モデルとルールで `[PERSON_01]` のような仮名に置き換えます。
+- **クラウドAI安全モード**：人名・メールアドレス・電話番号・口座番号・パスワードなどを、同梱のオフライン AI モデルとルールで `[PERSON_01]` のような仮名に置き換えます。会社名も隠すかどうかは「マスクの強さ」で選べます。
 
 ### 動作環境
 
@@ -154,15 +154,31 @@ HTML 原本を ON にすると、メールごとに元のレイアウトをブ�
 
 ## 7. クラウドAI安全モード
 
-ChatGPT・Copilot・NotebookLM などのクラウド AI にメールをアップロードする前提で、機密情報に加えて個人情報も自動で匿名化するモードです。**変換設定 → 機密検出 → クラウドAI安全モードを有効にする** で ON にします。ON にすると検出モードは自動で `REDACT`、署名・免責文は「すべて削除」になります。
+ChatGPT・Copilot・NotebookLM などのクラウド AI にメールをアップロードする前提で、機密情報に加えて個人情報も自動で匿名化するモードです。**変換設定 → 機密検出 → クラウドAI安全モードを有効にする** で ON にします。ON にすると検出モードは自動で `REDACT`、署名・免責文は「すべて削除」になります。初めて使うときは、マスクが「おすすめ」の強さで ON になっています。以前の版から保存している設定は変わりません。
+
+### マスクの強さ
+
+メイン画面または変換設定で選びます。
+
+| 強さ | 隠すもの | 残すもの |
+|---|---|---|
+| **おすすめ**（初回の既定） | パスワード等の機密情報と、人名・電話・メール・住所など個人を特定できる情報 | 会社名・社内 IP アドレス・ファイルのパス |
+| **しっかり** | 上記に加えて、会社名・社内 IP アドレス・ファイルのパス | — |
+
+!!! warning
+
+    「おすすめ」では会社名や取引先名がそのまま残ります。取引先名が社外秘のときは「しっかり」を選んでください。特定の語だけを隠すときは、カスタム辞書に登録します（どちらの強さでも必ず隠します）。
+
+
+### 変換例
 
 | 対象 | 変換例 |
 |---|---|
 | パスワード・API キー・トークン | `[REDACTED_PASSWORD]`、`[REDACTED_API_KEY]` など |
 | メールアドレス・電話番号・郵便番号・住所 | `[EMAIL_01]`、`[PHONE_01]`、`[POSTAL_01]`、`[ADDRESS_01]` |
-| 人名・会社名（ヘッダー・署名・本文） | `[PERSON_01]`、`[ORG_01]`（同じ人は全メールで同じ番号） |
+| 人名・会社名（ヘッダー・署名・本文） | `[PERSON_01]`、`[ORG_01]`（同じ人は全メールで同じ番号）。会社名は「しっかり」のとき |
 | クレジットカード・マイナンバー・口座番号 | `[CREDIT_CARD_01]` など |
-| 社内 IP アドレス・ローカルパス | `[IP_01]`、`[LOCAL_PATH_01]` |
+| 社内 IP アドレス・ローカルパス | `[IP_01]`、`[LOCAL_PATH_01]`（「しっかり」のとき） |
 | Message-ID / スレッド ID | 元の値を推測できないハッシュ ID |
 
 - 同じ人物・会社には常に同じ仮名が付くため、AI は「誰が誰に何を頼んだか」を読み取れます。
@@ -175,7 +191,7 @@ ChatGPT・Copilot・NotebookLM などのクラウド AI にメールをアップ
 |---|---|---|
 | AI による固有名詞検出（ローカル NER） | ON | 同梱の AI モデルで本文中の人名・会社名・地名を検出します。OFF ではルールと辞書だけで匿名化します |
 | 未検査の添付ファイルを出力しない | ON | PDF・Office・画像の中身は検査できないため出力しません |
-| 社内 IP アドレス・ローカルパスも匿名化 | ON | 技術調査で必要な場合のみ OFF |
+| 社内 IP アドレス・ローカルパスも匿名化 | 強さに連動 | 「おすすめ」で OFF、「しっかり」で ON |
 | 宛先・CC・フォルダー名・添付ファイル名も出力する | OFF | OFF のときは見出しを「件名・日時・差出人の仮名」だけにします |
 | カスタム辞書 | — | 必ず匿名化する語（denylist）、匿名化しない語（allowlist）、正規表現を YAML / JSON で指定 |
 
@@ -259,31 +275,32 @@ regexes:
 
 `MarkdownReady-Email-CLI.exe` は、アプリに同梱のコマンドライン版です。
 
-!!! warning
+!!! note
 
-    Microsoft Store 版は、Windows の制限により PowerShell やコマンドプロンプトから `MarkdownReady-Email-CLI.exe` を直接起動できません（「アクセスが拒否されました」と表示されます）。このため、次のコマンド例は現在の Store 版では利用できません。変換はアプリの画面から行ってください。
+    コマンド操作は Microsoft Store 版 **3.5.7.0 以降** で使えます。アプリをインストールした状態で、PowerShell やコマンドプロンプトに `MarkdownReady-Email-CLI.exe` と入力するだけで起動します（フォルダーの指定は不要）。体験版（Trial）のコマンド名は `MarkdownReady-Email-Trial-CLI.exe` です。「アクセスが拒否されました」や「認識されません」と表示される場合は、Microsoft Store でアプリを更新してください。
 
 
 ```powershell
 # 事前検査（ファイルは生成しない）
-.\MarkdownReady-Email-CLI.exe inspect --pst "C:\Mail\archive.pst" --report-dir "C:\Out\_inspect"
+MarkdownReady-Email-CLI.exe inspect --pst "C:\Mail\archive.pst" --report-dir "C:\Out\_inspect"
 
 # 変換（中断後の自動再開あり）
-.\MarkdownReady-Email-CLI.exe convert --pst "C:\Mail\archive.pst" --output-dir "C:\Out" --mode both
+MarkdownReady-Email-CLI.exe convert --pst "C:\Mail\archive.pst" --output-dir "C:\Out" --mode both
 
 # クラウドAI安全モードで変換
-.\MarkdownReady-Email-CLI.exe convert --pst "C:\Mail\archive.pst" --output-dir "C:\Out" --profile CLOUD_AI_SAFE
+MarkdownReady-Email-CLI.exe convert --pst "C:\Mail\archive.pst" --output-dir "C:\Out" --profile CLOUD_AI_SAFE
 
 # 既存の Markdown を匿名化
-.\MarkdownReady-Email-CLI.exe clean-md --input notes.md --output safe\notes.md --profile CLOUD_AI_SAFE
+MarkdownReady-Email-CLI.exe clean-md --input notes.md --output safe\notes.md --profile CLOUD_AI_SAFE
 
 # 問題調査用の診断 ZIP（メール本文・添付は含まない）
-.\MarkdownReady-Email-CLI.exe diagnostics --zip "C:\Out\diagnostics.zip"
+MarkdownReady-Email-CLI.exe diagnostics --zip "C:\Out\diagnostics.zip"
 ```
 
 | オプション | 内容 |
 |---|---|
-| `--profile CLOUD_AI_SAFE` | クラウドAI安全モード |
+| `--profile CLOUD_AI_SAFE` | クラウドAI安全モード（強さは「しっかり」） |
+| `--mask-level recommended\|strict` | マスクの強さ（おすすめ／しっかり） |
 | `--mask-pii` / `--no-mask-pii` | 個人情報の匿名化の ON / OFF |
 | `--ner-mode auto\|on\|off` | AI 固有名詞検出。`on` はモデルが使えないとき `BLOCKED` |
 | `--full-headers` | 匿名化時も宛先などの詳細な見出しを出力 |

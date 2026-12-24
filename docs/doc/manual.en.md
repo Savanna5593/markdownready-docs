@@ -182,11 +182,16 @@ Displays per-file estimated tokens and context-window consumption (green = OK, y
 
 Register the Explorer context menu under **Settings → Display & Tools** (no admin rights required). Right-click one or more files/folders in Explorer and choose **Convert to output folder with MarkdownReady-Doc** to convert immediately using your latest GUI settings.
 
+!!! warning
+
+    In the current Microsoft Store edition, the menu items do not appear in Explorer even after you register them, because Windows keeps a Store app's registration isolated inside the app. Drag and drop files onto the app window instead.
+
+
 When the after-conversion action is **Ask every time** (the default), the completion window offers **Copy for chat**, which copies the converted Markdown so you can paste it into an AI chat. It appears when the output is a single file of up to 8 MiB with no errors or skipped files.
 
 ### Local MCP Server
 
-Includes a local **JSON-RPC 2.0 over stdio MCP server** (opens no network ports) for Claude Desktop, Cursor, and VS Code. Open **Settings → Display & Tools → MCP Server Setup…** to pick an allowed `--allowed-dir` directory and masking level and copy the ready-to-paste client JSON configuration. For a limitation in the Microsoft Store edition, see "9. Command line (CLI)".
+Includes a local **JSON-RPC 2.0 over stdio MCP server** (opens no network ports) for Claude Desktop, Cursor, and VS Code. Open **Settings → Display & Tools → MCP Server Setup…** to pick an allowed `--allowed-dir` directory and masking level and copy the ready-to-paste client JSON configuration. For the supported version, see "9. Command line (CLI)".
 
 ## 8. Output structure
 
@@ -209,27 +214,27 @@ Includes a local **JSON-RPC 2.0 over stdio MCP server** (opens no network ports)
 
 `MarkdownReady-Doc-CLI.exe` provides 9 subcommands (`convert`, `inspect`, `restore`, `tokens`, `mcp`, `quick-copy`, `context-menu`, `ner-pack`, `gui`):
 
-!!! warning
+!!! note
 
-    In the Microsoft Store edition, Windows does not let PowerShell or Command Prompt start `MarkdownReady-Doc-CLI.exe` directly (it reports "Access is denied"). The commands below, and MCP clients that start the same EXE, therefore do not work with the Store edition. Conversion, masking and restoring AI answers are available in the app window.
+    The command line works in Microsoft Store version **2.0.5.0 and later**. With the app installed, just type `MarkdownReady-Doc-CLI.exe` in PowerShell or Command Prompt; no folder path is needed. In MarkdownReady-Doc Free the command is `MarkdownReady-Doc-Free-CLI.exe`. The MCP server also works from this version; if you created the MCP configuration with an earlier version, create it again after updating. If you see "Access is denied" or "not recognized", update the app in the Microsoft Store.
 
 
 ```powershell
 # Batch convert a folder (mask all categories, token splitting, OCR enabled)
-.\MarkdownReady-Doc-CLI.exe convert --dir "C:\Docs" --output-dir "C:\Out" --redact all --split-tokens 50000 --ocr
+MarkdownReady-Doc-CLI.exe convert --dir "C:\Docs" --output-dir "C:\Out" --redact all --split-tokens 50000 --ocr
 
 # Check token budget
-.\MarkdownReady-Doc-CLI.exe tokens --dir "C:\Out" --model claude
+MarkdownReady-Doc-CLI.exe tokens --dir "C:\Out" --model claude
 
 # Restore an AI reply locally
-.\MarkdownReady-Doc-CLI.exe restore --map "C:\Out\_redaction\redaction_map_20261209_120000.json" --input "C:\Temp\reply.md" --output "C:\Temp\restored.md"
+MarkdownReady-Doc-CLI.exe restore --map "C:\Out\_redaction\redaction_map_20261209_120000.json" --input "C:\Temp\reply.md" --output "C:\Temp\restored.md"
 
 # Manage optional local AI NER model
-.\MarkdownReady-Doc-CLI.exe ner-pack --status
-.\MarkdownReady-Doc-CLI.exe ner-pack --download
+MarkdownReady-Doc-CLI.exe ner-pack --status
+MarkdownReady-Doc-CLI.exe ner-pack --download
 
 # Start local stdio MCP server (invoked by MCP clients)
-.\MarkdownReady-Doc-CLI.exe mcp --allowed-dir "C:\Docs" --redact all --enforce-redaction
+MarkdownReady-Doc-CLI.exe mcp --allowed-dir "C:\Docs" --redact all --enforce-redaction
 ```
 
 Run any subcommand with `--help` for full options.
