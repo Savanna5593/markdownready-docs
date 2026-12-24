@@ -51,7 +51,7 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
     Recheck masked documents with ease: review leftover personal data in one list and compare with the original
 
-    [User Manual](mask/manual.md) · [Buy on Gumroad](https://harbortide.gumroad.com/l/markdownready-mask)
+    [User Manual](mask/manual.md) · [Get it from Microsoft Store](https://apps.microsoft.com/detail/9P9STJ51ZGHQ)
 
 </div>
 

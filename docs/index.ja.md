@@ -51,7 +51,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     マスクした文書をもう一度、簡単に確認。残った個人情報を一覧で確認し、原本と並べて比較
 
-    [ユーザーマニュアル](mask/manual.md) ・ [Gumroad で購入](https://harbortide.gumroad.com/l/markdownready-mask)
+    [ユーザーマニュアル](mask/manual.md) ・ [Microsoft Store で入手](https://apps.microsoft.com/detail/9P9STJ51ZGHQ)
 
 </div>
 
