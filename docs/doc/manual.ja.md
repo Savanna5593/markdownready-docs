@@ -182,11 +182,11 @@ Microsoft Store からインストールし、スタートメニューから **M
 
 ### エクスプローラー右クリック変換
 
-**設定 → 表示・連携** から右クリックメニューを登録すると（管理者権限不要）、エクスプローラーで複数ファイルやフォルダーを右クリック → **MarkdownReady-Doc で出力フォルダへ変換** を選ぶだけで、現在の GUI 設定を使って即座に変換できます。
+**設定 → 表示・連携** から右クリックメニューを登録すると（管理者権限不要）、エクスプローラーでファイル（製品版は複数選択可）を右クリック → **MarkdownReady-Doc で変換（出力フォルダへ）** を選ぶだけで、現在の GUI 設定を使って即座に変換できます。フォルダーは右クリック → **MarkdownReady-Doc で開く** でアプリに渡せます。
 
-!!! warning
+!!! note
 
-    現在の Microsoft Store 版では、登録してもエクスプローラーの右クリックメニューに項目が表示されません（Windows が Store アプリの登録内容をアプリ内に隔離するため）。ファイルはアプリの画面へドラッグ＆ドロップしてください。
+    Microsoft Store 版では **2.0.6.0 以降** で使えます。それより前の版で登録していた場合も、更新後に **設定 → 表示・連携** からもう一度登録してください。項目は `MarkdownReady-Doc` という名前の中にまとまって表示されることがあります。Free 版の項目名は `MarkdownReady-Doc Free` です。
 
 
 変換完了後の動作が **毎回確認する**（既定）のときは、完了画面の **チャット用にコピー** で、変換した Markdown をそのまま AI チャットへ貼り付けられます。出力が 1 ファイルで 8 MiB 以下、かつエラーやスキップがない場合に表示されます。
@@ -263,7 +263,7 @@ Windows の **設定 → 時刻と言語 → 言語と地域** で日本語（OC
 | 取得済みローカル AI NER モデル | `%LOCALAPPDATA%\MarkdownReady-Doc\models\pii_ner\` |
 | 右クリック変換スプール | `%LOCALAPPDATA%\MarkdownReady-Doc\quick_convert_spool\` |
 | Outlook / Thunderbird D&D 一時ファイル | `%TEMP%\markdownready_dropped_emails\`（7 日経過で自動削除） |
-| 右クリックメニュー登録（登録時のみ） | レジストリ `HKCU\Software\Classes\*\shell\MarkdownReadyConvert` 等 |
+| 右クリックメニュー登録（登録時のみ） | `%LOCALAPPDATA%\Packages\<パッケージ名>\LocalState\explorer_menu.txt` |
 | 既定の出力先 | `%USERPROFILE%\Documents\MarkdownReady-Doc_Output\` |
 
 ### アンインストール

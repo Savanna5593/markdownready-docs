@@ -180,11 +180,11 @@ Displays per-file estimated tokens and context-window consumption (green = OK, y
 
 ### Explorer right-click Quick Convert
 
-Register the Explorer context menu under **Settings → Display & Tools** (no admin rights required). Right-click one or more files/folders in Explorer and choose **Convert to output folder with MarkdownReady-Doc** to convert immediately using your latest GUI settings.
+Register the Explorer context menu under **Settings → Display & Tools** (no admin rights required). Right-click a file in Explorer (multiple files in the full edition) and choose **Convert with MarkdownReady-Doc (to output folder)** to convert immediately using your latest GUI settings. For a folder, right-click it and choose the **open** item to pass it to the app.
 
-!!! warning
+!!! note
 
-    In the current Microsoft Store edition, the menu items do not appear in Explorer even after you register them, because Windows keeps a Store app's registration isolated inside the app. Drag and drop files onto the app window instead.
+    In the Microsoft Store edition this works from version **2.0.6.0**. If you registered the menu in an earlier version, register it once more under **Settings → Display & Tools** after updating. The items may be grouped under the name `MarkdownReady-Doc`. In the Free edition the items are named `MarkdownReady-Doc Free`.
 
 
 When the after-conversion action is **Ask every time** (the default), the completion window offers **Copy for chat**, which copies the converted Markdown so you can paste it into an AI chat. It appears when the output is a single file of up to 8 MiB with no errors or skipped files.
@@ -261,7 +261,7 @@ In Separate-files mode, checkpoints in `_state\` let you choose **Resume** or **
 | Optional local AI NER model | `%LOCALAPPDATA%\MarkdownReady-Doc\models\pii_ner\` |
 | Right-click Quick Convert spool | `%LOCALAPPDATA%\MarkdownReady-Doc\quick_convert_spool\` |
 | Outlook / Thunderbird D&D temp files | `%TEMP%\markdownready_dropped_emails\` (auto-cleaned after 7 days) |
-| Explorer context menu (only if registered) | Registry `HKCU\Software\Classes\*\shell\MarkdownReadyConvert`, etc. |
+| Explorer context menu (only if registered) | `%LOCALAPPDATA%\Packages\<package name>\LocalState\explorer_menu.txt` |
 | Default output folder | `%USERPROFILE%\Documents\MarkdownReady-Doc_Output\` |
 
 ### Uninstall

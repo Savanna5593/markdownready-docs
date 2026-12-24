@@ -151,7 +151,7 @@ Runtime and bundled third-party components verified from `_internal/` and `pdf_t
 
 - **Build & startup optimization**: `build_exe.ps1` packages GUI and CLI sharing `_internal/` via PyInstaller `onedir` (`optimize=1`, `upx=False`, pruning ~750 unused Tcl/Tk files and lazy-importing OCR/NER), producing the app folder. `build_msix.ps1` builds the ~65.0 MB Store MSIX (441 files + `.sha256`) using Windows SDK `makepri`/`makeappx`.
 - **Code signing**: The Full and Free editions are distributed only through Microsoft Store, which signs them.
-- **Registry footprint**: Zero registry writes during normal operation; only optional Explorer context-menu registration writes to `HKCU\Software\Classes\*\shell\MarkdownReadyConvert` (cleanly removed on unregister).
+- **Registry footprint**: No registry writes for the Explorer context menu. From Microsoft Store version 2.0.6.0, a shell extension inside the package (`IExplorerCommand`) shows the menu; registering only creates `LocalState\explorer_menu.txt` in the app's own folder, and unregistering deletes it.
 
 ## 8. Limitations, Trade-offs, and Out of Scope
 
