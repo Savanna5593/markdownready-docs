@@ -6,7 +6,7 @@ title: MarkdownReady-Doc 技術ホワイトペーパー
 
 **多形式ビジネス文書の構造認識変換・オフライン 12 カテゴリ＋ONNX NER 機密保護・ローカル MCP 連携を支える設計とセキュリティ**
 
-<small>対象バージョン: v2.0.4.0 ・ 更新日: 2026-12-24<br>PDF 版は BOOTH の無料版・体験版 ZIP の docs フォルダーに同梱しています（このページが最新です）。</small>
+<small>対象バージョン: v2.0.4.0 ・ 更新日: 2026-12-24</small>
 
 ## 1. エグゼクティブサマリー
 
@@ -149,8 +149,8 @@ MarkdownReady-Doc v2.0.4.0 (CPython 3.13.15 / PyInstaller one-dir / Win x64)
 
 ## 7. ビルド・パッケージング・改ざん検証
 
-- **ビルド自動化と起動高速化**：`build_exe.ps1`（PyInstaller `onedir`, `optimize=1`, `upx=False`、不要な Tcl/Tk データ約 750 ファイルを剪定し、OCR/NER を遅延インポート）により GUI＋CLI 2 EXE 共有のアプリ一式（Free 版 ZIP は約 63.3 MB）をビルドし、`build_msix.ps1` で Windows SDK `makepri`/`makeappx` により Store 用 MSIX（約 65.0 MB・441 ファイル＋`.sha256`）を生成します。
-- **コード署名**：Microsoft Store 版は Microsoft により署名されます。BOOTH で配布する Free 版の ZIP は **未署名** のため、初回に SmartScreen 警告が表示されます（BOOTH の商品ページに記載の SHA-256 と照合できます）。
+- **ビルド自動化と起動高速化**：`build_exe.ps1`（PyInstaller `onedir`, `optimize=1`, `upx=False`、不要な Tcl/Tk データ約 750 ファイルを剪定し、OCR/NER を遅延インポート）により GUI＋CLI 2 EXE 共有のアプリ一式をビルドし、`build_msix.ps1` で Windows SDK `makepri`/`makeappx` により Store 用 MSIX（約 65.0 MB・441 ファイル＋`.sha256`）を生成します。
+- **コード署名**：Microsoft Store 版は Microsoft により署名されます。配布は製品版・Free 版とも Microsoft Store のみです。
 - **レジストリ**：通常利用では Windows レジストリへ書き込みません（ユーザーが「エクスプローラー右クリックメニュー登録」を明示実行した場合のみ `HKCU\Software\Classes\*\shell\MarkdownReadyConvert` 等へ登録し、解除時にクリーン削除します）。
 
 ## 8. 制約事項・設計上のトレードオフ・適用外スコープ

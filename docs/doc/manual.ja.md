@@ -6,7 +6,7 @@ title: MarkdownReady-Doc ユーザーマニュアル
 
 **PDF・Office・メール・ZIP・画像を完全ローカルで AI / RAG 向け Markdown へ一括変換する Windows アプリ**
 
-<small>対象バージョン: v2.0.4.0 ・ 更新日: 2026-12-24<br>PDF 版は BOOTH の無料版・体験版 ZIP の docs フォルダーに同梱しています（このページが最新です）。</small>
+<small>対象バージョン: v2.0.4.0 ・ 更新日: 2026-12-24</small>
 
 ## 1. はじめに
 
@@ -23,7 +23,7 @@ MarkdownReady-Doc は、PDF・Word・Excel・PowerPoint・メール（`.eml` / `
 |---|---|
 | OS | Windows 10（バージョン 1809 / Build 17763 以降）または Windows 11（64 ビット x64） |
 | 不要なもの | Python や Microsoft Office のインストールは不要 |
-| 配布形式 | 製品版：Microsoft Store（MSIX）。Free 版：Microsoft Store または BOOTH の ZIP |
+| 配布形式 | Microsoft Store（MSIX）。製品版・Free 版とも |
 | 対象外 | 32 ビット Windows、ARM64、macOS、Linux |
 
 ### 製品版と Free 版の違い
@@ -45,18 +45,6 @@ MarkdownReady-Doc は、PDF・Word・Excel・PowerPoint・メール（`.eml` / `
 ### 起動（Microsoft Store 版）
 
 Microsoft Store からインストールし、スタートメニューから **MarkdownReady-Doc** を起動します。
-
-### 展開と起動（BOOTH の Free 版 ZIP）
-
-1. ダウンロードした ZIP ファイルを右クリック → **プロパティ** を開き、「セキュリティ」欄に **許可する** がある場合はチェックを入れて **OK** を押します。
-2. ZIP を右クリック → **すべて展開** で任意の場所に展開します（ZIP の中から直接起動しないでください）。
-3. 展開したフォルダーの `MarkdownReady-Doc.exe` をダブルクリックします。
-4. 初回に「Windows によって PC が保護されました」と表示された場合は、**詳細情報** → **実行** を選びます（BOOTH の ZIP はコード署名を行っていないため表示されます）。
-
-!!! info
-
-    `_internal` フォルダーにはアプリの実行部品が入っています。移動・削除しないでください。
-
 
 ### 対応ファイル形式
 
@@ -250,14 +238,6 @@ Claude Desktop・Cursor・VS Code などの MCP 対応クライアントから�
 
 ## 10. よくある質問とトラブル対処
 
-#### 初回起動時に SmartScreen 警告が出る（BOOTH の Free 版 ZIP）
-
-BOOTH の ZIP はコード署名を行っていないため表示されます。ZIP のプロパティで「許可する」にチェックして展開し、**詳細情報 → 実行** で起動してください。BOOTH の商品ページに記載の SHA-256 と照合して改ざんがないことを確認できます。
-
-```powershell
-Get-FileHash .\MarkdownReady-Doc-Free-v2.0.4-win-x64.zip -Algorithm SHA256
-```
-
 #### Windows OCR で日本語が読み取れない
 
 Windows の **設定 → 時刻と言語 → 言語と地域** で日本語（OCR 機能付き）の言語パックが導入されているか確認してください。
@@ -285,11 +265,10 @@ Windows の **設定 → 時刻と言語 → 言語と地域** で日本語（OC
 
 1. 右クリックメニューを登録している場合は、先に **設定 → 表示・連携** から解除してください（または CLI で `context-menu --uninstall`）。
 2. **Microsoft Store（MSIX）版**：Windows の **設定 → アプリ → インストールされているアプリ** から `MarkdownReady-Doc` をアンインストールします。
-3. **BOOTH の Free 版 ZIP**：展開したフォルダーを削除します。
-4. 設定や取得済み AI モデルも消す場合は `%LOCALAPPDATA%\MarkdownReady-Doc` を削除します（変換済み Markdown は削除されません）。
+3. 設定や取得済み AI モデルも消す場合は `%LOCALAPPDATA%\MarkdownReady-Doc` を削除します（変換済み Markdown は削除されません）。
 
 ## 12. ライセンスとサポート
 
 - 本アプリは商用・非商用を問わずご利用いただけるプロプライエタリ製品です。再配布・転売は禁止です。
 - 組み込まれているサードパーティ製オープンソースソフトウェアの一覧とライセンス種別は「技術ホワイトペーパー」に記載しています。ライセンス全文はアプリ フォルダー内の `THIRD_PARTY_NOTICES.txt` と `licenses\` フォルダーに同梱しています。
-- サポートは再現可能な不具合報告を対象とします。お問い合わせは tri.harbor5593@gmail.com へお送りください（BOOTH の Free 版は BOOTH メッセージでも受け付けます）。機密文書は送らないでください。
+- サポートは再現可能な不具合報告を対象とします。お問い合わせは tri.harbor5593@gmail.com へお送りください。機密文書は送らないでください。

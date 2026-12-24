@@ -6,7 +6,7 @@ title: MarkdownReady-Doc Technical Whitepaper
 
 **Architecture, multi-format structural parsing, offline 12-category + ONNX NER privacy protection, and local stdio MCP integration**
 
-<small>Version: v2.0.4.0 ・ Updated: 2026-12-24<br>A PDF edition ships in the docs folder of the free/trial ZIP on BOOTH (this page is the latest).</small>
+<small>Version: v2.0.4.0 ・ Updated: 2026-12-24</small>
 
 ## 1. Executive Summary
 
@@ -149,8 +149,8 @@ Runtime and bundled third-party components verified from `_internal/` and `pdf_t
 
 ## 7. Build, Packaging, and Integrity Verification
 
-- **Build & startup optimization**: `build_exe.ps1` packages GUI and CLI sharing `_internal/` via PyInstaller `onedir` (`optimize=1`, `upx=False`, pruning ~750 unused Tcl/Tk files and lazy-importing OCR/NER), producing the app folder (the Free edition ZIP is ~63.3 MB). `build_msix.ps1` builds the ~65.0 MB Store MSIX (441 files + `.sha256`) using Windows SDK `makepri`/`makeappx`.
-- **Code signing**: The Microsoft Store edition is signed by Microsoft. The Free edition ZIP on BOOTH is **unsigned**, so SmartScreen warns on first launch (compare it with the SHA-256 on the BOOTH product page).
+- **Build & startup optimization**: `build_exe.ps1` packages GUI and CLI sharing `_internal/` via PyInstaller `onedir` (`optimize=1`, `upx=False`, pruning ~750 unused Tcl/Tk files and lazy-importing OCR/NER), producing the app folder. `build_msix.ps1` builds the ~65.0 MB Store MSIX (441 files + `.sha256`) using Windows SDK `makepri`/`makeappx`.
+- **Code signing**: The Full and Free editions are distributed only through Microsoft Store, which signs them.
 - **Registry footprint**: Zero registry writes during normal operation; only optional Explorer context-menu registration writes to `HKCU\Software\Classes\*\shell\MarkdownReadyConvert` (cleanly removed on unregister).
 
 ## 8. Limitations, Trade-offs, and Out of Scope

@@ -6,7 +6,7 @@ title: MarkdownReady-Email Technical Whitepaper
 
 **Architecture, verifiable offline execution, 5-layer local anonymization, strict immutability, and compliance engineering**
 
-<small>Version: v3.5.5 ・ Updated: 2026-12-24<br>A PDF edition ships in the docs folder of the free/trial ZIP on BOOTH (this page is the latest).</small>
+<small>Version: v3.5.5 ・ Updated: 2026-12-24</small>
 
 ## 1. Executive Summary
 
@@ -167,8 +167,8 @@ Shipping in `one-directory` layout keeps `_internal/pypff.cp313-win_amd64.pyd` i
 ## 7. Build, CI Quality Gates, Verification, and Storage
 
 - **Automated CI gates**: GitHub Actions (Windows x64 / Python 3.13) runs `pytest` (66 files, 624 test functions), `pip-audit`, `ruff`, `bandit`, `detect-secrets`, AST zero-network audit, SBOM/license verification, and packaged EXE smoke tests.
-- **Editions**: Full and Trial (30-message cap) editions share the exact same conversion engine, NER model, and GUI + CLI executables (the Trial ZIP is ~264 MB).
-- **Code signing & integrity**: The Microsoft Store edition is signed by Microsoft. The Trial ZIP on BOOTH is **unsigned** (SmartScreen warns on first run); verify it with the bundled `SHA256SUMS.txt` and the SHA-256 on the BOOTH product page.
+- **Editions**: Full and Trial (30-message cap) editions share the exact same conversion engine, NER model, and GUI + CLI executables.
+- **Code signing & integrity**: The full version and the Trial are distributed only through Microsoft Store, which signs them.
 - **Local storage & registry**: The application makes **zero Windows Registry calls** (`winreg` unused).
   - Settings: `%LOCALAPPDATA%\MarkdownReady-Email\settings.json`
   - Isolated temp sessions: `%LOCALAPPDATA%\MarkdownReady-Email\temp\sessions\`

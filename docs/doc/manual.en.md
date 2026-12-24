@@ -6,7 +6,7 @@ title: MarkdownReady-Doc User Manual
 
 **Local Windows app to convert PDF, Office, email, ZIP, and images into AI & RAG-ready Markdown**
 
-<small>Version: v2.0.4.0 ・ Updated: 2026-12-24<br>A PDF edition ships in the docs folder of the free/trial ZIP on BOOTH (this page is the latest).</small>
+<small>Version: v2.0.4.0 ・ Updated: 2026-12-24</small>
 
 ## 1. Introduction
 
@@ -23,7 +23,7 @@ MarkdownReady-Doc batch-converts business documents—PDF, Word, Excel, PowerPoi
 |---|---|
 | OS | Windows 10 (version 1809 / Build 17763 or later) or Windows 11 (64-bit x64) |
 | Not required | No separate Python or Microsoft Office installation needed |
-| Distribution | Full edition: Microsoft Store (MSIX). Free edition: Microsoft Store or ZIP on BOOTH |
+| Distribution | Microsoft Store (MSIX), for both the Full and Free editions |
 | Not supported | 32-bit Windows, ARM64, macOS, Linux |
 
 ### Full vs. Free Edition
@@ -45,18 +45,6 @@ MarkdownReady-Doc batch-converts business documents—PDF, Word, Excel, PowerPoi
 ### Launch (Microsoft Store)
 
 Install the app from Microsoft Store and start **MarkdownReady-Doc** from the Start menu.
-
-### Extract and launch (Free edition ZIP on BOOTH)
-
-1. Right-click the downloaded ZIP → **Properties**. If an **Unblock** checkbox appears under Security, check it and click **OK**.
-2. Right-click the ZIP → **Extract All** to any folder. Do not run from inside the ZIP.
-3. Double-click `MarkdownReady-Doc.exe`.
-4. If Windows shows "Windows protected your PC" on first launch, click **More info** → **Run anyway** (the BOOTH ZIP is unsigned).
-
-!!! info
-
-    Keep the `_internal` folder beside `MarkdownReady-Doc.exe`. Do not move or delete it.
-
 
 ### Supported input formats
 
@@ -248,14 +236,6 @@ Run any subcommand with `--help` for full options.
 
 ## 10. FAQ & troubleshooting
 
-#### Windows SmartScreen warns on first launch (Free edition ZIP on BOOTH)
-
-The BOOTH ZIP is unsigned. Unblock the ZIP in Properties before extracting, then click **More info → Run anyway**. Verify integrity against the SHA-256 on the BOOTH product page:
-
-```powershell
-Get-FileHash .\MarkdownReady-Doc-Free-v2.0.4-win-x64.zip -Algorithm SHA256
-```
-
 #### Windows OCR does not recognize Japanese (or another language)
 
 Open Windows **Settings → Time & language → Language & region** and confirm that the language pack with OCR support is installed.
@@ -283,11 +263,10 @@ In Separate-files mode, checkpoints in `_state\` let you choose **Resume** or **
 
 1. If you registered the Explorer right-click menu, remove it first under **Settings → Display & Tools** (or `MarkdownReady-Doc-CLI.exe context-menu --uninstall`).
 2. **Microsoft Store (MSIX)**: Uninstall `MarkdownReady-Doc` via Windows **Settings → Apps → Installed apps**.
-3. **Free edition ZIP on BOOTH**: Delete the extracted folder.
-4. To remove settings and downloaded AI models as well, delete `%LOCALAPPDATA%\MarkdownReady-Doc` (converted Markdown files remain intact).
+3. To remove settings and downloaded AI models as well, delete `%LOCALAPPDATA%\MarkdownReady-Doc` (converted Markdown files remain intact).
 
 ## 12. License & support
 
 - Provided as a proprietary product for personal and commercial use. Redistribution and resale are prohibited.
 - Embedded third-party open-source components and their licenses are listed in the Technical Whitepaper. Full license texts ship in `THIRD_PARTY_NOTICES.txt` and the `licenses\` folder inside the app folder.
-- Support covers reproducible bug reports. Contact: tri.harbor5593@gmail.com (for the Free edition on BOOTH, BOOTH messages also work). Do not send confidential documents.
+- Support covers reproducible bug reports. Contact: tri.harbor5593@gmail.com. Do not send confidential documents.

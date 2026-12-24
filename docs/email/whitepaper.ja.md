@@ -6,7 +6,7 @@ title: MarkdownReady-Email 技術ホワイトペーパー
 
 **完全オフラインのメール構造化・5 層匿名化・原本非破壊・完全会計照合を支えるアーキテクチャと検証可能なセキュリティ設計**
 
-<small>対象バージョン: v3.5.5 ・ 更新日: 2026-12-24<br>PDF 版は BOOTH の無料版・体験版 ZIP の docs フォルダーに同梱しています（このページが最新です）。</small>
+<small>対象バージョン: v3.5.5 ・ 更新日: 2026-12-24</small>
 
 ## 1. エグゼクティブサマリー
 
@@ -170,10 +170,9 @@ MarkdownReady-Email v3.5.5 (CPython 3.13.15 / PyInstaller one-dir / Win11 x64)
 ## 7. ビルド・CI 検証・改ざん検証・保存先
 
 - **自動品質ゲート（CI）**：GitHub Actions（Windows x64 / Python 3.13）にて、`pytest`（66 テストファイル・624 テスト関数）、`pip-audit`、`ruff`、`bandit`、`detect-secrets`、オフライン AST 静的監査、SBOM・ライセンス整合チェック、EXE ビルド＋スモークテストを実行しています。
-- **エディション構造**：製品版と無料体験版（Trial、先頭 30 通上限）は同一エンジン・同一 NER モデルを同梱し、エントリポイントの上限設定のみ異なります（両版とも GUI EXE + CLI EXE を収録。体験版 ZIP は約 264 MB）。
+- **エディション構造**：製品版と無料体験版（Trial、先頭 30 通上限）は同一エンジン・同一 NER モデルを同梱し、エントリポイントの上限設定のみ異なります（両版とも GUI EXE + CLI EXE を収録）。
 - **コード署名と完全性検証**：
-  - Microsoft Store 版は Microsoft により署名されます。
-  - BOOTH で配布する体験版の ZIP は **未署名** のため、初回起動時に SmartScreen 警告が表示されます。同梱の `SHA256SUMS.txt` と、BOOTH の商品ページに記載の SHA-256 で、改ざんがないことを確認できます。
+  - 製品版・体験版とも Microsoft Store のみで配布し、Microsoft により署名されます。
 - **ローカルデータ保存先とレジストリ**：
   - アプリケーション本体は Windows レジストリへ**一切読み書きしません**（`winreg` 呼び出しゼロ）。
   - 設定：`%LOCALAPPDATA%\MarkdownReady-Email\settings.json`

@@ -19,7 +19,7 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
     Convert PDF, Office, email, ZIP and images into AI & RAG-ready Markdown, fully offline
 
-    [User Manual](doc/manual.md) · [Technical Whitepaper](doc/whitepaper.md) · [Get it from Microsoft Store](https://apps.microsoft.com/detail/9NV9MRRGRVN1) · [Free version (BOOTH)](https://savanna5593.booth.pm/items/9037877)
+    [User Manual](doc/manual.md) · [Technical Whitepaper](doc/whitepaper.md) · [Get it from Microsoft Store](https://apps.microsoft.com/detail/9NV9MRRGRVN1) · [Free version (Microsoft Store)](https://apps.microsoft.com/detail/9PJ98H1588N7)
 
 -   :material-email-multiple: **MarkdownReady-Email** <small>v3.5.5</small>
 
@@ -27,7 +27,7 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
     Convert Outlook (PST / OST / MSG) and Thunderbird (MBOX / EML) mail into AI-ready Markdown
 
-    [User Manual](email/manual.md) · [Technical Whitepaper](email/whitepaper.md) · [Get it from Microsoft Store](https://apps.microsoft.com/detail/9N246SCC75JX) · [Free trial (BOOTH)](https://savanna5593.booth.pm/items/8940194)
+    [User Manual](email/manual.md) · [Technical Whitepaper](email/whitepaper.md) · [Get it from Microsoft Store](https://apps.microsoft.com/detail/9N246SCC75JX) · [Free trial (Microsoft Store)](https://apps.microsoft.com/detail/9P2VHQKMRX18)
 
 -   :material-movie-open: **MarkdownReady-Media** <small>v1.7.0</small>
 
@@ -55,8 +55,4 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
 </div>
 
-!!! info "PDF editions"
-
-    PDF editions for MarkdownReady-Doc and MarkdownReady-Email (Japanese / English) ship in the `docs` folder of the free/trial ZIP on BOOTH. This site has the latest content.
-
-For questions, email [tri.harbor5593@gmail.com](mailto:tri.harbor5593@gmail.com) (for the BOOTH free/trial versions, BOOTH messages also work). Do not send confidential documents.
+For questions, email [tri.harbor5593@gmail.com](mailto:tri.harbor5593@gmail.com). Do not send confidential documents.

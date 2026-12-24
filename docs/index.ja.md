@@ -19,7 +19,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     PDF・Office・メール・ZIP・画像を完全ローカルで AI / RAG 向け Markdown へ一括変換
 
-    [ユーザーマニュアル](doc/manual.md) ・ [技術ホワイトペーパー](doc/whitepaper.md) ・ [Microsoft Store で入手](https://apps.microsoft.com/detail/9NV9MRRGRVN1) ・ [無料版（BOOTH）](https://savanna5593.booth.pm/items/9037877)
+    [ユーザーマニュアル](doc/manual.md) ・ [技術ホワイトペーパー](doc/whitepaper.md) ・ [Microsoft Store で入手](https://apps.microsoft.com/detail/9NV9MRRGRVN1) ・ [無料版（Microsoft Store）](https://apps.microsoft.com/detail/9PJ98H1588N7)
 
 -   :material-email-multiple: **MarkdownReady-Email** <small>v3.5.5</small>
 
@@ -27,7 +27,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     Outlook（PST / OST / MSG）・Thunderbird（MBOX / EML）のメールを AI 向け Markdown に変換
 
-    [ユーザーマニュアル](email/manual.md) ・ [技術ホワイトペーパー](email/whitepaper.md) ・ [Microsoft Store で入手](https://apps.microsoft.com/detail/9N246SCC75JX) ・ [無料体験版（BOOTH）](https://savanna5593.booth.pm/items/8940194)
+    [ユーザーマニュアル](email/manual.md) ・ [技術ホワイトペーパー](email/whitepaper.md) ・ [Microsoft Store で入手](https://apps.microsoft.com/detail/9N246SCC75JX) ・ [無料体験版（Microsoft Store）](https://apps.microsoft.com/detail/9P2VHQKMRX18)
 
 -   :material-movie-open: **MarkdownReady-Media** <small>v1.7.0</small>
 
@@ -55,8 +55,4 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
 </div>
 
-!!! info "PDF 版について"
-
-    MarkdownReady-Doc と MarkdownReady-Email の PDF（日本語・英語）を、BOOTH の無料版・体験版 ZIP の `docs` フォルダーに同梱しています。最新の内容はこのサイトをご覧ください。
-
-お問い合わせは [tri.harbor5593@gmail.com](mailto:tri.harbor5593@gmail.com) へお送りください（BOOTH の無料版・体験版は BOOTH メッセージでも受け付けます）。機密文書は送らないでください。
+お問い合わせは [tri.harbor5593@gmail.com](mailto:tri.harbor5593@gmail.com) へお送りください。機密文書は送らないでください。
