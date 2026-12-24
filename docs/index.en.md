@@ -21,7 +21,7 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
     [User Manual](doc/manual.md) · [Technical Whitepaper](doc/whitepaper.md) · [Get it from Microsoft Store](https://apps.microsoft.com/detail/9NV9MRRGRVN1) · [Free version (Microsoft Store)](https://apps.microsoft.com/detail/9PJ98H1588N7)
 
--   :material-email-multiple: **MarkdownReady-Email** <small>v3.5.5</small>
+-   :material-email-multiple: **MarkdownReady-Email** <small>v3.5.8</small>
 
     ---
 

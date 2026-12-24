@@ -6,7 +6,7 @@ title: MarkdownReady-Email User Manual
 
 **Convert Outlook and Thunderbird mail into AI-ready Markdown on Windows**
 
-<small>Version: v3.5.6 ・ Updated: 2026-12-24</small>
+<small>Version: v3.5.8 ・ Updated: 2026-12-24</small>
 
 ## 1. Introduction
 
@@ -57,7 +57,7 @@ Install the app from Microsoft Store and start **MarkdownReady-Email** from the 
 | Input | Mail files or folders to convert. Drag & drop them onto the window or use the browse button. You can also drag messages straight from Outlook or Thunderbird |
 | Output folder | Where the Markdown files are saved |
 | Output mode & split size | How messages are grouped and the maximum size of one file |
-| Masking switch | Turns anonymization of personal and secret data on or off, and chooses **Replace** (pseudonyms) or **Redact** (blacked out, cannot be restored) |
+| Masking switch | Turns anonymization of personal and secret data on or off (ON at first use), sets the masking level (**Recommended** / **Strict**), and chooses **Replace** (pseudonyms) or **Redact** (blacked out, cannot be restored) |
 | Start conversion automatically on drop | ON (default): dropping starts conversion at once. OFF: items are only added to the input list; press **Start conversion** to convert them together |
 | Parallel workers (`-` / `+`) | Number of merge/cleanup jobs that run at the same time after conversion. Can be changed while running |
 | Log (ON / OFF) | Shows or hides the log panel at the bottom. The log is always in English |
@@ -72,7 +72,8 @@ The interface is available in 24 languages, with Dark and Light color themes.
 2. **Choose the output folder**: for example `C:\Users\<name>\Documents\Mail_MD`.
 3. **Choose the output mode** (see "5. Output modes"). If unsure, keep the default **Monthly + Individual**.
 4. **Choose the split size**: the default is 2 MiB. Pick a size that fits the upload limit of your AI service.
-5. Press **Start conversion**.
+5. **Check the masking**: at first use it is already ON at the Recommended level, so you can leave it as is. It hides names, phone numbers, email addresses, passwords and similar data, and keeps company names. Choose Strict to hide company names too, or turn masking off to output the text unmasked (see "7. Cloud AI Safe mode").
+6. Press **Start conversion**.
 
 ### While converting
 
@@ -112,6 +113,8 @@ When original HTML is ON, an `_original.html` file that shows the original layou
 
 ### Tab 2: Quotes, signatures & format
 
+While masking is ON (the first-run default), signatures and disclaimers are set to "Remove all".
+
 | Item | Details |
 |---|---|
 | Duplicate quote cleanup | Only quotes whose original message is present in the same conversion and verified to match are removed. Full-width `＞` multi-level quotes are supported as well as `>`. Quotes whose original is not found are kept to avoid losing information; only the leading quote marks are removed to make them easier to read |
@@ -126,8 +129,8 @@ Passwords, API keys, access tokens, PEM private keys and similar secrets are det
 | Mode | Effect on the text |
 |---|---|
 | `OFF` | No detection |
-| `WARN` (default) | Text is kept; findings are recorded in the reports |
-| `REDACT` | Replaced with `[REDACTED]` |
+| `WARN` (default when masking is OFF) | Text is kept; findings are recorded in the reports |
+| `REDACT` (when masking is ON, the first-run default) | Replaced with `[REDACTED]` |
 | `REMOVE` | The line is deleted |
 
 With **Record in log (values are never written)** ON, the location of each finding (file name, subject, line number, type, hash) is recorded in `_reports`. The secret values themselves are never saved.
@@ -154,7 +157,13 @@ In the GUI, safe defaults (manifest resume ON, SHA-256 verification ON, incremen
 
 ## 7. Cloud AI Safe mode
 
-A mode for mail you will upload to a cloud AI such as ChatGPT, Copilot or NotebookLM. It anonymizes personal data as well as secrets. Turn it on in **Conversion settings → Secret detection → Enable Cloud AI Safe mode**. Secret detection then switches to `REDACT` and signatures and disclaimers to "Remove all". On first use, masking is already ON at the Recommended level. Settings saved by an earlier version are not changed.
+A mode for mail you will upload to a cloud AI such as ChatGPT, Copilot or NotebookLM. It anonymizes personal data as well as secrets.
+
+- **First use**: it is already ON at the Recommended level. Nothing to set up.
+- **Updating from an earlier version**: your saved settings are kept. If masking is OFF, turn it on with the masking switch in the main window or in **Conversion settings → Secret detection → Enable Cloud AI Safe mode**.
+- **To output the text unmasked**: turn the masking switch in the main window OFF.
+
+While it is ON, secret detection is set to `REDACT` and signatures and disclaimers to "Remove all".
 
 ### Masking level
 
@@ -183,6 +192,7 @@ Choose it in the main window or in the conversion settings.
 
 - Because the same person or company always gets the same pseudonym, the AI can still follow who asked whom to do what.
 - No table linking pseudonyms to real names is saved. To keep numbers consistent when you convert again into the same output folder, `_reports\.pseudonym_vault.sqlite` stores **only salted HMAC-SHA256 hashes**.
+- Japanese surnames written without an honorific are also hidden by matching them against the sender, recipients and signature (3.5.8 and later). A surname can stay readable if the name appears in none of those places. Add names that must always be hidden to the custom dictionary.
 - Honorifics, technical terms (Windows / AWS / Teams, …), code blocks and URLs are kept.
 
 ### Main settings
@@ -259,7 +269,7 @@ Attachments are saved separately in `<output name>_attachments_local`, outside t
 | Name | Contents |
 |---|---|
 | `*.md` | Converted Markdown (monthly, per thread, per message or combined, depending on the mode) |
-| `…_files` folders | Attachments and, when enabled, `_original.html` |
+| `…_files` folders | Attachments and, when enabled, `_original.html`. While masking is ON (the first-run default) they are saved inside `<output name>_attachments_local` |
 | `_reports/conversion_summary.txt` | Totals: input, converted, skipped on resume, duplicates skipped, excluded, failed, reconciliation (`unexplained_diff`) and confirmation that the source hash did not change |
 | `_reports/messages.csv`, `issues_only.csv`, `failed_items.csv` | Result and error reason for each message |
 | `_reports/item_audit.jsonl` | Audit record for each message |

@@ -21,7 +21,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     [ユーザーマニュアル](doc/manual.md) ・ [技術ホワイトペーパー](doc/whitepaper.md) ・ [Microsoft Store で入手](https://apps.microsoft.com/detail/9NV9MRRGRVN1) ・ [無料版（Microsoft Store）](https://apps.microsoft.com/detail/9PJ98H1588N7)
 
--   :material-email-multiple: **MarkdownReady-Email** <small>v3.5.5</small>
+-   :material-email-multiple: **MarkdownReady-Email** <small>v3.5.8</small>
 
     ---
 
