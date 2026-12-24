@@ -19,7 +19,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     PDF・Office・メール・ZIP・画像を完全ローカルで AI / RAG 向け Markdown へ一括変換
 
-    [ユーザーマニュアル](doc/manual.md) ・ [技術ホワイトペーパー](doc/whitepaper.md) ・ [Gumroad で購入](https://harbortide.gumroad.com/l/markdownready-doc) ・ [無料版（BOOTH）](https://savanna5593.booth.pm/items/9037877)
+    [ユーザーマニュアル](doc/manual.md) ・ [技術ホワイトペーパー](doc/whitepaper.md) ・ [Microsoft Store で入手](https://apps.microsoft.com/detail/9NV9MRRGRVN1) ・ [無料版（BOOTH）](https://savanna5593.booth.pm/items/9037877)
 
 -   :material-email-multiple: **MarkdownReady-Email** <small>v3.5.2</small>
 
@@ -27,7 +27,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     Outlook（PST / OST / MSG）・Thunderbird（MBOX / EML）のメールを AI 向け Markdown に変換
 
-    [ユーザーマニュアル](email/manual.md) ・ [技術ホワイトペーパー](email/whitepaper.md) ・ [Gumroad で購入](https://harbortide.gumroad.com/l/markdownready-email) ・ [無料体験版（BOOTH）](https://savanna5593.booth.pm/items/8940194)
+    [ユーザーマニュアル](email/manual.md) ・ [技術ホワイトペーパー](email/whitepaper.md) ・ [Microsoft Store で入手](https://apps.microsoft.com/detail/9N246SCC75JX) ・ [無料体験版（BOOTH）](https://savanna5593.booth.pm/items/8940194)
 
 -   :material-movie-open: **MarkdownReady-Media** <small>v1.6.1</small>
 
@@ -35,7 +35,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     動画・音声をローカルで文字起こし・スライド抽出・AI 要約し、Markdown と HTML ビューアへ変換
 
-    [ユーザーマニュアル](media/manual.md) ・ [技術ホワイトペーパー](media/whitepaper.md) ・ [Gumroad で購入](https://harbortide.gumroad.com/l/markdownready-media)
+    [ユーザーマニュアル](media/manual.md) ・ [技術ホワイトペーパー](media/whitepaper.md) ・ [Microsoft Store で入手](https://apps.microsoft.com/detail/9NRDK4LZSWNC)
 
 -   :material-archive: **MarkdownReady-Archive** <small>v1.0.0</small>
 
@@ -43,7 +43,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     圧縮アーカイブを解凍せずに閲覧・検索・切り出し・機密マスクし、AI 向け Markdown へ抽出
 
-    [ユーザーマニュアル](archive/manual.md) ・ [技術ホワイトペーパー](archive/whitepaper.md) ・ [Gumroad で購入](https://harbortide.gumroad.com/l/markdownready-archive)
+    [ユーザーマニュアル](archive/manual.md) ・ [技術ホワイトペーパー](archive/whitepaper.md) ・ [Microsoft Store で入手](https://apps.microsoft.com/detail/9PMBX78R75ZX)
 
 -   :material-shield-check: **MarkdownReady-Mask** <small>v1.0.0</small>
 

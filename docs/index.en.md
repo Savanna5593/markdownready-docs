@@ -19,7 +19,7 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
     Convert PDF, Office, email, ZIP and images into AI & RAG-ready Markdown, fully offline
 
-    [User Manual](doc/manual.md) · [Technical Whitepaper](doc/whitepaper.md) · [Buy on Gumroad](https://harbortide.gumroad.com/l/markdownready-doc) · [Free version (BOOTH)](https://savanna5593.booth.pm/items/9037877)
+    [User Manual](doc/manual.md) · [Technical Whitepaper](doc/whitepaper.md) · [Get it from Microsoft Store](https://apps.microsoft.com/detail/9NV9MRRGRVN1) · [Free version (BOOTH)](https://savanna5593.booth.pm/items/9037877)
 
 -   :material-email-multiple: **MarkdownReady-Email** <small>v3.5.2</small>
 
@@ -27,7 +27,7 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
     Convert Outlook (PST / OST / MSG) and Thunderbird (MBOX / EML) mail into AI-ready Markdown
 
-    [User Manual](email/manual.md) · [Technical Whitepaper](email/whitepaper.md) · [Buy on Gumroad](https://harbortide.gumroad.com/l/markdownready-email) · [Free trial (BOOTH)](https://savanna5593.booth.pm/items/8940194)
+    [User Manual](email/manual.md) · [Technical Whitepaper](email/whitepaper.md) · [Get it from Microsoft Store](https://apps.microsoft.com/detail/9N246SCC75JX) · [Free trial (BOOTH)](https://savanna5593.booth.pm/items/8940194)
 
 -   :material-movie-open: **MarkdownReady-Media** <small>v1.6.1</small>
 
@@ -35,7 +35,7 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
     Transcribe, extract slides and summarize video & audio locally into Markdown and an offline HTML viewer
 
-    [User Manual](media/manual.md) · [Technical Whitepaper](media/whitepaper.md) · [Buy on Gumroad](https://harbortide.gumroad.com/l/markdownready-media)
+    [User Manual](media/manual.md) · [Technical Whitepaper](media/whitepaper.md) · [Get it from Microsoft Store](https://apps.microsoft.com/detail/9NRDK4LZSWNC)
 
 -   :material-archive: **MarkdownReady-Archive** <small>v1.0.0</small>
 
@@ -43,7 +43,7 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
     Browse, search, slice and mask compressed archives without unpacking, and extract AI-ready Markdown
 
-    [User Manual](archive/manual.md) · [Technical Whitepaper](archive/whitepaper.md) · [Buy on Gumroad](https://harbortide.gumroad.com/l/markdownready-archive)
+    [User Manual](archive/manual.md) · [Technical Whitepaper](archive/whitepaper.md) · [Get it from Microsoft Store](https://apps.microsoft.com/detail/9PMBX78R75ZX)
 
 -   :material-shield-check: **MarkdownReady-Mask** <small>v1.0.0</small>
 
