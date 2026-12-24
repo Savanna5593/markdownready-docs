@@ -6,13 +6,13 @@ title: MarkdownReady-Archive Technical Whitepaper
 
 **Architecture, zero-unpack in-memory archive traversal, deterministic 16-category masking, local-only processing, and engineering trade-offs**
 
-<small>Version: v1.0.0.0 ・ Updated: 2026-12-09<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v1.0.1.0 ・ Updated: 2026-12-09<br>A PDF edition ships in the docs folder of the product ZIP.</small>
 
 ## 1. Executive Summary
 
 Incident triage, support bundle inspection, and security audits regularly require digging into deeply nested ZIP, TAR, 7z, ISO, or EVF log archives, isolating relevant log windows, and scrubbing IP addresses, hostnames, credentials, and personal data before sharing with generative AI (ChatGPT, Claude, GitHub Copilot) or external vendors. Unpacking gigabytes of archives onto disk wastes space and time while increasing the risk of accidental data leakage.
 
-**MarkdownReady-Archive (v1.0.0.0)** is a 64-bit Windows desktop and CLI tool that mounts nested archives as a single in-memory virtual tree **without unpacking to disk**, combining full-text `grep`, time/keyword slicing, deterministic 16-category masking, and AI-ready Markdown extraction, all processed locally on your PC.
+**MarkdownReady-Archive (v1.0.1.0)** is a 64-bit Windows desktop and CLI tool that mounts nested archives as a single in-memory virtual tree **without unpacking to disk**, combining full-text `grep`, time/keyword slicing, deterministic 16-category masking, and AI-ready Markdown extraction, all processed locally on your PC.
 
 This whitepaper gives prospective buyers, IT administrators, and security reviewers a transparent, code- and build-verified overview of the application's architecture, processing pipeline, local processing and network scope, path-traversal defenses, third-party dependencies and license inventory, and honest engineering limitations.
 
@@ -28,7 +28,7 @@ This whitepaper gives prospective buyers, IT administrators, and security review
 MarkdownReady-Archive is built on **Python 3.13.15** and **PySide6 6.12.1 (Qt for Python / Qt 6.12.1 Widgets)**, packaged with PyInstaller 6.22.3 (`optimize=2`, `upx=False`, OneDir `COLLECT` layout) for 64-bit Windows 10/11.
 
 ```text
-MarkdownReady-Archive v1.0.0.0 (CPython 3.13.15 / PySide6 6.12.1 / Win x64)
+MarkdownReady-Archive v1.0.1.0 (CPython 3.13.15 / PySide6 6.12.1 / Win x64)
 ├── main.py                      Entry point (routes CLI flags to core.cli without importing Qt)
 │
 ├── core/ (GUI-independent domain engine)

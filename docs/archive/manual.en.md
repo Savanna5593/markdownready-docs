@@ -6,7 +6,7 @@ title: MarkdownReady-Archive User Manual
 
 **Browse, search, slice, mask sensitive data, and extract logs from compressed archives into AI-ready Markdown without unpacking**
 
-<small>Version: v1.0.0.0 ・ Updated: 2026-12-09<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v1.0.1.0 ・ Updated: 2026-12-09<br>A PDF edition ships in the docs folder of the product ZIP.</small>
 
 ## 1. Introduction
 
@@ -116,10 +116,12 @@ Shown once an archive is loaded:
 |---|---|
 | Text, logs and config files | `*.log`, `*.txt`, `*.out`, `*.csv`, `*.json`, `*.xml`, `*.conf`, `*.yml`, `*.evtx`, … |
 | Error and exception logs | `*error*`, `*fail*`, `*exception*`, `*fatal*`, `*warn*` |
-| Web and API server logs | `*access*.log`, `*request*.log`, `*nginx*.log`, `*apache*.log`, `*http*.log` |
-| System and container logs | `syslog*`, `messages*`, `journal*`, `*docker*.log`, `*kube*.log`, `*.evtx` |
+| Web and API server logs | `*access*.log*`, `*access_log*`, `*request*.log*`, `*nginx*.log*`, `*/nginx/*.log*`, `*/httpd/*_log*`, … |
+| System and container logs | `syslog*`, `messages*`, `journal*`, `*docker*.log`, `*kube*.log`, `*.evtx`, `*/containers/*.log*`, … |
 
 When saving checked files as a preset (**Save preset**), dates, timestamps, UUIDs, hashes, and rotating numbers are automatically generalized into `*` wildcards (e.g., `app_2026_01_01__12_00_00.log` → `app_*.log`). Presets can be imported and exported as JSON for team sharing.
+
+Patterns are tested against the file name. To choose files by folder, include `/` in the pattern (e.g., `*/nginx/*`).
 
 ### Log slicing (`More settings…` → `Log slicing` tab)
 
@@ -215,7 +217,7 @@ Exit codes: `0` success, `1` execution error / partial failure, `2` invalid argu
 The portable ZIP is unsigned. Unblock the ZIP in Properties before extracting, then click **More info → Run anyway**. Verify integrity against the published SHA-256 hash:
 
 ```powershell
-Get-FileHash .\MarkdownReady-Archive-v1.0.0-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\MarkdownReady-Archive-v1.0.1.0-win-x64.zip -Algorithm SHA256
 ```
 
 #### Cannot open a password-protected ZIP

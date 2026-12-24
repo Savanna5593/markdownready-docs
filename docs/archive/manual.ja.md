@@ -6,7 +6,7 @@ title: MarkdownReady-Archive ユーザーマニュアル
 
 **圧縮アーカイブを解凍せず閲覧・検索・切り出し・機密マスクし、AI 向け Markdown へ抽出する Windows アプリ**
 
-<small>対象バージョン: v1.0.0.0 ・ 更新日: 2026-12-09<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
+<small>対象バージョン: v1.0.1.0 ・ 更新日: 2026-12-09<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
 
 ## 1. はじめに
 
@@ -118,10 +118,12 @@ MarkdownReady-Archive は、ZIP・TAR・7z・ISO やサーバーサポートバ�
 |---|---|
 | テキスト・ログ・設定ファイル全般 | `*.log`, `*.txt`, `*.out`, `*.csv`, `*.json`, `*.xml`, `*.conf`, `*.yml`, `*.evtx` 等 |
 | エラー・例外ログ | `*error*`, `*fail*`, `*exception*`, `*fatal*`, `*warn*` |
-| Web・API サーバーログ | `*access*.log`, `*request*.log`, `*nginx*.log`, `*apache*.log`, `*http*.log` |
-| システム・コンテナログ | `syslog*`, `messages*`, `journal*`, `*docker*.log`, `*kube*.log`, `*.evtx` |
+| Web・API サーバーログ | `*access*.log*`, `*access_log*`, `*request*.log*`, `*nginx*.log*`, `*/nginx/*.log*`, `*/httpd/*_log*` 等 |
+| システム・コンテナログ | `syslog*`, `messages*`, `journal*`, `*docker*.log`, `*kube*.log`, `*.evtx`, `*/containers/*.log*` 等 |
 
 ツリーでファイルを選んで **プリセット保存** を押すと、ファイル名に含まれる日付・時刻・UUID・ハッシュ・連番を自動で `*` ワイルドカード化したパターン（例: `app_2026_01_01__12_00_00.log` → `app_*.log`）を作成でき、JSON 形式でチーム共有（インポート／エクスポート）も可能です。
+
+パターンはファイル名と照合します。フォルダーで選ぶ場合は、`*/nginx/*` のように `/` を含めて書いてください。
 
 ### ログ切り出し条件（詳細設定 → ログ切り出し条件タブ）
 
@@ -217,7 +219,7 @@ IP アドレス（IPv4/IPv6）、メールアドレス、API キー／JWT／パ�
 ポータブル版はコード署名を行っていないため表示されます。ZIP のプロパティで「許可する」をチェックして展開し、**詳細情報 → 実行** で起動できます。配布ページの SHA-256 と一致するか確認すると安全です。
 
 ```powershell
-Get-FileHash .\MarkdownReady-Archive-v1.0.0-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\MarkdownReady-Archive-v1.0.1.0-win-x64.zip -Algorithm SHA256
 ```
 
 #### パスワード付き ZIP が開けない
