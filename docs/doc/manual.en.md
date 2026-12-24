@@ -186,7 +186,7 @@ When the after-conversion action is **Ask every time** (the default), the comple
 
 ### Local MCP Server
 
-Includes a local **JSON-RPC 2.0 over stdio MCP server** (opens no network ports) for Claude Desktop, Cursor, and VS Code. Open **Settings → Display & Tools → MCP Server Setup…** to pick an allowed `--root` directory and masking level and copy the ready-to-paste client JSON configuration. For a limitation in the Microsoft Store edition, see "9. Command line (CLI)".
+Includes a local **JSON-RPC 2.0 over stdio MCP server** (opens no network ports) for Claude Desktop, Cursor, and VS Code. Open **Settings → Display & Tools → MCP Server Setup…** to pick an allowed `--allowed-dir` directory and masking level and copy the ready-to-paste client JSON configuration. For a limitation in the Microsoft Store edition, see "9. Command line (CLI)".
 
 ## 8. Output structure
 
@@ -215,11 +215,11 @@ Includes a local **JSON-RPC 2.0 over stdio MCP server** (opens no network ports)
 
 
 ```powershell
-# Batch convert a folder (Cloud Safe mode, token splitting, OCR enabled)
-.\MarkdownReady-Doc-CLI.exe convert "C:\Docs" -o "C:\Out" --keep-folder-structure --redact pseudonymize --cloud-safe --split-tokens 50000 --ocr
+# Batch convert a folder (mask all categories, token splitting, OCR enabled)
+.\MarkdownReady-Doc-CLI.exe convert --dir "C:\Docs" --output-dir "C:\Out" --redact all --split-tokens 50000 --ocr
 
 # Check token budget
-.\MarkdownReady-Doc-CLI.exe tokens "C:\Out" --model claude
+.\MarkdownReady-Doc-CLI.exe tokens --dir "C:\Out" --model claude
 
 # Restore an AI reply locally
 .\MarkdownReady-Doc-CLI.exe restore --map "C:\Out\_redaction\redaction_map_20261209_120000.json" --input "C:\Temp\reply.md" --output "C:\Temp\restored.md"
@@ -229,7 +229,7 @@ Includes a local **JSON-RPC 2.0 over stdio MCP server** (opens no network ports)
 .\MarkdownReady-Doc-CLI.exe ner-pack --download
 
 # Start local stdio MCP server (invoked by MCP clients)
-.\MarkdownReady-Doc-CLI.exe mcp --root "C:\Docs" --redact pseudonymize --cloud-safe
+.\MarkdownReady-Doc-CLI.exe mcp --allowed-dir "C:\Docs" --redact all --enforce-redaction
 ```
 
 Run any subcommand with `--help` for full options.

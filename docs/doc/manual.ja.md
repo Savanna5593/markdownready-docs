@@ -188,7 +188,7 @@ Microsoft Store からインストールし、スタートメニューから **M
 
 ### ローカル MCP サーバー連携
 
-Claude Desktop・Cursor・VS Code などの MCP 対応クライアントから、ローカル文書を安全に検索・オンデマンド変換できる **stdio 型 MCP サーバー**（ポート開放なし）を内蔵しています。**設定 → 表示・連携 → MCP サーバー連携設定…** で対象フォルダー（`--root`）とマスクレベルを選び、生成された JSON 設定をクライアントへ貼り付けて利用します。Microsoft Store 版での制限は「9. コマンドライン（CLI）」をご確認ください。
+Claude Desktop・Cursor・VS Code などの MCP 対応クライアントから、ローカル文書を安全に検索・オンデマンド変換できる **stdio 型 MCP サーバー**（ポート開放なし）を内蔵しています。**設定 → 表示・連携 → MCP サーバー連携設定…** で対象フォルダー（`--allowed-dir`）とマスクレベルを選び、生成された JSON 設定をクライアントへ貼り付けて利用します。Microsoft Store 版での制限は「9. コマンドライン（CLI）」をご確認ください。
 
 ## 8. 出力ファイル構成
 
@@ -217,11 +217,11 @@ Claude Desktop・Cursor・VS Code などの MCP 対応クライアントから�
 
 
 ```powershell
-# フォルダー一括変換（クラウド安全モード・トークン分割・OCR有効）
-.\MarkdownReady-Doc-CLI.exe convert "C:\Docs" -o "C:\Out" --keep-folder-structure --redact pseudonymize --cloud-safe --split-tokens 50000 --ocr
+# フォルダー一括変換（全種類マスク・トークン分割・OCR 有効）
+.\MarkdownReady-Doc-CLI.exe convert --dir "C:\Docs" --output-dir "C:\Out" --redact all --split-tokens 50000 --ocr
 
 # トークン予算の確認
-.\MarkdownReady-Doc-CLI.exe tokens "C:\Out" --model claude
+.\MarkdownReady-Doc-CLI.exe tokens --dir "C:\Out" --model claude
 
 # AI 回答をローカルで復元
 .\MarkdownReady-Doc-CLI.exe restore --map "C:\Out\_redaction\redaction_map_20261209_120000.json" --input "C:\Temp\reply.md" --output "C:\Temp\restored.md"
@@ -231,7 +231,7 @@ Claude Desktop・Cursor・VS Code などの MCP 対応クライアントから�
 .\MarkdownReady-Doc-CLI.exe ner-pack --download
 
 # ローカル MCP サーバー起動（クライアント設定から自動呼び出し）
-.\MarkdownReady-Doc-CLI.exe mcp --root "C:\Docs" --redact pseudonymize --cloud-safe
+.\MarkdownReady-Doc-CLI.exe mcp --allowed-dir "C:\Docs" --redact all --enforce-redaction
 ```
 
 各コマンドの詳細は `--help` で確認できます。

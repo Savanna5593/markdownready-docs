@@ -272,7 +272,7 @@ Attachments are saved separately in `<output name>_attachments_local`, outside t
 .\MarkdownReady-Email-CLI.exe convert --pst "C:\Mail\archive.pst" --output-dir "C:\Out" --mode both
 
 # Convert in Cloud AI Safe mode
-.\MarkdownReady-Email-CLI.exe convert --input mail.pst --output out --profile CLOUD_AI_SAFE
+.\MarkdownReady-Email-CLI.exe convert --pst "C:\Mail\archive.pst" --output-dir "C:\Out" --profile CLOUD_AI_SAFE
 
 # Anonymize an existing Markdown file
 .\MarkdownReady-Email-CLI.exe clean-md --input notes.md --output safe\notes.md --profile CLOUD_AI_SAFE

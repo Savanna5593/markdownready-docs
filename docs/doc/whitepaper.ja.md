@@ -99,7 +99,7 @@ MarkdownReady-Doc v2.0.4.0 (CPython 3.13.15 / PyInstaller one-dir / Win x64)
 
 - **プロトコル**：**JSON-RPC 2.0 over stdio**（プロトコルバージョン `2024-11-05`）。TCP/HTTP ポートを一切開かず、Claude Desktop・Cursor・VS Code 等のローカル子プロセスとして安全に通信します。
 - **提供ツール（4 種）**：`list_documents`、`convert_document`（マスク・クラウド安全・OCR 対応）、`estimate_tokens`、`inspect_document`。
-- **サンドボックス境界**：起動時の `--root` 許可ディレクトリ外へのアクセス（シンボリックリンク脱出を含む）を厳格に拒否し、ZIP パスワード等の機密をログ・レスポンスへ露出しません。
+- **サンドボックス境界**：起動時の `--allowed-dir` 許可ディレクトリ外へのアクセス（シンボリックリンク脱出を含む）を厳格に拒否し、ZIP パスワード等の機密をログ・レスポンスへ露出しません。
 
 ## 5. プライバシー・セキュリティ・ネットワーク挙動監査
 

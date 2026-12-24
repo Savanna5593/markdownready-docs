@@ -99,7 +99,7 @@ Continuous precision/recall/F1 benchmarking runs against a 143-case Japanese bus
 
 - **Protocol**: **JSON-RPC 2.0 over stdio** (`protocolVersion: "2024-11-05"`), opening zero TCP/HTTP network ports.
 - **Tools (4)**: `list_documents`, `convert_document` (with masking, Cloud Safe, and OCR), `estimate_tokens`, and `inspect_document`.
-- **Sandbox enforcement**: Strictly blocks access outside the `--root` directory (including symlink escapes) and never leaks ZIP passwords or secrets into logs or responses.
+- **Sandbox enforcement**: Strictly blocks access outside the `--allowed-dir` directory (including symlink escapes) and never leaks ZIP passwords or secrets into logs or responses.
 
 ## 5. Privacy, Security, and Network Audit
 
