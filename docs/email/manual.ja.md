@@ -300,9 +300,9 @@ MarkdownReady-Email-CLI.exe diagnostics --zip "C:\Out\diagnostics.zip"
 | オプション | 内容 |
 |---|---|
 | `--profile CLOUD_AI_SAFE` | クラウドAI安全モード（強さは「しっかり」） |
-| `--mask-level recommended\|strict` | マスクの強さ（おすすめ／しっかり） |
+| `--mask-level recommended` / `strict` | マスクの強さ（おすすめ／しっかり） |
 | `--mask-pii` / `--no-mask-pii` | 個人情報の匿名化の ON / OFF |
-| `--ner-mode auto\|on\|off` | AI 固有名詞検出。`on` はモデルが使えないとき `BLOCKED` |
+| `--ner-mode auto` / `on` / `off` | AI 固有名詞検出。`on` はモデルが使えないとき `BLOCKED` |
 | `--full-headers` | 匿名化時も宛先などの詳細な見出しを出力 |
 | `--custom-dict PATH` | カスタム辞書 |
 | `--readiness-gate` / `--no-readiness-gate` | アップロード前チェックの実行／省略 |

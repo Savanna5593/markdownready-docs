@@ -300,9 +300,9 @@ MarkdownReady-Email-CLI.exe diagnostics --zip "C:\Out\diagnostics.zip"
 | Option | Details |
 |---|---|
 | `--profile CLOUD_AI_SAFE` | Cloud AI Safe mode (at the Strict level) |
-| `--mask-level recommended\|strict` | Masking level |
+| `--mask-level recommended` / `strict` | Masking level |
 | `--mask-pii` / `--no-mask-pii` | Turn anonymization of personal data on / off |
-| `--ner-mode auto\|on\|off` | AI named-entity detection. With `on`, the result is `BLOCKED` if the model cannot be used |
+| `--ner-mode auto` / `on` / `off` | AI named-entity detection. With `on`, the result is `BLOCKED` if the model cannot be used |
 | `--full-headers` | Output detailed headings (To, CC, …) even when anonymizing |
 | `--custom-dict PATH` | Custom dictionary |
 | `--readiness-gate` / `--no-readiness-gate` | Run / skip the Upload Readiness Gate |
