@@ -4,21 +4,21 @@ title: MarkdownReady-Archive 技術ホワイトペーパー
 
 # MarkdownReady-Archive 技術ホワイトペーパー
 
-**解凍不要のインメモリ多重アーカイブ走査・16 カテゴリ機密マスク・完全オフライン保証を支えるアーキテクチャと検証済み技術仕様**
+**解凍不要のインメモリ多重アーカイブ走査・16 カテゴリ機密マスク・ローカル完結処理を支えるアーキテクチャと検証済み技術仕様**
 
 <small>対象バージョン: v1.0.0.0 ・ 更新日: 2026-12-09<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
 
 ## 1. エグゼクティブサマリー
 
-サーバー障害調査・サポートバンドル解析・セキュリティ監査の現場では、ZIP・TAR・7z・ISO・OpenVOS ログが何重にも入れ子になった巨大アーカイブから、必要なログファイルだけを素早く見つけ出し、IP アドレス・ホスト名・認証情報・個人情報を確実にマスクしたうえで生成 AI（ChatGPT・Claude・GitHub Copilot 等）や外部ベンダーへ渡す作業が日常的に発生します。従来の「ディスクへ全展開 → grep → 手作業でマスク」という運用は、ディスク容量・時間・展開漏れや機密情報の誤共有リスクという課題を抱えています。
+サーバー障害調査・サポートバンドル解析・セキュリティ監査の現場では、ZIP・TAR・7z・ISO・EVF ログが何重にも入れ子になった巨大アーカイブから、必要なログファイルだけを素早く見つけ出し、IP アドレス・ホスト名・認証情報・個人情報を確実にマスクしたうえで生成 AI（ChatGPT・Claude・GitHub Copilot 等）や外部ベンダーへ渡す作業が日常的に発生します。従来の「ディスクへ全展開 → grep → 手作業でマスク」という運用は、ディスク容量・時間・展開漏れや機密情報の誤共有リスクという課題を抱えています。
 
 **MarkdownReady-Archive（v1.0.0.0）** は、これらの圧縮アーカイブを **ディスクへ丸ごと展開せず**、メモリ上で単一ツリーとして高速走査・全文検索・時刻/キーワード切り出し・16 カテゴリ機密マスキング・AI 向け Markdown 抽出まで完結させる Windows 64 ビット向けデスクトップ／CLI アプリケーションです。
 
-本ホワイトペーパーは、購入検討者・IT 管理者・セキュリティ監査担当者が本製品の内部構造を透明に評価できるよう、アーキテクチャ、アルゴリズム、完全オフライン保証、パストラバーサル対策、同梱 OSS とライセンス状況、および設計上の制約事項をソースコードとビルド成果物の実測に基づいて網羅的に公開します。
+本ホワイトペーパーは、購入検討者・IT 管理者・セキュリティ監査担当者が本製品の内部構造を透明に評価できるよう、アーキテクチャ、アルゴリズム、ローカル完結処理と通信の範囲、パストラバーサル対策、同梱 OSS とライセンス状況、および設計上の制約事項をソースコードとビルド成果物の実測に基づいて網羅的に公開します。
 
 ### 設計の 4 原則
 
-1. **完全オフラインとネットワーク機能の排除（Zero Network）**：ソースコード全体で外部通信・テレメトリ・サブプロセス起動を行わず、ビルド設定からも `PySide6.QtNetwork`・`http`・`libssl-3.dll` を除外しています。
+1. **処理はすべて PC 内で完結（Local Processing）**：アーカイブの読み込み・検索・マスク・抽出・復元で外部通信やテレメトリを行いません。通信するのは Gumroad の ZIP 版のライセンス認証だけです（付録参照）。ビルド設定からも `PySide6.QtNetwork`・`http`・`libssl-3.dll` を除外しています。
 2. **解凍不要のインメモリ仮想ツリーと読み取り専用保証（Read-Only In-Memory）**：入力アーカイブは常に `"rb"`（読み取り専用）で開き、多重ネスト構造を仮想パスチェーンとしてメモリ上で表現し、必要なエントリだけを狙い撃ち抽出します。
 3. **決定論的高精度マスキングとローカル復元（Deterministic Masking & Unmask）**：AI/LLM に依存しない 16 カテゴリの決定論的ルール・辞書・検証・エントロピー・文脈スコア・2 パス横断伝播により、再現性・高速性・精度を両立し、別フォルダ隔離の対応表 JSON でローカル復元できます。
 4. **GUI / CLI 統一コア（Dual-Mode Architecture）**：GUI 非依存の `core/` パッケージを共有し、CLI 実行時は Qt を一切インポートせず高速ヘッドレス動作します。
@@ -39,14 +39,14 @@ MarkdownReady-Archive v1.0.0.0 (CPython 3.13.15 / PySide6 6.12.1 / Win x64)
 │   ├── ja_name_data.py          自作オフライン日本語辞書 (姓1,142語・敬称23語・ベンダー保護147語)
 │   ├── search.py                ArchiveContentSearcher (並列 grep) / slice_log_text (時刻・キーワード切出し)
 │   ├── evtx_parser.py           Windows wevtapi.dll ctypes 直接バインディング (.evtx 構造化変換)
-│   ├── openvos.py               Stratus OpenVOS EVF/USAVE パーサー＆完全展開 (512 MiB 上限)
+│   ├── evf_archive.py               EVF パーサー＆完全展開 (512 MiB 上限)
 │   ├── markdown_merger.py       目次・アンカー付き Markdown 統合 (コードフェンス保護見出し降格)
 │   ├── presets.py               内蔵 4 プリセット・スマートワイルドカード自動汎化・JSON 共有
 │   └── cli.py                   argparse ヘッドレス CLI (--list / --search / --extract / --merge / --unmask)
 │
 └── gui/ (PySide6 デスクトップ UI・24 言語・Dark/Light テーマ)
     ├── main_window.py           2段パンくず・ツリー・検索・3設定カード・レスポンシブツールバー
-    ├── worker.py                QThread 非同期ワーカー 5 種 (Scan/Search/Extract/OpenVOS/Preview)
+    ├── worker.py                QThread 非同期ワーカー 5 種 (Scan/Search/Extract/EVF/Preview)
     ├── advanced_options_dialog.py / mask_preview_dialog.py / unmask_dialog.py
     ├── merge_markdown_dialog.py / preset_dialog.py / add_to_preset_dialog.py / app_settings_dialog.py
     └── theme.py / icons.py / i18n.py (781キー・24言語ランタイム翻訳) / log_preview.py
@@ -56,7 +56,7 @@ MarkdownReady-Archive v1.0.0.0 (CPython 3.13.15 / PySide6 6.12.1 / Win x64)
 
 ### 3.1 多重ネスト・インメモリ走査（`ArchiveScanner`）
 
-1. **形式判定とヘッダー自動検出**：19 種の拡張子（`.zip`, `.jar`, `.war`, `.tar`, `.tar.gz`, `.tgz`, `.tar.bz2`, `.tbz2`, `.tar.xz`, `.txz`, `.7z`, `.iso`, `.gz`, `.bz2`, `.xz`, `.evf`, `.evf.gz`, `.save.evf`, `.save.evf.gz`）に加え、先頭ヘッダー（`VOS ... sequential (0|128) encapsulated not_encoded`）から OpenVOS アーカイブを自動認識します。
+1. **形式判定とヘッダー自動検出**：19 種の拡張子（`.zip`, `.jar`, `.war`, `.tar`, `.tar.gz`, `.tgz`, `.tar.bz2`, `.tbz2`, `.tar.xz`, `.txz`, `.7z`, `.iso`, `.gz`, `.bz2`, `.xz`, `.evf`, `.evf.gz`, `.save.evf`, `.save.evf.gz`）に加え、先頭ヘッダーから EVF アーカイブを自動認識します。
 2. **高速並列走査と Intel ISA-L SIMD**：ルート ZIP 内に 2 個以上のネストアーカイブがある場合、`ThreadPoolExecutor(max_workers=min(4, n, max(2, cpu)))` で独立した読み取りハンドルを開いて並列走査します（C レベルの zlib/ISA-L 展開中は GIL が解放されます）。`.tar.gz` / `.tgz` は `isal.igzip.IGzipFile` と 1 MB バッファのストリーム走査（`mode="r|"`）により Python 標準 `gzip` 比 2〜5 倍で高速展開します。
 3. **文字コード修復とネスト境界**：ZIP 内の非 UTF-8 日本語ファイル名（CP932 / Shift_JIS、`0x5C` バイト問題を含む）は `orig_filename` から自動補正します。再帰深度は `MAX_DEPTH = 5`（ルート含む 6 階層）、非 TAR 系ネストアーカイブの自動展開は 300 MB 上限（`MAX_NESTED_MEMORY_BYTES`）で安全に制御します。
 
@@ -87,19 +87,19 @@ MarkdownReady-Archive v1.0.0.0 (CPython 3.13.15 / PySide6 6.12.1 / Win x64)
 
 自動テスト（`pii_eval_corpus.py`, `test_pii_accuracy.py`）において、評価コーパス 168 ケースおよび実装後作成ホールドアウト 62 ケースの両方で `PERSON` / `ORG` / `ADDRESS` すべて **Precision 1.000 / Recall 1.000**、トラップログ群の誤検知 0 件、病的反復入力（20 万文字）に対する ReDoS 耐性（各 3 秒未満）を検証しています。
 
-## 5. プライバシー・セキュリティ・完全オフライン保証
+## 5. プライバシー・セキュリティ・通信の範囲
 
-### 5.1 完全オフラインの二重保証
+### 5.1 ログを外部に送信しない仕組み
 
 | 層 | コード・ビルド実測結果 |
 |---|---|
-| **ソースコード層** | `main.py`・`core/`・`gui/` 全体で `socket`, `urllib`, `requests`, `http.client`, `QNetwork`, `QDesktopServices`, `webbrowser`, `subprocess` の呼び出しは **ゼロ**（OS 連携はエクスプローラーで出力フォルダを開く `os.startfile()` のみ）。テレメトリ・自動更新・ライセンス認証通信なし |
+| **ソースコード層** | `main.py`・`core/`・`gui/` 全体で `socket`, `urllib`, `requests`, `http.client`, `QNetwork`, `QDesktopServices`, `webbrowser` の呼び出しは **ゼロ**。テレメトリ・自動更新なし。例外はライセンス認証モジュール（`core/mr_license.py`）だけで、Gumroad の ZIP 版に限り `subprocess` で Windows 標準の `curl.exe` を起動します（付録参照）。`os.startfile()` は、出力フォルダーを開く時と、認証画面の「購入ページを開く」ボタンを押した時にだけ使います |
 | **ビルド層（`MarkdownReady-Archive.spec`）** | `http`, `xmlrpc`, `webbrowser`, `PySide6.QtNetwork` を除外し、`qt6network.dll`, `libcrypto-3.dll`, `libssl-3.dll` を配布物から物理削除（MSIX マニフェストにも `internetClient` 権限なし） |
 
 ### 5.2 Zip-Slip 防御・一時ファイル・保存データの透明性
 
-- **Zip-Slip（パストラバーサル）防御**：`ArchiveExtractor._build_target_path()` は全パス要素に `sanitize_filename_component()` を適用し、禁止文字・制御文字・`.` / `..`・ドライブ指定（`C:` 等）を無害化します。`core/openvos.py` ではさらに厳格に、Windows 予約デバイス名（`CON`/`NUL`/`COM1-9` 等）・シンボリックリンク・暗号化ネスト ZIP・10,000 エントリ超・サイズ詐称（ZIP ボム）を明示拒否します。
-- **一時ディスク書込が発生する 3 例外（透明開示）**：原則インメモリ処理ですが、以下の 3 ケースのみ一時ファイルを作成し完了時に即時削除します。① `.evtx` の `wevtapi.dll` 解析時（`%TEMP%\*.evtx`）、② ストリーム内のシーク必要ネストアーカイブが 300 MB 超の場合の `SpooledTemporaryFile` スピル、③ OpenVOS 完全展開のステージングディレクトリ（`<出力先親>\.vos-extract-*`）。
+- **Zip-Slip（パストラバーサル）防御**：`ArchiveExtractor._build_target_path()` は全パス要素に `sanitize_filename_component()` を適用し、禁止文字・制御文字・`.` / `..`・ドライブ指定（`C:` 等）を無害化します。`core/evf_archive.py` ではさらに厳格に、Windows 予約デバイス名（`CON`/`NUL`/`COM1-9` 等）・シンボリックリンク・暗号化ネスト ZIP・10,000 エントリ超・サイズ詐称（ZIP ボム）を明示拒否します。
+- **一時ディスク書込が発生する 3 例外（透明開示）**：原則インメモリ処理ですが、以下の 3 ケースのみ一時ファイルを作成し完了時に即時削除します。① `.evtx` の `wevtapi.dll` 解析時（`%TEMP%\*.evtx`）、② ストリーム内のシーク必要ネストアーカイブが 300 MB 超の場合の `SpooledTemporaryFile` スピル、③ EVF 完全展開のステージングディレクトリ（`<出力先親>\.evf-extract-*`）。
 - **ローカル設定保存先**：プリセット・カスタムプロファイルは `%APPDATA%\MarkdownReady-Archive\` に JSON 保存し、UI 設定（言語・テーマ・出力先・履歴・マスキング設定・ウィンドウ配置）は `QSettings` により Windows レジストリ `HKEY_CURRENT_USER\Software\MarkdownReady-Archive\Settings` に保存します。
 
 ## 6. 使用技術・依存コンポーネント・ライセンス一覧（SBOM）
@@ -133,7 +133,6 @@ MarkdownReady-Archive v1.0.0.0 (CPython 3.13.15 / PySide6 6.12.1 / Win x64)
 
 - **ビルド手順**：`python build_portable.py`（PyInstaller OneDir `dist/MarkdownReady-Archive/`）→ `python tools/package_booth.py`（ポータブル ZIP 約 27.9 MB・175 ファイル＋`.sha256`）および `python tools/build_msix.py`（Windows SDK `makepri`/`makeappx` による Store 用 MSIX 約 29.2 MB・231 ファイル＋`.sha256`）。
 - **コード署名**：ポータブル ZIP 版 EXE は現時点で **未署名** のため初回 SmartScreen 警告が表示されます（配布ページの SHA-256 と照合可能）。Microsoft Store MSIX 版は Partner Center 提出後に Microsoft により署名されます。
-- **`OpenVOS_Local_Extractor` について**：リポジトリ内に存在する `OpenVOS_Local_Extractor/` は初期の独立試作版（v0.5、上限 128 MiB）であり配布物には含まれません。本製品では強化版（上限 512 MiB、Intel ISA-L 高速化、ネスト ZIP 再帰スキャン対応）が `core/openvos.py` として正式統合されています。
 
 ## 8. 制約事項・設計上のトレードオフ・適用外スコープ
 
@@ -147,12 +146,13 @@ MarkdownReady-Archive v1.0.0.0 (CPython 3.13.15 / PySide6 6.12.1 / Win x64)
 | **Markdown コードフェンス** | ログ本文を固定の 3 連バッククォート（コードフェンス）で囲む仕様 | ログ本文自体に 3 連バッククォート行が含まれる場合、一部 Markdown ビューアでコードブロック境界がずれることがあります |
 | **自動マスクの限界** | 決定論的ルール・辞書・エントロピー方式（AI/LLM 非使用） | 敬称・ラベルのない自由文中の人名や法人格なし社名等は漏れる可能性があるため、Dry-run プレビューとカスタム辞書／Allowlist を併用してください |
 | **元形式同時出力時の注意** | マスク ON でも「元の形式も同時に出力」した原本ファイル自体は未マスク | クラウド AI や社外には必ずマスク済み `.md` ファイルのみ共有してください |
-| **一般アーカイブの Zip Bomb 防御** | OpenVOS 展開にはエントリ数・サイズ詐称ガードあり。一般 ZIP/TAR 抽出の展開総量上限は未実装 | 信頼できない出所の極端な高圧縮アーカイブを展開する際は空きディスク容量にご注意ください |
+| **一般アーカイブの Zip Bomb 防御** | EVF 展開にはエントリ数・サイズ詐称ガードあり。一般 ZIP/TAR 抽出の展開総量上限は未実装 | 信頼できない出所の極端な高圧縮アーカイブを展開する際は空きディスク容量にご注意ください |
 
 ## 付録: ライセンス認証（Gumroad で販売する ZIP 製品版のみ）
 
 - Gumroad で購入した ZIP 製品版は、初回起動時にライセンスキーを入力して認証します。1 つのキーで使える PC は 2 台までです（セット商品のキーは PC 単位で数え、同じ PC で複数のアプリを認証しても 1 台です）。
 - 通信するのは、認証の時と、その後およそ 30 日ごとの再確認の時だけです。送信先は `https://api.gumroad.com/v2/licenses/verify`、送る内容はライセンスキー・製品 ID・台数を数えるかどうかだけで、ファイルやその内容、ファイル名、利用状況は送りません。
+- Windows 標準の `curl.exe` を使って HTTPS で接続します。
 - 再確認で通信できない時も、そのまま使い続けられます。返金・取り消しされたキーは、再確認で検出した次の起動から使えなくなります。
 - 認証記録（ライセンスキー・ハッシュ化した PC の ID・改ざん検知用の署名）は `%LOCALAPPDATA%\MarkdownReady\Licenses\` に保存します。フォルダーを他の PC へコピーしても認証は引き継がれません。
 - Microsoft Store 版・体験版・無料版は、この認証も通信も行いません。

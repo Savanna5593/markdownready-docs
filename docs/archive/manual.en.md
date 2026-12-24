@@ -10,10 +10,10 @@ title: MarkdownReady-Archive User Manual
 
 ## 1. Introduction
 
-MarkdownReady-Archive lets you inspect, search, preview, slice, mask, and extract files from massive or deeply nested compressed archives (ZIP, TAR, 7z, ISO, support bundles, and OpenVOS logs) **without unpacking the whole archive to disk**, outputting clean **Markdown (`.md`)** or original files ready for ChatGPT, Claude, GitHub Copilot, and incident analysis.
+MarkdownReady-Archive lets you inspect, search, preview, slice, mask, and extract files from massive or deeply nested compressed archives (ZIP, TAR, 7z, ISO, support bundles, and EVF logs) **without unpacking the whole archive to disk**, outputting clean **Markdown (`.md`)** or original files ready for ChatGPT, Claude, GitHub Copilot, and incident analysis.
 
 - **Zero full-unpack browsing & search**: Navigate nested archives in a single unified in-memory tree, filter by path in real time, and run full-text `grep` searches inside compressed files.
-- **100% offline & read-only**: Makes zero network connections and opens source archives strictly read-only.
+- **Local processing & read-only**: Log contents and file names never leave your PC, and source archives are opened strictly read-only. Only the ZIP edition sold on Gumroad goes online, to activate its license key and re-check it about every 30 days, sending just the key, the product ID and whether to count this PC. The Microsoft Store edition makes no network connections.
 - **16-category sensitive data masking & local restore**: Scrub IP addresses, hostnames, credentials, VMware identifiers, personal data, and more before sharing with cloud AI or external vendors, then restore placeholders in AI replies locally.
 - **GUI & CLI included**: Use the desktop interface for interactive triage or the headless CLI for automated batch pipelines.
 
@@ -49,7 +49,7 @@ MarkdownReady-Archive lets you inspect, search, preview, slice, mask, and extrac
 | 7-Zip | `.7z` | Supports header encryption and AES-256 passwords |
 | ISO images | `.iso` | Supports Rock Ridge, UDF, Joliet, and ISO9660 |
 | Single-file compressed | `.gz` `.bz2` `.xz` | — |
-| OpenVOS logs | `.evf` `.evf.gz` `.save.evf` `.save.evf.gz` | Also auto-detected by file header (up to 512 MiB) |
+| EVF logs | `.evf` `.evf.gz` `.save.evf` `.save.evf.gz` | Also auto-detected by file header (up to 512 MiB) |
 | Nested archives | Up to depth 5 (6 levels total) | Non-TAR nested archives up to 300 MB are expanded automatically |
 | Windows Event Logs | `.evtx` inside archives | Automatically parsed via native Windows `wevtapi.dll` into structured text + summary |
 | PDF | `.pdf` inside archives | Extracts embedded text (scanned image-only PDFs and AES-encrypted PDFs are not supported) |
@@ -80,7 +80,7 @@ Shown once an archive is loaded:
 - **Filename/path filter** (`Ctrl+F`): Filters the tree as you type (`Esc` clears). Includes **Expand all** / **Collapse all**.
 - **Search file contents (grep)**: Full-text search inside compressed files with optional **Regex** (case-insensitive in GUI; skips files > 50 MB, binaries, and `.evtx`; searches PDFs). Matching files are automatically checked and sample matches appear in the Log card.
 - **Tree actions**: Click the name column to toggle checkmarks, press `Space` to toggle selected rows, `Shift`-click for range selection, or **double-click a file to extract it immediately**.
-- **Right-click menu**: Extract (Markdown / Original / Both), **Preview / check masking…**, **Save to preset…**, copy virtual path, open output folder, and for OpenVOS archives: **Fully extract archive (text/binary/zip/report.json)…**.
+- **Right-click menu**: Extract (Markdown / Original / Both), **Preview / check masking…**, **Save to preset…**, copy virtual path, open output folder, and for EVF archives: **Fully extract archive (text/binary/zip/report.json)…**.
 
 ### Right pane (3 settings cards + log)
 
@@ -119,7 +119,7 @@ Shown once an archive is loaded:
 | Web and API server logs | `*access*.log`, `*request*.log`, `*nginx*.log`, `*apache*.log`, `*http*.log` |
 | System and container logs | `syslog*`, `messages*`, `journal*`, `*docker*.log`, `*kube*.log`, `*.evtx` |
 
-When saving checked files as a preset (**Save preset**), dates, timestamps, UUIDs, hashes, and rotating numbers are automatically generalized into `*` wildcards (e.g., `scdebug_2026_11_11__06_52_27.logs` → `scdebug_*.logs`). Presets can be imported and exported as JSON for team sharing.
+When saving checked files as a preset (**Save preset**), dates, timestamps, UUIDs, hashes, and rotating numbers are automatically generalized into `*` wildcards (e.g., `app_2026_01_01__12_00_00.log` → `app_*.log`). Presets can be imported and exported as JSON for team sharing.
 
 ### Log slicing (`More settings…` → `Log slicing` tab)
 
@@ -180,7 +180,7 @@ Click **Preview** on any file to inspect the first 120 + last 250 lines (latest 
 | `<archive>_merged.md` | Combined Markdown with table of contents and section anchors |
 | `checksums_sha256.txt` | Read-back SHA-256 verification log for unmasked original-format extractions |
 | `<output>_secret_map\pii_masking_map.json` / `.txt` | Replacement mapping table stored outside the output folder by default |
-| `<archive>_vos_extracted\` | Full OpenVOS extraction (`text/`, `binary/`, `zip_contents/`, `report.json`) |
+| `<archive>_extracted\` | Full EVF extraction (`text/`, `binary/`, `zip_contents/`, `report.json`) |
 
 ## 8. Command line (CLI)
 
@@ -248,6 +248,7 @@ Extracted files and mapping folders are never deleted.
 
 ## 11. License & support
 
+- **License activation (Gumroad ZIP edition only)**: Enter the license key from your receipt email on first launch (an internet connection is needed at that point). One key covers up to 2 PCs. After activation the app works offline, and it keeps working if a re-check cannot connect. The Microsoft Store edition needs no activation.
 - Refer to the bundled `README_EN.txt` / `はじめにお読みください.txt` for terms of use. Redistribution and resale are prohibited.
 - The full inventory of bundled third-party open-source components and licenses is documented in the Technical Whitepaper. Full license texts ship in `THIRD_PARTY_NOTICES.txt` and the `licenses\` folder inside the app folder.
 - Support covers reproducible bug reports. Reply to your purchase receipt email or use the store support channel.

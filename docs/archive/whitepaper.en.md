@@ -4,21 +4,21 @@ title: MarkdownReady-Archive Technical Whitepaper
 
 # MarkdownReady-Archive Technical Whitepaper
 
-**Architecture, zero-unpack in-memory archive traversal, deterministic 16-category masking, offline guarantees, and engineering trade-offs**
+**Architecture, zero-unpack in-memory archive traversal, deterministic 16-category masking, local-only processing, and engineering trade-offs**
 
 <small>Version: v1.0.0.0 ・ Updated: 2026-12-09<br>A PDF edition ships in the docs folder of the product ZIP.</small>
 
 ## 1. Executive Summary
 
-Incident triage, support bundle inspection, and security audits regularly require digging into deeply nested ZIP, TAR, 7z, ISO, or OpenVOS log archives, isolating relevant log windows, and scrubbing IP addresses, hostnames, credentials, and personal data before sharing with generative AI (ChatGPT, Claude, GitHub Copilot) or external vendors. Unpacking gigabytes of archives onto disk wastes space and time while increasing the risk of accidental data leakage.
+Incident triage, support bundle inspection, and security audits regularly require digging into deeply nested ZIP, TAR, 7z, ISO, or EVF log archives, isolating relevant log windows, and scrubbing IP addresses, hostnames, credentials, and personal data before sharing with generative AI (ChatGPT, Claude, GitHub Copilot) or external vendors. Unpacking gigabytes of archives onto disk wastes space and time while increasing the risk of accidental data leakage.
 
-**MarkdownReady-Archive (v1.0.0.0)** is a 64-bit Windows desktop and CLI tool that mounts nested archives as a single in-memory virtual tree **without unpacking to disk**, combining full-text `grep`, time/keyword slicing, deterministic 16-category masking, and AI-ready Markdown extraction in a 100% offline environment.
+**MarkdownReady-Archive (v1.0.0.0)** is a 64-bit Windows desktop and CLI tool that mounts nested archives as a single in-memory virtual tree **without unpacking to disk**, combining full-text `grep`, time/keyword slicing, deterministic 16-category masking, and AI-ready Markdown extraction, all processed locally on your PC.
 
-This whitepaper gives prospective buyers, IT administrators, and security reviewers a transparent, code- and build-verified overview of the application's architecture, processing pipeline, offline guarantees, path-traversal defenses, third-party dependencies and license inventory, and honest engineering limitations.
+This whitepaper gives prospective buyers, IT administrators, and security reviewers a transparent, code- and build-verified overview of the application's architecture, processing pipeline, local processing and network scope, path-traversal defenses, third-party dependencies and license inventory, and honest engineering limitations.
 
 ### Four Design Principles
 
-1. **Verifiably Offline (Zero Network)**: Zero network APIs, telemetry, or subprocess invocations exist in the source code, and `PySide6.QtNetwork`, `http`, and `libssl-3.dll` are physically stripped at build time.
+1. **Local Processing**: Reading, searching, masking, extracting and restoring involve no network access or telemetry. Only license activation in the Gumroad ZIP edition goes online (see the appendix). At build time, `PySide6.QtNetwork`, `http`, and `libssl-3.dll` are physically stripped.
 2. **Read-Only In-Memory Traversal**: Input archives are always opened strictly read-only (`"rb"`), representing nested structures as virtual path chains and extracting only selected entries.
 3. **Deterministic High-Precision Masking & Local Restore**: A 16-category rule, dictionary, checksum, entropy, context-scoring, and 2-pass propagation engine runs fast and deterministically without cloud AI, paired with an isolated mapping JSON for local restoration.
 4. **Unified Core for GUI & CLI**: A Qt-free `core/` engine powers both the PySide6 desktop interface and a fast headless CLI that never imports Qt.
@@ -39,14 +39,14 @@ MarkdownReady-Archive v1.0.0.0 (CPython 3.13.15 / PySide6 6.12.1 / Win x64)
 │   ├── ja_name_data.py          Custom offline JP lexicon (1,142 surnames, 23 honorifics, 147 vendors)
 │   ├── search.py                ArchiveContentSearcher (parallel grep) & slice_log_text
 │   ├── evtx_parser.py           Direct ctypes binding to Windows wevtapi.dll (.evtx structured text)
-│   ├── openvos.py               Stratus OpenVOS EVF/USAVE parser & extractor (512 MiB cap)
+│   ├── evf_archive.py               EVF parser & extractor (512 MiB cap)
 │   ├── markdown_merger.py       Indexed Markdown merger (fence-safe heading demotion)
 │   ├── presets.py               4 built-in presets, smart wildcard generalization, JSON sharing
 │   └── cli.py                   argparse headless CLI (--list / --search / --extract / --merge / --unmask)
 │
 └── gui/ (PySide6 Desktop UI, 24 languages, Dark/Light suite themes)
     ├── main_window.py           2-tier breadcrumb bar, tree, search, 3 settings cards, responsive toolbar
-    ├── worker.py                5 QThread workers (Scan, Search, Extract, OpenVOS, Preview)
+    ├── worker.py                5 QThread workers (Scan, Search, Extract, EVF, Preview)
     ├── advanced_options_dialog.py / mask_preview_dialog.py / unmask_dialog.py
     ├── merge_markdown_dialog.py / preset_dialog.py / add_to_preset_dialog.py / app_settings_dialog.py
     └── theme.py / icons.py / i18n.py (781 keys, 24-language runtime translator) / log_preview.py
@@ -56,7 +56,7 @@ MarkdownReady-Archive v1.0.0.0 (CPython 3.13.15 / PySide6 6.12.1 / Win x64)
 
 ### 3.1 Nested In-Memory Scanning (`ArchiveScanner`)
 
-1. **Format detection**: Recognizes 19 archive extensions (`.zip`, `.jar`, `.war`, `.tar`, `.tar.gz`, `.tgz`, `.tar.bz2`, `.tbz2`, `.tar.xz`, `.txz`, `.7z`, `.iso`, `.gz`, `.bz2`, `.xz`, `.evf`, `.evf.gz`, `.save.evf`, `.save.evf.gz`) plus magic-header detection for OpenVOS (`VOS ... sequential (0|128) encapsulated not_encoded`).
+1. **Format detection**: Recognizes 19 archive extensions (`.zip`, `.jar`, `.war`, `.tar`, `.tar.gz`, `.tgz`, `.tar.bz2`, `.tbz2`, `.tar.xz`, `.txz`, `.7z`, `.iso`, `.gz`, `.bz2`, `.xz`, `.evf`, `.evf.gz`, `.save.evf`, `.save.evf.gz`) plus magic-header detection for EVF archives.
 2. **Parallel scanning & Intel ISA-L SIMD**: When a root ZIP contains 2+ nested archives, `ThreadPoolExecutor(max_workers=min(4, n, max(2, cpu)))` scans them in parallel with independent handles (releasing the GIL inside C decompression). `.tar.gz` / `.tgz` streams through `isal.igzip.IGzipFile` with a 1 MB buffer (`mode="r|"`) for 2–5× faster scanning than Python's stdlib `gzip`.
 3. **Encoding repair & depth limits**: Automatically fixes garbled CP932/Shift_JIS filenames inside ZIPs via `orig_filename` (handling `0x5C` byte issues). Enforces `MAX_DEPTH = 5` (6 levels including root) and a 300 MB size cap (`MAX_NESTED_MEMORY_BYTES`) for automatic non-TAR nested expansion.
 
@@ -87,19 +87,19 @@ MarkdownReady-Archive v1.0.0.0 (CPython 3.13.15 / PySide6 6.12.1 / Win x64)
 
 Automated tests (`pii_eval_corpus.py`, `test_pii_accuracy.py`) verify **Precision 1.000 / Recall 1.000** on `PERSON`, `ORG`, and `ADDRESS` across both the 168-case evaluation corpus and the 62-case post-implementation holdout set, 0 false positives on trap logs, and ReDoS resilience (<3 s on 200,000-character pathological inputs).
 
-## 5. Privacy, Security, and Offline Guarantees
+## 5. Privacy, Security, and Network Scope
 
-### 5.1 Dual-Layer Offline Verification
+### 5.1 How Logs Stay on Your PC
 
 | Layer | Verified Implementation |
 |---|---|
-| **Source code** | Zero calls to `socket`, `urllib`, `requests`, `http.client`, `QNetwork`, `QDesktopServices`, `webbrowser`, or `subprocess` across `main.py`, `core/`, and `gui/` (only `os.startfile()` to open the output folder in Explorer). Zero telemetry, update checks, or license server calls |
+| **Source code** | Zero calls to `socket`, `urllib`, `requests`, `http.client`, `QNetwork`, `QDesktopServices`, or `webbrowser` across `main.py`, `core/`, and `gui/`. Zero telemetry or update checks. The one exception is the license module (`core/mr_license.py`): in the Gumroad ZIP edition only, it runs Windows' built-in `curl.exe` through `subprocess` (see the appendix). `os.startfile()` is used only to open the output folder and when you click "Open product page" on the activation screen |
 | **Build (`MarkdownReady-Archive.spec`)** | Excludes `http`, `xmlrpc`, `webbrowser`, and `PySide6.QtNetwork`, and physically removes `qt6network.dll`, `libcrypto-3.dll`, and `libssl-3.dll` from the release folder (MSIX manifest requests no `internetClient` capability) |
 
 ### 5.2 Zip-Slip Defense, Temporary Files, and Local State
 
-- **Zip-Slip (path traversal) defense**: `ArchiveExtractor._build_target_path()` runs `sanitize_filename_component()` on every path segment—stripping illegal/control chars, `.` / `..`, and drive prefixes (`C:`). `core/openvos.py` adds explicit rejection of Windows reserved device names (`CON`, `NUL`, `COM1–9`, etc.), symlinks, encrypted nested ZIPs, >10,000 entries, and ZIP-bomb size mismatches.
-- **Temporary disk writes (full disclosure)**: Processing stays in memory except for three transient cases that clean up immediately on completion: (1) `%TEMP%\*.evtx` for `wevtapi.dll` parsing, (2) `SpooledTemporaryFile` spill when a seekable nested archive inside a stream exceeds 300 MB, and (3) `<dest_parent>\.vos-extract-*` staging during full OpenVOS extraction.
+- **Zip-Slip (path traversal) defense**: `ArchiveExtractor._build_target_path()` runs `sanitize_filename_component()` on every path segment—stripping illegal/control chars, `.` / `..`, and drive prefixes (`C:`). `core/evf_archive.py` adds explicit rejection of Windows reserved device names (`CON`, `NUL`, `COM1–9`, etc.), symlinks, encrypted nested ZIPs, >10,000 entries, and ZIP-bomb size mismatches.
+- **Temporary disk writes (full disclosure)**: Processing stays in memory except for three transient cases that clean up immediately on completion: (1) `%TEMP%\*.evtx` for `wevtapi.dll` parsing, (2) `SpooledTemporaryFile` spill when a seekable nested archive inside a stream exceeds 300 MB, and (3) `<dest_parent>\.evf-extract-*` staging during full EVF extraction.
 - **Local storage**: Presets and custom masking profiles live in `%APPDATA%\MarkdownReady-Archive\`; UI preferences (language, theme, output folder, history, masking settings, window geometry) are stored via `QSettings` in `HKEY_CURRENT_USER\Software\MarkdownReady-Archive\Settings`.
 
 ## 6. Technology Stack, Dependencies, and Licenses (SBOM)
@@ -133,7 +133,6 @@ All components verified directly from build manifests (`PYZ-00.toc` / `COLLECT-0
 
 - **Build pipeline**: `python build_portable.py` (PyInstaller OneDir `dist/MarkdownReady-Archive/`) → `python tools/package_booth.py` (Portable ZIP ~27.9 MB, 175 entries + `.sha256`) and `python tools/build_msix.py` (Windows SDK `makepri`/`makeappx` Store MSIX ~29.2 MB, 231 entries + `.sha256`).
 - **Code signing**: Portable ZIP executables are currently **unsigned** (SmartScreen warns on first launch; verify integrity against the published SHA-256 hash). Microsoft Store MSIX packages are signed by Microsoft upon Store publication.
-- **Note on `OpenVOS_Local_Extractor`**: The legacy v0.5 prototype folder in the repository (128 MiB limit) is not part of release builds; its enhanced successor (512 MiB limit, Intel ISA-L acceleration, nested ZIP scanning) is fully integrated in `core/openvos.py`.
 
 ## 8. Limitations, Trade-offs, and Out of Scope
 
@@ -147,12 +146,13 @@ All components verified directly from build manifests (`PYZ-00.toc` / `COLLECT-0
 | **Markdown code fences** | Wraps log bodies in fixed triple-backtick code fences | Logs containing literal triple-backtick lines may prematurely close fences in strict Markdown renderers |
 | **Masking limits** | Deterministic rules, lexicon, and entropy only (no AI/LLM) | Unlabeled names or non-suffixed company names may be missed; use Dry-run Preview, Custom Dictionary, and Allowlist |
 | **Keep-original mode** | Original-format files remain unmasked even when masking is ON | Always share only the masked `.md` files with cloud AI or external vendors |
-| **General Zip-Bomb caps** | OpenVOS enforces entry-count and decompression-ratio guards; general ZIP/TAR extraction has no total-output cap | Ensure sufficient free disk space when extracting untrusted high-ratio archives |
+| **General Zip-Bomb caps** | EVF enforces entry-count and decompression-ratio guards; general ZIP/TAR extraction has no total-output cap | Ensure sufficient free disk space when extracting untrusted high-ratio archives |
 
 ## Appendix: License activation (Gumroad ZIP edition only)
 
 - The ZIP edition sold on Gumroad asks for its license key on first launch. One key can be used on up to 2 PCs (a suite/bundle key is counted per PC: activating several apps on the same PC counts as one).
 - The app goes online only to activate and to re-check the license about every 30 days. It calls `https://api.gumroad.com/v2/licenses/verify` and sends only the license key, the product ID and whether to count this PC — never your files, their content, file names or usage data.
+- The connection uses Windows' built-in `curl.exe` over HTTPS.
 - If the re-check cannot connect, the app keeps working. A refunded or revoked key stops working from the next launch after the re-check detects it.
 - The activation record (license key, hashed PC ID and a tamper-detection signature) is stored in `%LOCALAPPDATA%\MarkdownReady\Licenses\`. Copying the app folder to another PC does not carry the activation over.
 - The Microsoft Store, Trial and Free editions never perform this activation or any related network access.
