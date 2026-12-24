@@ -6,7 +6,7 @@ title: MarkdownReady-Mask User Manual
 
 **A Windows app that makes a second look at masked documents easy. Everything stays on your PC**
 
-<small>Version: v1.0.0 ・ Updated: 2026-12-18<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v1.0.0 ・ Updated: 2026-12-24<br>A PDF edition ships in the docs folder of the product ZIP.</small>
 
 ## 1. Introduction
 
@@ -31,7 +31,7 @@ It also works for **rechecking documents you already masked**. Placeholders such
 | OS | Windows 11 (64-bit x64) |
 | Files | UTF-8 (with or without BOM) `.md` `.markdown` `.txt` `.log` `.csv` `.tsv` `.srt` `.vtt`, up to 16 MiB each |
 | Not supported | Convert PDF, Word, Excel and similar files to text first (MarkdownReady-Doc / Email can do this) |
-| Editions | Microsoft Store (MSIX), Gumroad (ZIP, license key) |
+| Editions | Microsoft Store (MSIX) |
 | Interface | 24 languages (Japanese and English are complete; the others cover the main screens, with some messages in English) |
 
 ## 2. Getting started
@@ -39,20 +39,6 @@ It also works for **rechecking documents you already masked**. Placeholders such
 ### Launch
 
 - **Microsoft Store edition**: start **MarkdownReady-Mask** from the Start menu. A 7-day free trial is available in the Store.
-- **Gumroad edition (ZIP)**:
-  1. Right-click the ZIP → **Properties**. If the Security section shows **Unblock**, check it and press **OK**.
-  2. Right-click the ZIP → **Extract All** to a local drive (do not run the app from inside the ZIP).
-  3. Run `MarkdownReady-Mask.exe`. No installation is needed.
-  4. If "Windows protected your PC" appears, choose **More info** → **Run anyway** (the app is not code-signed).
-
-### License activation (Gumroad edition only)
-
-On first launch, enter the license key from your Gumroad receipt.
-
-- One key activates up to two PCs.
-- Internet access is required for the first activation. After that, the app rechecks the license about every 30 days and otherwise works offline.
-- Only licensing information goes to Gumroad. Documents are never sent.
-- If you replace a PC, reply to your receipt email.
 
 ### Try the samples
 
@@ -319,7 +305,6 @@ Learning data, the ignore list, saved reviews and mappings are encrypted per Win
 ### Uninstall
 
 - **Microsoft Store edition**: **Settings → Apps → Installed apps** → uninstall `MarkdownReady-Mask`.
-- **Gumroad edition (ZIP)**: delete the extracted folder. To remove settings too, delete `%LOCALAPPDATA%\MarkdownReady\Mask`.
 
 Exported files, saved reviews and mappings are not deleted.
 
@@ -327,4 +312,4 @@ Exported files, saved reviews and mappings are not deleted.
 
 - Copyright Savanna. Redistribution and resale are not permitted.
 - Open-source licenses are in the `notices` folder.
-- Contact: tri.harbor5593@gmail.com (Gumroad buyers can also reply to the receipt). **Do not send confidential documents.**
+- Contact: tri.harbor5593@gmail.com. **Do not send confidential documents.**

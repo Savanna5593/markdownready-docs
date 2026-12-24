@@ -6,7 +6,7 @@ title: MarkdownReady-Media User Manual
 
 **Local Windows app to transcribe, extract slides and summarize video & audio into AI-ready Markdown and an offline HTML viewer**
 
-<small>Version: v1.6.1 ・ Updated: 2026-12-09<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v1.6.1 ・ Updated: 2026-12-24<br>A PDF edition ships in the docs folder of the product ZIP.</small>
 
 ## 1. Introduction
 
@@ -34,16 +34,12 @@ MarkdownReady-Media batch-converts recorded meetings, webinars, lectures, and vo
 | Store | Format | Notes |
 |---|---|---|
 | Microsoft Store | MSIX package | Signed by Microsoft; installs and uninstalls cleanly through Windows Settings |
-| Gumroad / BOOTH | Portable ZIP (no installer) | Extract and run immediately; not code-signed, so SmartScreen warns on first launch |
 
 ## 2. Getting started
 
-### Extract and launch (Portable ZIP)
+### Launch
 
-1. Right-click the downloaded ZIP → **Properties**. If an **Unblock** checkbox appears under Security, check it and click **OK**.
-2. Right-click the ZIP → **Extract All** to any folder. Do not run the app from inside the ZIP.
-3. Double-click `MarkdownReady-Media.exe` in the extracted folder.
-4. If Windows shows "Windows protected your PC" on first launch, click **More info** → **Run anyway**.
+Install the app from Microsoft Store, then start **MarkdownReady-Media** from the Start menu.
 
 ### Main files and folders included
 
@@ -240,14 +236,6 @@ A hidden `.markdownready-source` marker file is placed inside each media output 
 
 ## 10. FAQ & troubleshooting
 
-#### Windows SmartScreen warns on first launch (Portable ZIP)
-
-The portable ZIP is unsigned. Unblock the ZIP in Properties before extracting, then choose **More info → Run anyway**. You can verify file integrity against the published SHA-256 hash:
-
-```powershell
-Get-FileHash .\MarkdownReady-Media-1.6.1-win-x64-BOOTH.zip -Algorithm SHA256
-```
-
 #### Local LLM summarization fails or runs out of memory
 
 `Qwen3-4B-Q4_K_M.gguf` (~2.3 GB) can use up to ~6 GB of RAM during inference. On 8 GB RAM machines, close memory-heavy apps, use **Transcript + Slides (Fast)**, or switch to a cloud AI engine with **Cloud AI Safe mode** enabled.
@@ -276,7 +264,6 @@ No. If diarization, slide extraction, OCR, or AI summarization fails, the comple
 ### Uninstall
 
 - **Microsoft Store (MSIX)**: Uninstall `MarkdownReady-Media` via Windows **Settings → Apps → Installed apps**.
-- **Portable ZIP**: Delete the extracted folder (no registry entries are written). Delete `%LOCALAPPDATA%\MarkdownReady-Media` as well if you also want to remove settings and downloaded models.
 
 Your converted Markdown, HTML, and slide files are never deleted.
 
@@ -284,4 +271,4 @@ Your converted Markdown, HTML, and slide files are never deleted.
 
 - Provided as a full-edition license for personal and commercial use. Redistribution and resale are prohibited.
 - Third-party software and model licenses (FFmpeg LGPL v3, whisper.cpp, llama.cpp, sherpa-onnx, ONNX Runtime, etc.) are listed in `THIRD_PARTY_LICENSES.txt`, the `licenses\` folder, and the Technical Whitepaper.
-- Support covers reproducible bug reports. Reply to your purchase receipt email or use the store support channel.
+- Support covers reproducible bug reports. Contact: tri.harbor5593@gmail.com.

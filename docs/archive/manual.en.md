@@ -6,14 +6,14 @@ title: MarkdownReady-Archive User Manual
 
 **Browse, search, slice, mask sensitive data, and extract logs from compressed archives into AI-ready Markdown without unpacking**
 
-<small>Version: v1.0.1.0 ・ Updated: 2026-12-09<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v1.0.1.0 ・ Updated: 2026-12-24<br>A PDF edition ships in the docs folder of the product ZIP.</small>
 
 ## 1. Introduction
 
 MarkdownReady-Archive lets you inspect, search, preview, slice, mask, and extract files from massive or deeply nested compressed archives (ZIP, TAR, 7z, ISO, support bundles, and EVF logs) **without unpacking the whole archive to disk**, outputting clean **Markdown (`.md`)** or original files ready for ChatGPT, Claude, GitHub Copilot, and incident analysis.
 
 - **Zero full-unpack browsing & search**: Navigate nested archives in a single unified in-memory tree, filter by path in real time, and run full-text `grep` searches inside compressed files.
-- **Local processing & read-only**: Log contents and file names never leave your PC, and source archives are opened strictly read-only. Only the ZIP edition sold on Gumroad goes online, to activate its license key and re-check it about every 30 days, sending just the key, the product ID and whether to count this PC. The Microsoft Store edition makes no network connections.
+- **Local processing & read-only**: Log contents and file names never leave your PC, and source archives are opened strictly read-only. The app makes no network connections.
 - **16-category sensitive data masking & local restore**: Scrub IP addresses, hostnames, credentials, VMware identifiers, personal data, and more before sharing with cloud AI or external vendors, then restore placeholders in AI replies locally.
 - **GUI & CLI included**: Use the desktop interface for interactive triage or the headless CLI for automated batch pipelines.
 
@@ -23,22 +23,14 @@ MarkdownReady-Archive lets you inspect, search, preview, slice, mask, and extrac
 |---|---|
 | OS | Windows 10 (version 1809 / Build 17763 or later) or Windows 11 (64-bit x64) |
 | Not required | No separate Python or archiver installation required |
-| Distribution | Microsoft Store (MSIX) or Portable ZIP (folder layout) |
+| Distribution | Microsoft Store (MSIX) |
 | Not supported | 32-bit Windows, ARM64, macOS, Linux |
 
 ## 2. Getting started
 
-### Extract and launch (Portable ZIP)
+### Launch
 
-1. Right-click the downloaded ZIP → **Properties**. If an **Unblock** checkbox appears under Security, check it and click **OK**.
-2. Right-click the ZIP → **Extract All** to any folder. Do not run from inside the ZIP.
-3. Double-click `MarkdownReady-Archive\MarkdownReady-Archive.exe`.
-4. If Windows shows "Windows protected your PC" on first launch, click **More info** → **Run anyway** (the portable build is not code-signed).
-
-!!! info
-
-    Keep the `_internal` folder beside `MarkdownReady-Archive.exe`. Do not move or delete it.
-
+Install the app from Microsoft Store, then start **MarkdownReady-Archive** from the Start menu.
 
 ### Supported archive and embedded file formats
 
@@ -212,14 +204,6 @@ Exit codes: `0` success, `1` execution error / partial failure, `2` invalid argu
 
 ## 9. FAQ & troubleshooting
 
-#### Windows SmartScreen warns on first launch (Portable ZIP)
-
-The portable ZIP is unsigned. Unblock the ZIP in Properties before extracting, then click **More info → Run anyway**. Verify integrity against the published SHA-256 hash:
-
-```powershell
-Get-FileHash .\MarkdownReady-Archive-v1.0.1.0-win-x64.zip -Algorithm SHA256
-```
-
 #### Cannot open a password-protected ZIP
 
 ZIP password decryption supports **ZipCrypto only** (AES-128/256 encrypted ZIPs are not supported). Use `.7z` (AES-256 supported) or ZipCrypto ZIP archives instead.
@@ -244,13 +228,11 @@ Restart the application after changing the language setting for the new language
 ### Uninstall
 
 - **Microsoft Store (MSIX)**: Uninstall `MarkdownReady-Archive` via Windows **Settings → Apps → Installed apps**.
-- **Portable ZIP**: Delete the extracted folder. To remove settings too, delete `%APPDATA%\MarkdownReady-Archive` and registry key `HKEY_CURRENT_USER\Software\MarkdownReady-Archive`.
 
 Extracted files and mapping folders are never deleted.
 
 ## 11. License & support
 
-- **License activation (Gumroad ZIP edition only)**: Enter the license key from your receipt email on first launch (an internet connection is needed at that point). One key covers up to 2 PCs. After activation the app works offline, and it keeps working if a re-check cannot connect. The Microsoft Store edition needs no activation.
 - Refer to the bundled `README_EN.txt` / `はじめにお読みください.txt` for terms of use. Redistribution and resale are prohibited.
 - The full inventory of bundled third-party open-source components and licenses is documented in the Technical Whitepaper. Full license texts ship in `THIRD_PARTY_NOTICES.txt` and the `licenses\` folder inside the app folder.
-- Support covers reproducible bug reports. Reply to your purchase receipt email or use the store support channel.
+- Support covers reproducible bug reports. Contact: tri.harbor5593@gmail.com.

@@ -59,4 +59,4 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     同じ内容の PDF（日本語・英語）を、各製品の ZIP 内 `docs` フォルダーに同梱しています。
 
-お問い合わせは、Gumroad の購入完了メールへの返信、または Gumroad 商品ページの問い合わせ機能からお送りください（BOOTH の無料版・体験版は BOOTH メッセージから）。
+お問い合わせは [tri.harbor5593@gmail.com](mailto:tri.harbor5593@gmail.com) へお送りください（BOOTH の無料版・体験版は BOOTH メッセージでも受け付けます）。機密文書は送らないでください。

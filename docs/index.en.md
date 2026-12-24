@@ -59,4 +59,4 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
     The same content (Japanese / English PDF) ships in the `docs` folder of each product ZIP.
 
-For questions, reply to your Gumroad receipt email or use the contact option on the Gumroad product page (BOOTH free/trial versions: BOOTH messages).
+For questions, email [tri.harbor5593@gmail.com](mailto:tri.harbor5593@gmail.com) (for the BOOTH free/trial versions, BOOTH messages also work). Do not send confidential documents.
