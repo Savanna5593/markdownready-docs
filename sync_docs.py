@@ -18,12 +18,13 @@ HERE = Path(__file__).resolve().parent
 SRC = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parent / "_DOCS" / "src"
 OUT = HERE / "docs"
 APPS = ("doc", "email", "media", "archive", "mask")
+PDF_APPS = ("doc", "email")  # only these have a BOOTH ZIP with PDFs
 KINDS = ("manual", "whitepaper")
 LANGS = ("ja", "en")
 ALERT = {"note": "note", "tip": "tip", "important": "info", "warning": "warning", "caution": "danger"}
 LABEL = {
-    "ja": {"version": "対象バージョン", "date": "更新日", "pdf": "PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。"},
-    "en": {"version": "Version", "date": "Updated", "pdf": "A PDF edition ships in the docs folder of the product ZIP."},
+    "ja": {"version": "対象バージョン", "date": "更新日", "pdf": "PDF 版は BOOTH の無料版・体験版 ZIP の docs フォルダーに同梱しています（このページが最新です）。"},
+    "en": {"version": "Version", "date": "Updated", "pdf": "A PDF edition ships in the docs folder of the free/trial ZIP on BOOTH (this page is the latest)."},
 }
 
 
@@ -62,7 +63,7 @@ def convert_alerts(body: str) -> str:
     return "\n".join(out) + "\n"
 
 
-def convert(text: str, lang: str) -> str:
+def convert(text: str, lang: str, pdf: bool) -> str:
     meta, body = split_front_matter(text)
     title = meta.get("title", "")
     head = [f"---\ntitle: {title}\n---\n", f"# {title}\n"]
@@ -74,7 +75,8 @@ def convert(text: str, lang: str) -> str:
     if meta.get("date"):
         bits.append(f"{LABEL[lang]['date']}: {meta['date']}")
     if bits:
-        head.append("<small>" + " ・ ".join(bits) + f"<br>{LABEL[lang]['pdf']}</small>\n")
+        note = f"<br>{LABEL[lang]['pdf']}" if pdf else ""
+        head.append("<small>" + " ・ ".join(bits) + note + "</small>\n")
     return "\n".join(head) + "\n" + convert_alerts(body)
 
 
@@ -89,7 +91,7 @@ def main() -> int:
                     continue
                 dst = OUT / app / f"{kind}.{lang}.md"
                 dst.parent.mkdir(parents=True, exist_ok=True)
-                dst.write_text(convert(src.read_text(encoding="utf-8"), lang), encoding="utf-8", newline="\n")
+                dst.write_text(convert(src.read_text(encoding="utf-8"), lang, app in PDF_APPS), encoding="utf-8", newline="\n")
                 n += 1
     print(f"synced {n} pages from {SRC}")
     return 0

@@ -13,7 +13,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
 <div class="grid cards" markdown>
 
--   :material-file-document-multiple: **MarkdownReady-Doc** <small>v2.0.2.0</small>
+-   :material-file-document-multiple: **MarkdownReady-Doc** <small>v2.0.4.0</small>
 
     ---
 
@@ -21,7 +21,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     [ユーザーマニュアル](doc/manual.md) ・ [技術ホワイトペーパー](doc/whitepaper.md) ・ [Microsoft Store で入手](https://apps.microsoft.com/detail/9NV9MRRGRVN1) ・ [無料版（BOOTH）](https://savanna5593.booth.pm/items/9037877)
 
--   :material-email-multiple: **MarkdownReady-Email** <small>v3.5.2</small>
+-   :material-email-multiple: **MarkdownReady-Email** <small>v3.5.5</small>
 
     ---
 
@@ -29,7 +29,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     [ユーザーマニュアル](email/manual.md) ・ [技術ホワイトペーパー](email/whitepaper.md) ・ [Microsoft Store で入手](https://apps.microsoft.com/detail/9N246SCC75JX) ・ [無料体験版（BOOTH）](https://savanna5593.booth.pm/items/8940194)
 
--   :material-movie-open: **MarkdownReady-Media** <small>v1.6.1</small>
+-   :material-movie-open: **MarkdownReady-Media** <small>v1.7.0</small>
 
     ---
 
@@ -37,7 +37,7 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
     [ユーザーマニュアル](media/manual.md) ・ [技術ホワイトペーパー](media/whitepaper.md) ・ [Microsoft Store で入手](https://apps.microsoft.com/detail/9NRDK4LZSWNC)
 
--   :material-archive: **MarkdownReady-Archive** <small>v1.0.0</small>
+-   :material-archive: **MarkdownReady-Archive** <small>v1.0.1.0</small>
 
     ---
 
@@ -57,6 +57,6 @@ MarkdownReady シリーズは、業務データを **AI がそのまま読める
 
 !!! info "PDF 版について"
 
-    同じ内容の PDF（日本語・英語）を、各製品の ZIP 内 `docs` フォルダーに同梱しています。
+    MarkdownReady-Doc と MarkdownReady-Email の PDF（日本語・英語）を、BOOTH の無料版・体験版 ZIP の `docs` フォルダーに同梱しています。最新の内容はこのサイトをご覧ください。
 
 お問い合わせは [tri.harbor5593@gmail.com](mailto:tri.harbor5593@gmail.com) へお送りください（BOOTH の無料版・体験版は BOOTH メッセージでも受け付けます）。機密文書は送らないでください。

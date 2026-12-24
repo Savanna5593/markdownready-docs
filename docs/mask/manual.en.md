@@ -6,7 +6,7 @@ title: MarkdownReady-Mask User Manual
 
 **A Windows app that makes a second look at masked documents easy. Everything stays on your PC**
 
-<small>Version: v1.0.0 ・ Updated: 2026-12-24<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v1.0.0 ・ Updated: 2026-12-24</small>
 
 ## 1. Introduction
 
@@ -167,10 +167,11 @@ The app works without AI. If you use it, it runs on this PC only and nothing is 
 Finds person and organization names in the text. It uses GiNZA for Japanese, a Chinese BERT model for Chinese and GLiNER multi v2.1 for English, Korean and other languages. Turn on **Named entity AI** on the input screen to run it when masking starts.
 
 - With Aggressive or All findings, detected candidates are masked automatically. With Detect only, Cautious or Standard, they appear under "AI candidates" in the residual check.
-- The environment is not included in the download. Install Python 3.13 (x64) and run the following in the app folder (internet needed once, about 1.8 GB).
+- The environment is not included in the app. Install Python 3.13 (x64) and run the following in PowerShell (internet needed once, about 1.8 GB).
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install-ner.ps1
+$app = (Get-AppxPackage Savanna.MarkdownReady-Mask).InstallLocation
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$app\install-ner.ps1"
 ```
 
 ### Context AI
@@ -240,6 +241,11 @@ A new `Ready_<date-time>` folder is created outside the input folder. Existing f
 - "Check complete" means the rules you chose were applied. It does not guarantee that no undetected information remains.
 
 ## 12. Command line (CLI) and profiles
+
+!!! warning
+
+    In the Microsoft Store edition, Windows does not let PowerShell or Command Prompt start `MarkdownReady-Mask.exe` directly (it reports "Access is denied"). The commands below are not available in the current Store edition. Use the app window instead.
+
 
 ```powershell
 .\MarkdownReady-Mask.exe --input "D:\Converted" --source-app email --profile default --auto-scan --output "D:\Ready\Batch01" --format markdown

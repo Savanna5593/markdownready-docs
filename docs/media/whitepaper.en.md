@@ -6,7 +6,7 @@ title: MarkdownReady-Media Technical Whitepaper
 
 **Architecture, security, local AI engines, dependencies, and engineering trade-offs behind offline video/audio-to-Markdown conversion**
 
-<small>Version: v1.6.1 ・ Updated: 2026-12-09<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v1.7.0 ・ Updated: 2026-12-24</small>
 
 ## 1. Executive Summary
 
@@ -30,9 +30,9 @@ MarkdownReady-Media is built with **C# / .NET 8 (`net8.0-windows10.0.19041.0`)**
 The solution (`MarkdownReadyMedia.sln`) cleanly separates presentation from domain logic across two projects:
 
 ```text
-MarkdownReady-Media (v1.6.1 / .NET 8.0.34 Self-Contained Win-x64)
+MarkdownReady-Media (v1.7.0 / .NET 8.0.34 Self-Contained Win-x64)
 ├── MarkdownReady.App (WPF / MVVM Desktop UI)
-│   ├── Views/          MainWindow.xaml, RestoreMaskDialog.xaml
+│   ├── Views/          MainWindow.xaml, RestoreMaskDialog.xaml, ReplayWindow.xaml
 │   ├── ViewModels/     MainViewModel, PipelineStepViewModel, QueueItemViewModel
 │   ├── Services/       LocalizationService (24 languages), BatchReportWriter
 │   └── Themes/         SuiteDark / SuiteLight (DWM titlebar synchronization)
@@ -45,7 +45,7 @@ MarkdownReady-Media (v1.6.1 / .NET 8.0.34 Self-Contained Win-x64)
                         CloudApiSummarizer, MaskingSummarizer, SensitiveTextMasker,
                         MarkdownWriter, HtmlViewerWriter, ModelDownloadService,
                         SecretProtector, ChildProcessTracker, ProcessRunner,
-                        SettingsStore, SummaryFailureClassifier
+                        SettingsStore, SummaryFailureClassifier, SummaryFiles
 ```
 
 ### 2.2 Native Integration Strategy: Subprocess Isolation vs. In-Process APIs
@@ -102,7 +102,13 @@ MarkdownReady-Media (v1.6.1 / .NET 8.0.34 Self-Contained Win-x64)
 
 - **Terminology injection**: Combines user-supplied terminology hints with the top 25 technical identifiers extracted via regex from slide OCR (acronyms, `snake_case`, `kebab-case`; capped at 40 terms / 600 chars) and passes them in the summarization system prompt.
 - **Local LLM (`LlamaServerSummarizer`)**: Launches `llama-server.exe` on an ephemeral `127.0.0.1` port (`-c 6144`, `--reasoning off`, Vulkan GPU with CPU fallback) with low temperature (`0.15`) for factual consistency. Long transcripts are chunked by 12-minute windows or a weighted character budget of `10,500` (CJK = weight 2, ASCII = weight 1) and merged via up to 6 passes of **Hierarchical Map-Reduce** (`ReduceHierarchicallyAsync`), preventing context overflow even on 3–5+ hour recordings. Any `<think>...</think>` reasoning tags (including truncated ones) are stripped before output.
-- **Cloud AI API (`CloudApiSummarizer`)**: Locks OpenAI, Google Gemini, and Anthropic Claude to their official HTTPS endpoints with `AllowAutoRedirect = false` (preventing credential leakage via redirects). Automatically retries transient errors (HTTP 429 / 5xx / 529) up to 4 times honoring `Retry-After` or exponential backoff, redacts echoed API keys from error bodies, and classifies failures into 11 actionable diagnostic categories via `SummaryFailureClassifier`.
+- **Cloud AI API (`CloudApiSummarizer`)**: Locks OpenAI, Google Gemini, and Anthropic Claude to their official HTTPS endpoints with `AllowAutoRedirect = false` (preventing credential leakage via redirects). Retries transient errors (HTTP 429 / 5xx / 529) for up to 4 attempts in total, honoring `Retry-After` or exponential backoff, redacts echoed API keys from error bodies, and classifies failures into 11 actionable diagnostic categories via `SummaryFailureClassifier`.
+
+### 3.5 Redoing a Summary from Saved Markdown (`SummaryFiles`)
+
+- **No original media needed**: Reads the transcript and slide OCR back from a Markdown file written by Media and rebuilds only the AI summary. Markdown whose format cannot be identified is not processed.
+- **Safe writes**: Markdown and HTML are built in a temporary area in the same folder, read back and checked before they are saved. The run stops if the source files change meanwhile. Overwriting keeps the previous files as `.bak`.
+- **State**: `.mrmedia.json` stores a content hash, the summary state and the model name. Failure records in `%LOCALAPPDATA%\MarkdownReady-Media\summary-failures\` contain hashes only.
 
 ## 4. Privacy, Security, and Network Audit
 
@@ -112,10 +118,10 @@ Every C# source file under `src\` was audited for `HttpClient`, `WebClient`, `So
 
 | Scenario | External Network | Destination / Protocol | Data Sent |
 |---|---|---|---|
-| Launch, idle, UI actions | **None** | — | None (no telemetry, analytics, update checks, or license server calls exist in the codebase) |
+| Launch, idle, UI actions | **None** | — | None (no telemetry, analytics, update checks, or license activation). A license-check module from the former ZIP sales edition (`LicenseActivation.cs`) remains in the code, but it does not run or connect in the Microsoft Store edition |
 | Default local conversion (FFmpeg, Whisper, diarization, OCR, Local LLM) | **None** | Loopback `127.0.0.1` only when Local LLM runs | Zero external traffic |
 | Model download (only when user clicks Download) | Explicit opt-in | `huggingface.co` (HTTPS enforced; `AllowAutoRedirect=false` rejects any non-HTTPS redirect) | Model GET request only (`.part` write + byte-length verification + atomic rename) |
-| Cloud AI summary / Fetch Models / Test Connection (only when cloud provider selected) | Explicit opt-in | Selected official API endpoint (or user-configured OpenAI-compatible URL) | **Transcript text, slide OCR text, and terminology hints only** (video, audio, and slide images are never sent) |
+| Cloud AI summary or redo / Fetch Models / Test Connection / Test summary (only when cloud provider selected) | Explicit opt-in | Selected official API endpoint (or user-configured OpenAI-compatible URL) | **Transcript text, slide OCR text, and terminology hints only** (video, audio, and slide images are never sent) |
 | "Get API key ↗" link | On click only | Default web browser | Opens provider's API key page |
 
 ### 4.2 Local Data Protection and HTML Safety
@@ -179,10 +185,8 @@ Full license texts are bundled in `THIRD_PARTY_LICENSES.txt` and `licenses\` (`C
 ## 7. Build, Packaging, and Integrity Verification
 
 - **Clean release builds**: `packaging\build-release.ps1` compiles with `-p:DebugType=none -p:DebugSymbols=false -p:ContinuousIntegrationBuild=true` and strips all `*.pdb` files and `createdump.exe`, ensuring no developer machine paths appear in distributed binaries.
-- **Distribution & signing**:
-  - **Portable ZIP (~454 MB / ~860 MB extracted, 531 files)**: Unsigned; triggers SmartScreen on first launch. Verify integrity via `Get-FileHash` against the published SHA-256 checksum.
-  - **Microsoft Store MSIX (~460 MB)**: `Savanna.MarkdownReady-Media` (`runFullTrust` + `internetClient`), automatically signed by Microsoft upon Store publication.
-- **Registry footprint**: The portable ZIP edition writes nothing to the Windows Registry.
+- **Distribution & signing**: Distributed as a Microsoft Store MSIX (~460 MB / ~860 MB installed). `Savanna.MarkdownReady-Media` (`runFullTrust` + `internetClient`) is signed by Microsoft.
+- **Registry footprint**: The app writes nothing to the Windows Registry.
 
 ## 8. Limitations, Trade-offs, and Out of Scope
 
@@ -195,14 +199,6 @@ Full license texts are bundled in `THIRD_PARTY_LICENSES.txt` and `licenses\` (`C
 | **Pause/resume & CLI** | No mid-file pause/resume or CLI execution mode | Batch queues automatically skip already completed items on re-run |
 | **Slide detection & OCR** | 1 fps pixel-difference detection and Windows-installed OCR packs | Adjust sensitivity for live video vs. subtle text edits; install Windows language packs for target OCR languages |
 | **Masking limits** | Pattern, checksum, and dictionary based | Best-effort safeguard; cannot catch ASR-misspelled names or purely contextual secrets. Human review remains essential |
-| **Package footprint** | ~454 MB ZIP (~860 MB extracted) | Deliberate trade-off for zero prerequisites, offline-out-of-the-box models, and LGPL-replaceable FFmpeg binaries |
+| **Package footprint** | ~460 MB MSIX (~860 MB installed) | Deliberate trade-off for zero prerequisites, offline-out-of-the-box models, and LGPL-replaceable FFmpeg binaries |
 | **Local LLM quality vs. RAM** | Recommended 4B GGUF uses up to ~6 GB RAM during inference | 16 GB RAM recommended; optional cloud AI with Safe Mode is available for higher-complexity summaries |
 | **No URL downloading** | Does not bundle `yt-dlp` or download online streams | Keeps the app strictly local-file-only for copyright compliance and offline predictability |
-
-## Appendix: License activation (Gumroad ZIP edition only)
-
-- The ZIP edition sold on Gumroad asks for its license key on first launch. One key can be used on up to 2 PCs (a suite/bundle key is counted per PC: activating several apps on the same PC counts as one).
-- The app goes online only to activate and to re-check the license about every 30 days. It calls `https://api.gumroad.com/v2/licenses/verify` and sends only the license key, the product ID and whether to count this PC — never your files, their content, file names or usage data.
-- If the re-check cannot connect, the app keeps working. A refunded or revoked key stops working from the next launch after the re-check detects it.
-- The activation record (license key, hashed PC ID and a tamper-detection signature) is stored in `%LOCALAPPDATA%\MarkdownReady\Licenses\`. Copying the app folder to another PC does not carry the activation over.
-- The Microsoft Store, Trial and Free editions never perform this activation or any related network access.

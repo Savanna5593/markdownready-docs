@@ -6,7 +6,7 @@ title: MarkdownReady-Mask ユーザーマニュアル
 
 **マスクした文書をもう一度、簡単に確認できる Windows アプリ。処理はすべて PC の中で完結します**
 
-<small>対象バージョン: v1.0.0 ・ 更新日: 2026-12-24<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
+<small>対象バージョン: v1.0.0 ・ 更新日: 2026-12-24</small>
 
 ## 1. はじめに
 
@@ -167,10 +167,11 @@ AI は使わなくても動作します。使う場合も、すべてこの PC �
 本文から人名・組織名を探します。日本語は GiNZA、中国語は中国語 BERT、英語・韓国語などは GLiNER multi v2.1 を使います。入力画面の **固有名詞検出AI** をオンにすると、マスキング開始時に自動で実行します。
 
 - 「積極的」「全候補」では検出した候補を自動でマスクします。「検出のみ」「慎重」「標準」では残存チェックの「AI候補」に表示します。
-- 環境は配布ファイルに含まれていません。Python 3.13（x64）を用意し、配布フォルダで次を実行して導入します（初回のみインターネット接続が必要、約 1.8 GB）。
+- 環境はアプリに含まれていません。Python 3.13（x64）を用意し、PowerShell で次を実行して導入します（初回のみインターネット接続が必要、約 1.8 GB）。
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install-ner.ps1
+$app = (Get-AppxPackage Savanna.MarkdownReady-Mask).InstallLocation
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$app\install-ner.ps1"
 ```
 
 ### 文脈理解AI
@@ -240,6 +241,11 @@ AI の回答を実名に戻したい場合：
 - 「確認完了」は、適用したルールで処理が完了したことを示します。未検出の情報がないことを保証するものではありません。
 
 ## 12. コマンドライン（CLI）とプロファイル
+
+!!! warning
+
+    Microsoft Store 版は、Windows の制限により PowerShell やコマンドプロンプトから `MarkdownReady-Mask.exe` を直接起動できません（「アクセスが拒否されました」と表示されます）。次のコマンド例は、現在の Store 版では利用できません。同じ処理はアプリの画面から行ってください。
+
 
 ```powershell
 .\MarkdownReady-Mask.exe --input "D:\Converted" --source-app email --profile default --auto-scan --output "D:\Ready\Batch01" --format markdown

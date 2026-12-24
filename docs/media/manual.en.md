@@ -6,7 +6,7 @@ title: MarkdownReady-Media User Manual
 
 **Local Windows app to transcribe, extract slides and summarize video & audio into AI-ready Markdown and an offline HTML viewer**
 
-<small>Version: v1.6.1 ・ Updated: 2026-12-24<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v1.7.0 ・ Updated: 2026-12-24</small>
 
 ## 1. Introduction
 
@@ -111,6 +111,21 @@ Audio-only files (including MP3/M4A files with embedded album cover art) are det
 
 Click **Open Existing MD** in the Progress card and pick any `.md` file to generate (or regenerate, with overwrite confirmation) its companion offline `.html` viewer and open it in your browser.
 
+### Create or redo an AI summary from a saved transcript
+
+You can create or redo only the AI summary from Markdown converted earlier. The original media is not needed.
+
+1. Click **AI summary / Redo** in the main view. Converted items are listed automatically.
+2. Add earlier files with **Add Markdown** or **Add folder** (subfolders included). Only Markdown written by Media is supported.
+3. Choose the summary engine and **Summary language**. Use **Failed only** or **Without summary** to narrow the selection.
+4. Choose how to save. **Save a copy (recommended)** keeps the original files. **Overwrite with backup** rebuilds the Markdown and HTML and keeps the previous files as `.bak`.
+5. Click **Start summary**.
+
+!!! warning
+
+    With a cloud AI engine, transcript and OCR text is sent to the provider and charges may apply. The `.bak` files keep any sensitive data from the original files, so leave them out when sharing.
+
+
 ## 5. Speaker diarization and offline HTML viewer
 
 ### Speaker diarization
@@ -157,7 +172,7 @@ You can also import any local Whisper GGML `.bin` file offline via **Select File
 | **Anthropic Claude API** | Text only to official API | Default model `claude-sonnet-5-5`; locked to official Anthropic HTTPS endpoint |
 | **OpenAI-Compatible API (Ollama / LM Studio, etc.)** | To your chosen endpoint | Supports custom local or enterprise URLs; API key optional |
 
-For cloud providers, enter your API key and use **Fetch Models** and **Test Connection** to verify access. Saved API keys are encrypted per provider with Windows DPAPI (CurrentUser scope).
+For cloud providers, enter your API key and use **Fetch Models** and **Test Connection** to verify access, and **Test summary** to try a real summary (tests may also incur charges). Saved API keys are encrypted per provider with Windows DPAPI (CurrentUser scope).
 
 !!! info
 
@@ -223,6 +238,7 @@ Expand **Engine Paths** to inspect or override individual paths for FFmpeg, FFpr
 ├── <Media Name>\                    (automatically numbered "<Media Name> (2)" on different-source collision)
 │   ├── <Media Name>.md              (UTF-8 without BOM)
 │   ├── <Media Name>.html            (self-contained offline HTML viewer)
+│   ├── <Media Name>.mrmedia.json    (summary state and hash; no transcript text)
 │   └── slides\                      (created for video when slide extraction & image output are enabled)
 │       ├── slide_001.png
 │       └── slide_002.png

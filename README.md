@@ -1,6 +1,6 @@
 # MarkdownReady Documentation
 
-Source of https://savanna5593.github.io/markdownready-docs/ — user manuals and technical whitepapers for the MarkdownReady series (Doc / Email / Media / Archive), in Japanese and English.
+Source of https://savanna5593.github.io/markdownready-docs/ — user manuals and technical whitepapers for the MarkdownReady series (Doc / Email / Media / Archive / Mask), in Japanese and English.
 
 ## Update
 

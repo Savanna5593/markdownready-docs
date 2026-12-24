@@ -6,7 +6,7 @@ title: MarkdownReady-Email ユーザーマニュアル
 
 **Outlook / Thunderbird のメールを AI 向け Markdown に変換する Windows アプリ**
 
-<small>対象バージョン: v3.5.5 ・ 更新日: 2026-12-22<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
+<small>対象バージョン: v3.5.5 ・ 更新日: 2026-12-24<br>PDF 版は BOOTH の無料版・体験版 ZIP の docs フォルダーに同梱しています（このページが最新です）。</small>
 
 ## 1. はじめに
 
@@ -23,7 +23,7 @@ MarkdownReady-Email は、Outlook（`.pst` / `.ost` / `.msg`）と Thunderbird�
 |---|---|
 | OS | Windows 11（64 ビット） |
 | 不要なもの | Python、Java、Outlook 本体のインストールは不要 |
-| 配布形式 | ポータブル ZIP（インストーラーなし） |
+| 配布形式 | 製品版：Microsoft Store（MSIX）。体験版：Microsoft Store または BOOTH の ZIP |
 | 対象外 | Windows Server、ARM64、macOS、Linux（Windows 10 は動作未検証） |
 
 ### 製品版と体験版
@@ -35,11 +35,15 @@ MarkdownReady-Email は、Outlook（`.pst` / `.ost` / `.msg`）と Thunderbird�
 
 ## 2. はじめて使う
 
-### ZIP の展開と起動
+### 起動（Microsoft Store 版）
+
+Microsoft Store からインストールし、スタートメニューから **MarkdownReady-Email** を起動します。
+
+### ZIP の展開と起動（BOOTH の体験版）
 
 1. ダウンロードした ZIP を右クリック → **すべて展開** で、任意の場所に展開します（ZIP の中から直接起動しないでください）。
 2. 展開したフォルダーの `MarkdownReady-Email.exe` をダブルクリックします。
-3. 初回に「Windows によって PC が保護されました」と表示された場合は、**詳細情報** → **実行** を選びます（本アプリはコード署名を行っていないため表示されます）。
+3. 初回に「Windows によって PC が保護されました」と表示された場合は、**詳細情報** → **実行** を選びます（BOOTH の ZIP はコード署名を行っていないため表示されます）。
 
 ### 事前準備
 
@@ -52,7 +56,7 @@ MarkdownReady-Email は、Outlook（`.pst` / `.ost` / `.msg`）と Thunderbird�
 - 出力先はローカルの SSD / HDD 上の短いパス（例 `C:\MailOut`）を指定してください。NAS・UNC パスや OneDrive 同期フォルダーへの直接出力は推奨しません。書き込みできない場所は事前チェックで安全に停止します。
 - パスワード保護・暗号化された PST、深刻に破損した PST の修復には対応していません。
 
-### フォルダーの中身
+### フォルダーの中身（BOOTH の体験版 ZIP）
 
 | ファイル | 説明 |
 |---|---|
@@ -274,6 +278,11 @@ regexes:
 
 `MarkdownReady-Email-CLI.exe` は PowerShell やコマンドプロンプトから使えます。
 
+!!! warning
+
+    Microsoft Store 版は、Windows の制限により PowerShell やコマンドプロンプトから `MarkdownReady-Email-CLI.exe` を直接起動できません（「アクセスが拒否されました」と表示されます）。次のコマンド例は BOOTH の体験版 ZIP で利用できます（先頭 30 通まで）。Store 版ではアプリの画面から変換してください。
+
+
 ```powershell
 # 事前検査（ファイルは生成しない）
 .\MarkdownReady-Email-CLI.exe inspect --pst "C:\Mail\archive.pst" --report-dir "C:\Out\_inspect"
@@ -313,12 +322,12 @@ Outlook を完全に終了してから再度お試しください。タスクマ
 
 完了済みのメールはスキップされます（続きから再開する仕様）。最初からやり直す場合は、別の出力先フォルダーを指定するか、CLI で既存出力の扱いを `restart` に指定して実行してください。
 
-#### SmartScreen の警告が出る
+#### SmartScreen の警告が出る（BOOTH の体験版 ZIP）
 
-本アプリはコード署名を行っていません。**詳細情報 → 実行** で起動できます。配布ページに記載の SHA-256 と ZIP のハッシュが一致するかを確認すると、改ざんがないことを確かめられます。
+BOOTH の ZIP はコード署名を行っていません。**詳細情報 → 実行** で起動できます。BOOTH の商品ページに記載の SHA-256 と ZIP のハッシュが一致するかを確認すると、改ざんがないことを確かめられます。
 
 ```powershell
-Get-FileHash .\MarkdownReady-Email-v3.5.5-portable.zip -Algorithm SHA256
+Get-FileHash .\MarkdownReady-Email-v3.5.5-Trial-portable.zip -Algorithm SHA256
 ```
 
 #### 判定が「要確認」になる
@@ -331,7 +340,7 @@ Get-FileHash .\MarkdownReady-Email-v3.5.5-portable.zip -Algorithm SHA256
 
 #### 日本語が文字化けする
 
-CLI または外部設定ファイルで TNEF 文字化け診断を有効にして再変換し、`_reports/tnef_decode_diagnostic.*` を確認してください。サポートに送る場合は CLI の `diagnostics`（または `Collect-Diagnostics.bat`）で診断 ZIP を作成してください（メール本文と添付は含まれません）。
+CLI または外部設定ファイルで TNEF 文字化け診断を有効にして再変換し、`_reports/tnef_decode_diagnostic.*` を確認してください。サポートに送る場合、BOOTH の体験版 ZIP では CLI の `diagnostics`（または `Collect-Diagnostics.bat`）で診断 ZIP を作成してください（メール本文と添付は含まれません）。
 
 ## 11. データの保存場所とアンインストール
 
@@ -345,7 +354,7 @@ CLI または外部設定ファイルで TNEF 文字化け診断を有効にし�
 
 ### アンインストール
 
-1. 展開したフォルダーを削除します。
+1. **Microsoft Store 版**：Windows の **設定 → アプリ → インストールされているアプリ** からアンインストールします。**BOOTH の体験版 ZIP**：展開したフォルダーを削除します。
 2. 設定やログも消す場合は `%LOCALAPPDATA%\MarkdownReady-Email`、`%LOCALAPPDATA%\PST-to-Markdown`、`%LOCALAPPDATA%\MailToMarkdownConverter` を削除します。
 
 変換した Markdown と出力フォルダーは削除されません。レジストリへの書き込みはありません。
@@ -354,4 +363,4 @@ CLI または外部設定ファイルで TNEF 文字化け診断を有効にし�
 
 - 利用条件は同梱の `LICENSE_TERMS.md` をご確認ください。再配布・転売は禁止です。
 - 同梱しているサードパーティ製ソフトウェアのライセンスは、同梱のライセンスファイルと「技術ホワイトペーパー」に記載しています。
-- サポートは再現可能な不具合報告を対象とします。購入時のレシートメールへの返信でご連絡ください。
+- サポートは再現可能な不具合報告を対象とします。お問い合わせは tri.harbor5593@gmail.com へお送りください（BOOTH の体験版は BOOTH メッセージでも受け付けます）。機密文書は送らないでください。

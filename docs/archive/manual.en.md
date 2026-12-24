@@ -6,7 +6,7 @@ title: MarkdownReady-Archive User Manual
 
 **Browse, search, slice, mask sensitive data, and extract logs from compressed archives into AI-ready Markdown without unpacking**
 
-<small>Version: v1.0.1.0 ・ Updated: 2026-12-24<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v1.0.1.0 ・ Updated: 2026-12-24</small>
 
 ## 1. Introduction
 
@@ -180,6 +180,11 @@ Click **Preview** on any file to inspect the first 120 + last 250 lines (latest 
 
 `MarkdownReady-Archive.exe` works headlessly from PowerShell or Command Prompt (passing a single archive path launches the GUI with that archive open):
 
+!!! warning
+
+    In the Microsoft Store edition, Windows does not let PowerShell or Command Prompt start `MarkdownReady-Archive.exe` directly (it reports "Access is denied"). The commands below are not available in the current Store edition. Use the app window instead.
+
+
 ```powershell
 # List files inside an archive
 .\MarkdownReady-Archive.exe --list "C:\Logs\bundle.tar.gz"
@@ -233,6 +238,6 @@ Extracted files and mapping folders are never deleted.
 
 ## 11. License & support
 
-- Refer to the bundled `README_EN.txt` / `はじめにお読みください.txt` for terms of use. Redistribution and resale are prohibited.
+- You may use this app for personal and commercial purposes. Redistribution and resale are prohibited.
 - The full inventory of bundled third-party open-source components and licenses is documented in the Technical Whitepaper. Full license texts ship in `THIRD_PARTY_NOTICES.txt` and the `licenses\` folder inside the app folder.
 - Support covers reproducible bug reports. Contact: tri.harbor5593@gmail.com.

@@ -6,7 +6,7 @@ title: MarkdownReady-Doc 技術ホワイトペーパー
 
 **多形式ビジネス文書の構造認識変換・オフライン 12 カテゴリ＋ONNX NER 機密保護・ローカル MCP 連携を支える設計とセキュリティ**
 
-<small>対象バージョン: v2.0.4.0 ・ 更新日: 2026-12-22<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
+<small>対象バージョン: v2.0.4.0 ・ 更新日: 2026-12-24<br>PDF 版は BOOTH の無料版・体験版 ZIP の docs フォルダーに同梱しています（このページが最新です）。</small>
 
 ## 1. エグゼクティブサマリー
 
@@ -108,7 +108,7 @@ MarkdownReady-Doc v2.0.4.0 (CPython 3.13.15 / PyInstaller one-dir / Win x64)
 | 動作・機能 | 外部通信 | 詳細 |
 |---|---|---|
 | 文書変換・Windows OCR・ルールマスク・取得済み NER 推論・プレビュー・送信前チェック・AI 回答復元・トークン分析・右クリック変換・MCP サーバー | **完全ゼロ（0 バイト）** | テレメトリ・利用統計・自動アップデートの通信は一切存在しません |
-| ライセンス認証（Gumroad で販売する ZIP 製品版のみ。初回認証と約 30 日ごとの再確認） | あり（認証・再確認時のみ） | `mr_license.py` が Windows 標準の `curl.exe` で `https://api.gumroad.com/v2/licenses/verify` へ接続。文書の内容・ファイル名は送信しません（詳細は付録） |
+| ライセンス認証 | **なし** | 以前の ZIP 販売版向けのライセンス確認モジュール（`mr_license.py`）がコードに残っていますが、Microsoft Store 版・Free 版では動作せず、通信もしません |
 | ローカル AI NER モデル取得（ユーザーが「📥 AIモデル取得」または `ner-pack --download` を実行した初回のみ） | あり（明示操作時のみ） | `ner_engine.py` が `urllib.request` で `https://huggingface.co/{model_id}/resolve/main/...` からモデルを取得し `%LOCALAPPDATA%\MarkdownReady-Doc\models\pii_ner\` へ配置 |
 | Free 版のストア案内リンク（Free 版でユーザーが明示クリックしたときのみ） | あり（クリック時のみ） | `free_edition.py` が `ms-windows-store://search/?query=MarkdownReady-Doc` を OS へ渡すのみ |
 
@@ -144,13 +144,13 @@ MarkdownReady-Doc v2.0.4.0 (CPython 3.13.15 / PyInstaller one-dir / Win x64)
 
 !!! note
 
-    ポータブル版 ZIP には、EXE と同じフォルダーに統合版の `THIRD_PARTY_NOTICES.txt` と、同梱コンポーネントごとのライセンス全文を収めた `licenses\` フォルダー（CPython・Tcl/Tk・PDFium・ONNX Runtime のサードパーティ表示を含む）を同梱しています。
+    アプリのフォルダーには、統合版の `THIRD_PARTY_NOTICES.txt` と、同梱コンポーネントごとのライセンス全文を収めた `licenses\` フォルダー（CPython・Tcl/Tk・PDFium・ONNX Runtime のサードパーティ表示を含む）を同梱しています。
 
 
 ## 7. ビルド・パッケージング・改ざん検証
 
-- **ビルド自動化と起動高速化**：`build_exe.ps1`（PyInstaller `onedir`, `optimize=1`, `upx=False`、不要な Tcl/Tk データ約 750 ファイルを剪定し、OCR/NER を遅延インポート）により GUI＋CLI 2 EXE 共有のポータブル ZIP（約 63.3 MB・391 ファイル＋`.sha256`）をビルドし、`build_msix.ps1` で Windows SDK `makepri`/`makeappx` により Store 用 MSIX（約 65.0 MB・441 ファイル＋`.sha256`）を生成します。
-- **コード署名**：ポータブル ZIP 版 EXE は現時点で **未署名** のため初回 SmartScreen 警告が表示されます（公開 SHA-256 ハッシュと照合可能）。Microsoft Store MSIX 版は Partner Center 経由で Microsoft により署名されます。
+- **ビルド自動化と起動高速化**：`build_exe.ps1`（PyInstaller `onedir`, `optimize=1`, `upx=False`、不要な Tcl/Tk データ約 750 ファイルを剪定し、OCR/NER を遅延インポート）により GUI＋CLI 2 EXE 共有のアプリ一式（Free 版 ZIP は約 63.3 MB）をビルドし、`build_msix.ps1` で Windows SDK `makepri`/`makeappx` により Store 用 MSIX（約 65.0 MB・441 ファイル＋`.sha256`）を生成します。
+- **コード署名**：Microsoft Store 版は Microsoft により署名されます。BOOTH で配布する Free 版の ZIP は **未署名** のため、初回に SmartScreen 警告が表示されます（BOOTH の商品ページに記載の SHA-256 と照合できます）。
 - **レジストリ**：通常利用では Windows レジストリへ書き込みません（ユーザーが「エクスプローラー右クリックメニュー登録」を明示実行した場合のみ `HKCU\Software\Classes\*\shell\MarkdownReadyConvert` 等へ登録し、解除時にクリーン削除します）。
 
 ## 8. 制約事項・設計上のトレードオフ・適用外スコープ
@@ -163,11 +163,3 @@ MarkdownReady-Doc v2.0.4.0 (CPython 3.13.15 / PyInstaller one-dir / Win x64)
 | **トークン数の近似性** | 外部トークナイザ辞書（tiktoken 等）をモデル別に多数同梱せず、`CJK*1.15 + 非CJK語数*1.3` を採用 | 実トークン数に対して数%〜10%程度の誤差があり得るため UI 上で「推計」と明示しています |
 | **Windows OCR 依存** | OS 導入済み WinRT OCR 言語パックに依存 | 対象言語の Windows 言語パック導入が必要です。手書き文字や極端な低解像度での精度は OS エンジン性能に依存します |
 | **他領域フォーマット** | PST メールアーカイブ一括変換・動画／音声文字起こし・巨大圧縮ログの無展開 grep は対象外 | それぞれ兄弟製品の **MarkdownReady-Email**・**MarkdownReady-Media**・**MarkdownReady-Archive** をご利用ください |
-
-## 付録: ライセンス認証（Gumroad で販売する ZIP 製品版のみ）
-
-- Gumroad で購入した ZIP 製品版は、初回起動時にライセンスキーを入力して認証します。1 つのキーで使える PC は 2 台までです（セット商品のキーは PC 単位で数え、同じ PC で複数のアプリを認証しても 1 台です）。
-- 通信するのは、認証の時と、その後およそ 30 日ごとの再確認の時だけです。送信先は `https://api.gumroad.com/v2/licenses/verify`、送る内容はライセンスキー・製品 ID・台数を数えるかどうかだけで、ファイルやその内容、ファイル名、利用状況は送りません。
-- 再確認で通信できない時も、そのまま使い続けられます。返金・取り消しされたキーは、再確認で検出した次の起動から使えなくなります。
-- 認証記録（ライセンスキー・ハッシュ化した PC の ID・改ざん検知用の署名）は `%LOCALAPPDATA%\MarkdownReady\Licenses\` に保存します。フォルダーを他の PC へコピーしても認証は引き継がれません。
-- Microsoft Store 版・体験版・無料版は、この認証も通信も行いません。

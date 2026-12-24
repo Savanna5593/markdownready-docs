@@ -6,7 +6,7 @@ title: MarkdownReady-Media 技術ホワイトペーパー
 
 **ローカル完結の音声認識・話者分離・スライド OCR・AI 要約を支えるアーキテクチャ、セキュリティ、依存技術と設計判断**
 
-<small>対象バージョン: v1.6.1 ・ 更新日: 2026-12-09<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
+<small>対象バージョン: v1.7.0 ・ 更新日: 2026-12-24</small>
 
 ## 1. エグゼクティブサマリー
 
@@ -30,9 +30,9 @@ MarkdownReady-Media は **C# / .NET 8（`net8.0-windows10.0.19041.0`）** と **
 ソリューション（`MarkdownReadyMedia.sln`）は、UI 層とドメイン・推論層を明確に分離した 2 プロジェクト構成です。
 
 ```text
-MarkdownReady-Media (v1.6.1 / .NET 8.0.34 Self-Contained Win-x64)
+MarkdownReady-Media (v1.7.0 / .NET 8.0.34 Self-Contained Win-x64)
 ├── MarkdownReady.App (WPF / MVVM デスクトップ UI)
-│   ├── Views/          MainWindow.xaml, RestoreMaskDialog.xaml
+│   ├── Views/          MainWindow.xaml, RestoreMaskDialog.xaml, ReplayWindow.xaml
 │   ├── ViewModels/     MainViewModel, PipelineStepViewModel, QueueItemViewModel
 │   ├── Services/       LocalizationService (24言語), BatchReportWriter
 │   └── Themes/         SuiteDark / SuiteLight (DWM タイトルバー色同期)
@@ -45,7 +45,7 @@ MarkdownReady-Media (v1.6.1 / .NET 8.0.34 Self-Contained Win-x64)
                         CloudApiSummarizer, MaskingSummarizer, SensitiveTextMasker,
                         MarkdownWriter, HtmlViewerWriter, ModelDownloadService,
                         SecretProtector, ChildProcessTracker, ProcessRunner,
-                        SettingsStore, SummaryFailureClassifier
+                        SettingsStore, SummaryFailureClassifier, SummaryFiles
 ```
 
 ### 2.2 外部プロセス分離とインプロセス連携の使い分け
@@ -104,7 +104,13 @@ MarkdownReady-Media (v1.6.1 / .NET 8.0.34 Self-Contained Win-x64)
 
 - **用語ヒント注入**：ユーザー入力の「固有名詞ヒント」と、スライド OCR テキストから正規表現抽出した技術用語（大文字略語・スネークケース・ケバブケース、上位 25 語）を結合（最大 40 語・600 文字）し、AI 要約のシステムプロンプトへ渡して専門用語の表記揺れを抑えます。
 - **ローカル LLM（`LlamaServerSummarizer`）**：`llama-server.exe` を `127.0.0.1` の空きポートで一時起動し（コンテキスト長 `6144`、`--reasoning off`、Vulkan GPU → CPU 自動フォールバック）、`temperature=0.15` で事実重視の要約を生成します。長尺動画は「12 分単位」または「重み付き文字コスト上限 `10,500`（CJK 文字＝重み 2、英数字＝重み 1）」で分割してパート要約を行い、結果が収まらない場合は最大 6 パスの **階層的 Map-Reduce**（`ReduceHierarchicallyAsync`）で再帰統合するため、3〜5 時間超の録画でもコンテキスト溢れを起こしません。思考タグ（`<think>...</think>`、途中切断含む）は後処理で確実に除去します。
-- **クラウド AI API（`CloudApiSummarizer`）**：OpenAI / Google Gemini / Anthropic Claude の公式 3 社は公式 HTTPS エンドポイントをコード上で固定し、`AllowAutoRedirect = false` でリダイレクト先への API キー漏洩を遮断しています。過渡エラー（HTTP 429 / 5xx / 529）は `Retry-After` 尊重または指数バックオフで最大 4 回自動リトライし、エラー応答本文に API キーが含まれた場合は `***` でマスクします。失敗原因は `SummaryFailureClassifier` が 11 種類に自動分類して提示します。
+- **クラウド AI API（`CloudApiSummarizer`）**：OpenAI / Google Gemini / Anthropic Claude の公式 3 社は公式 HTTPS エンドポイントをコード上で固定し、`AllowAutoRedirect = false` でリダイレクト先への API キー漏洩を遮断しています。過渡エラー（HTTP 429 / 5xx / 529）は `Retry-After` 尊重または指数バックオフで最大 4 回まで試行し、エラー応答本文に API キーが含まれた場合は `***` でマスクします。失敗原因は `SummaryFailureClassifier` が 11 種類に自動分類して提示します。
+
+### 3.5 保存済み Markdown の再要約（`SummaryFiles`）
+
+- **元の動画は不要**：Media が出力した Markdown の文字起こしとスライド OCR を読み直し、AI 要約だけを作り直します。形式を確認できない Markdown は処理しません。
+- **安全な書き込み**：同じフォルダーの一時領域で Markdown と HTML を作成し、読み直して検証してから保存します。処理中に元のファイルが変更された場合は中止します。上書き時は元のファイルを `.bak` として残します。
+- **状態の記録**：`.mrmedia.json` に本文のハッシュ・要約の状態・モデル名を保存します。失敗の記録は `%LOCALAPPDATA%\MarkdownReady-Media\summary-failures\` にハッシュだけを保存します。
 
 ## 4. プライバシー・セキュリティ・ネットワーク通信監査
 
@@ -114,10 +120,10 @@ MarkdownReady-Media (v1.6.1 / .NET 8.0.34 Self-Contained Win-x64)
 
 | シナリオ | 外部通信 | 通信先・プロトコル | 送信されるデータ |
 |---|---|---|---|
-| アプリ起動・待機・画面操作 | **一切なし** | — | なし（テレメトリ・利用統計・自動アップデート確認・ライセンス認証サーバー通信は存在しません） |
+| アプリ起動・待機・画面操作 | **一切なし** | — | なし（テレメトリ・利用統計・自動アップデート確認・ライセンス認証の通信は行いません。以前の ZIP 販売版向けのライセンス確認モジュール（`LicenseActivation.cs`）がコードに残っていますが、Microsoft Store 版では動作せず、通信もしません） |
 | 既定のローカル変換（音声抽出・Whisper・話者分離・スライド OCR・ローカル LLM 要約） | **一切なし** | ローカル LLM 時のみ `127.0.0.1` ループバック通信 | 外部送信ゼロ |
 | モデル自動取得（ユーザーが「モデルを取得」を押した場合のみ） | あり（明示操作時のみ） | `huggingface.co`（HTTPS 必須、`AllowAutoRedirect=false` で非 HTTPS へのリダイレクトを即拒否） | モデル取得 GET 要求のみ（`.part` 書込＋バイト長検証＋原子移動） |
-| クラウド AI 要約／モデル一覧取得／接続テスト（設定でクラウドを選択した場合のみ） | あり（明示設定時のみ） | 選択した公式 API エンドポイント（またはユーザー指定の互換 API URL） | **文字起こしテキスト・スライド OCR テキスト・用語ヒントのみ**（動画・音声・スライド画像は一切送信しません） |
+| クラウド AI 要約・再要約／モデル一覧取得／接続テスト／要約テスト（設定でクラウドを選択した場合のみ） | あり（明示設定時のみ） | 選択した公式 API エンドポイント（またはユーザー指定の互換 API URL） | **文字起こしテキスト・スライド OCR テキスト・用語ヒントのみ**（動画・音声・スライド画像は一切送信しません） |
 | 「APIキーを取得 ↗」リンク | あり（クリック時のみ） | 既定ブラウザで公式発行ページを開く | ブラウザ遷移のみ |
 
 ### 4.2 ローカルデータの保護と安全性
@@ -184,10 +190,8 @@ MarkdownReady-Media (v1.6.1 / .NET 8.0.34 Self-Contained Win-x64)
 ## 7. ビルド・パッケージング・改ざん検証
 
 - **ビルド衛生（Debug 情報の完全除去）**：`packaging\build-release.ps1` は `-p:DebugType=none -p:DebugSymbols=false -p:ContinuousIntegrationBuild=true` でコンパイルし、すべての `*.pdb` および `createdump.exe` を除去して開発環境のローカルパスを含めない構成としています。
-- **配布パッケージとコード署名**：
-  - **ポータブル ZIP（約 454 MB / 展開後約 860 MB・531 ファイル）**：未署名のため初回 SmartScreen 警告が表示されます。配布ページ公開の SHA-256 ハッシュと `Get-FileHash` で照合して完全性を検証できます。
-  - **Microsoft Store MSIX（約 460 MB）**：`Savanna.MarkdownReady-Media`（`runFullTrust` + `internetClient`）。Partner Center 経由で Microsoft による署名が自動付与されます。
-- **レジストリ**：ポータブル ZIP 版は Windows レジストリへ一切書き込みません。
+- **配布パッケージとコード署名**：Microsoft Store の MSIX（約 460 MB / 展開後約 860 MB）で配布します。`Savanna.MarkdownReady-Media`（`runFullTrust` + `internetClient`）は Microsoft により署名されます。
+- **レジストリ**：アプリは Windows レジストリへ書き込みません。
 
 ## 8. 制約事項・設計上のトレードオフ・適用外スコープ
 
@@ -200,14 +204,6 @@ MarkdownReady-Media (v1.6.1 / .NET 8.0.34 Self-Contained Win-x64)
 | **途中一時停止・CLI** | 単一ファイル処理の途中一時停止・再開、およびコマンドライン引数実行は非対応 | バッチキュー内の完了済みファイル自動スキップには対応しています |
 | **スライド検出と OCR** | 1 fps ピクセル差分方式および Windows OS 導入済み OCR パックに依存 | 実写動画では感度を下げる、細かな文字追記は感度を上げるなど調整してください。対象言語の Windows 言語パック導入が必要です |
 | **自動マスクの限界** | 正規表現＋チェックサム＋辞書ベースの補助機能 | 音声認識の誤変換語や文脈依存の機密情報は完全検出を保証できません。外部共有前に内容を確認してください |
-| **配布サイズ** | ZIP 約 454 MB（展開後約 860 MB） | 事前導入不要・完全オフライン動作・LGPL 独立 FFmpeg 同梱・初期 AI モデル 3 種同梱とのトレードオフです |
+| **配布サイズ** | MSIX 約 460 MB（展開後約 860 MB） | 事前導入不要・完全オフライン動作・LGPL 独立 FFmpeg 同梱・初期 AI モデル 3 種同梱とのトレードオフです |
 | **ローカル LLM 要約品質と RAM** | 推奨 4B 量子化モデルは推論時に最大約 6 GB RAM を使用 | RAM 16 GB 推奨。より高度な要約が必要な場合はクラウド AI（安全モード ON）を選択できます |
 | **URL ダウンロード非対応** | YouTube 等の URL からの直接取得（`yt-dlp` 等）は非搭載 | 著作権・利用規約順守およびオフライン安全設計のため、ローカルファイルのみを対象としています |
-
-## 付録: ライセンス認証（Gumroad で販売する ZIP 製品版のみ）
-
-- Gumroad で購入した ZIP 製品版は、初回起動時にライセンスキーを入力して認証します。1 つのキーで使える PC は 2 台までです（セット商品のキーは PC 単位で数え、同じ PC で複数のアプリを認証しても 1 台です）。
-- 通信するのは、認証の時と、その後およそ 30 日ごとの再確認の時だけです。送信先は `https://api.gumroad.com/v2/licenses/verify`、送る内容はライセンスキー・製品 ID・台数を数えるかどうかだけで、ファイルやその内容、ファイル名、利用状況は送りません。
-- 再確認で通信できない時も、そのまま使い続けられます。返金・取り消しされたキーは、再確認で検出した次の起動から使えなくなります。
-- 認証記録（ライセンスキー・ハッシュ化した PC の ID・改ざん検知用の署名）は `%LOCALAPPDATA%\MarkdownReady\Licenses\` に保存します。フォルダーを他の PC へコピーしても認証は引き継がれません。
-- Microsoft Store 版・体験版・無料版は、この認証も通信も行いません。

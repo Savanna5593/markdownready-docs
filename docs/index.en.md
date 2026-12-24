@@ -13,7 +13,7 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
 <div class="grid cards" markdown>
 
--   :material-file-document-multiple: **MarkdownReady-Doc** <small>v2.0.2.0</small>
+-   :material-file-document-multiple: **MarkdownReady-Doc** <small>v2.0.4.0</small>
 
     ---
 
@@ -21,7 +21,7 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
     [User Manual](doc/manual.md) · [Technical Whitepaper](doc/whitepaper.md) · [Get it from Microsoft Store](https://apps.microsoft.com/detail/9NV9MRRGRVN1) · [Free version (BOOTH)](https://savanna5593.booth.pm/items/9037877)
 
--   :material-email-multiple: **MarkdownReady-Email** <small>v3.5.2</small>
+-   :material-email-multiple: **MarkdownReady-Email** <small>v3.5.5</small>
 
     ---
 
@@ -29,7 +29,7 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
     [User Manual](email/manual.md) · [Technical Whitepaper](email/whitepaper.md) · [Get it from Microsoft Store](https://apps.microsoft.com/detail/9N246SCC75JX) · [Free trial (BOOTH)](https://savanna5593.booth.pm/items/8940194)
 
--   :material-movie-open: **MarkdownReady-Media** <small>v1.6.1</small>
+-   :material-movie-open: **MarkdownReady-Media** <small>v1.7.0</small>
 
     ---
 
@@ -37,7 +37,7 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
     [User Manual](media/manual.md) · [Technical Whitepaper](media/whitepaper.md) · [Get it from Microsoft Store](https://apps.microsoft.com/detail/9NRDK4LZSWNC)
 
--   :material-archive: **MarkdownReady-Archive** <small>v1.0.0</small>
+-   :material-archive: **MarkdownReady-Archive** <small>v1.0.1.0</small>
 
     ---
 
@@ -57,6 +57,6 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
 !!! info "PDF editions"
 
-    The same content (Japanese / English PDF) ships in the `docs` folder of each product ZIP.
+    PDF editions for MarkdownReady-Doc and MarkdownReady-Email (Japanese / English) ship in the `docs` folder of the free/trial ZIP on BOOTH. This site has the latest content.
 
 For questions, email [tri.harbor5593@gmail.com](mailto:tri.harbor5593@gmail.com) (for the BOOTH free/trial versions, BOOTH messages also work). Do not send confidential documents.

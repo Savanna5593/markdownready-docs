@@ -6,7 +6,7 @@ title: MarkdownReady-Archive Technical Whitepaper
 
 **Architecture, zero-unpack in-memory archive traversal, deterministic 16-category masking, local-only processing, and engineering trade-offs**
 
-<small>Version: v1.0.1.0 ・ Updated: 2026-12-09<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v1.0.1.0 ・ Updated: 2026-12-24</small>
 
 ## 1. Executive Summary
 
@@ -18,7 +18,7 @@ This whitepaper gives prospective buyers, IT administrators, and security review
 
 ### Four Design Principles
 
-1. **Local Processing**: Reading, searching, masking, extracting and restoring involve no network access or telemetry. Only license activation in the Gumroad ZIP edition goes online (see the appendix). At build time, `PySide6.QtNetwork`, `http`, and `libssl-3.dll` are physically stripped.
+1. **Local Processing**: Reading, searching, masking, extracting and restoring involve no network access or telemetry. At build time, `PySide6.QtNetwork`, `http`, and `libssl-3.dll` are physically stripped.
 2. **Read-Only In-Memory Traversal**: Input archives are always opened strictly read-only (`"rb"`), representing nested structures as virtual path chains and extracting only selected entries.
 3. **Deterministic High-Precision Masking & Local Restore**: A 16-category rule, dictionary, checksum, entropy, context-scoring, and 2-pass propagation engine runs fast and deterministically without cloud AI, paired with an isolated mapping JSON for local restoration.
 4. **Unified Core for GUI & CLI**: A Qt-free `core/` engine powers both the PySide6 desktop interface and a fast headless CLI that never imports Qt.
@@ -93,7 +93,7 @@ Automated tests (`pii_eval_corpus.py`, `test_pii_accuracy.py`) verify **Precisio
 
 | Layer | Verified Implementation |
 |---|---|
-| **Source code** | Zero calls to `socket`, `urllib`, `requests`, `http.client`, `QNetwork`, `QDesktopServices`, or `webbrowser` across `main.py`, `core/`, and `gui/`. Zero telemetry or update checks. The one exception is the license module (`core/mr_license.py`): in the Gumroad ZIP edition only, it runs Windows' built-in `curl.exe` through `subprocess` (see the appendix). `os.startfile()` is used only to open the output folder and when you click "Open product page" on the activation screen |
+| **Source code** | Zero calls to `socket`, `urllib`, `requests`, `http.client`, `QNetwork`, `QDesktopServices`, or `webbrowser` across `main.py`, `core/`, and `gui/`. Zero telemetry or update checks. A license-check module from the former ZIP sales edition (`core/mr_license.py`) remains in the code, but it does not run or connect in the Microsoft Store edition. `os.startfile()` is used to open the output folder |
 | **Build (`MarkdownReady-Archive.spec`)** | Excludes `http`, `xmlrpc`, `webbrowser`, and `PySide6.QtNetwork`, and physically removes `qt6network.dll`, `libcrypto-3.dll`, and `libssl-3.dll` from the release folder (MSIX manifest requests no `internetClient` capability) |
 
 ### 5.2 Zip-Slip Defense, Temporary Files, and Local State
@@ -131,8 +131,8 @@ All components verified directly from build manifests (`PYZ-00.toc` / `COLLECT-0
 
 ## 7. Build, Packaging, and Integrity Verification
 
-- **Build pipeline**: `python build_portable.py` (PyInstaller OneDir `dist/MarkdownReady-Archive/`) → `python tools/package_booth.py` (Portable ZIP ~27.9 MB, 175 entries + `.sha256`) and `python tools/build_msix.py` (Windows SDK `makepri`/`makeappx` Store MSIX ~29.2 MB, 231 entries + `.sha256`).
-- **Code signing**: Portable ZIP executables are currently **unsigned** (SmartScreen warns on first launch; verify integrity against the published SHA-256 hash). Microsoft Store MSIX packages are signed by Microsoft upon Store publication.
+- **Build pipeline**: `python build_portable.py` (PyInstaller OneDir `dist/MarkdownReady-Archive/`) → `python tools/build_msix.py` (Windows SDK `makepri`/`makeappx` Store MSIX ~29.2 MB, 231 entries + `.sha256`).
+- **Code signing**: Distributed as a Microsoft Store MSIX and signed by Microsoft.
 
 ## 8. Limitations, Trade-offs, and Out of Scope
 
@@ -147,12 +147,3 @@ All components verified directly from build manifests (`PYZ-00.toc` / `COLLECT-0
 | **Masking limits** | Deterministic rules, lexicon, and entropy only (no AI/LLM) | Unlabeled names or non-suffixed company names may be missed; use Dry-run Preview, Custom Dictionary, and Allowlist |
 | **Keep-original mode** | Original-format files remain unmasked even when masking is ON | Always share only the masked `.md` files with cloud AI or external vendors |
 | **General Zip-Bomb caps** | EVF enforces entry-count and decompression-ratio guards; general ZIP/TAR extraction has no total-output cap | Ensure sufficient free disk space when extracting untrusted high-ratio archives |
-
-## Appendix: License activation (Gumroad ZIP edition only)
-
-- The ZIP edition sold on Gumroad asks for its license key on first launch. One key can be used on up to 2 PCs (a suite/bundle key is counted per PC: activating several apps on the same PC counts as one).
-- The app goes online only to activate and to re-check the license about every 30 days. It calls `https://api.gumroad.com/v2/licenses/verify` and sends only the license key, the product ID and whether to count this PC — never your files, their content, file names or usage data.
-- The connection uses Windows' built-in `curl.exe` over HTTPS.
-- If the re-check cannot connect, the app keeps working. A refunded or revoked key stops working from the next launch after the re-check detects it.
-- The activation record (license key, hashed PC ID and a tamper-detection signature) is stored in `%LOCALAPPDATA%\MarkdownReady\Licenses\`. Copying the app folder to another PC does not carry the activation over.
-- The Microsoft Store, Trial and Free editions never perform this activation or any related network access.

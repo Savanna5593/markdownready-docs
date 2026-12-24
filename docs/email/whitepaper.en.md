@@ -6,7 +6,7 @@ title: MarkdownReady-Email Technical Whitepaper
 
 **Architecture, verifiable offline execution, 5-layer local anonymization, strict immutability, and compliance engineering**
 
-<small>Version: v3.5.5 ・ Updated: 2026-12-22<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v3.5.5 ・ Updated: 2026-12-24<br>A PDF edition ships in the docs folder of the free/trial ZIP on BOOTH (this page is the latest).</small>
 
 ## 1. Executive Summary
 
@@ -110,7 +110,7 @@ When enabled (default OFF), `html_archive.py` writes a self-contained `_original
 
 | Verification Layer | Implementation & Proof |
 |---|---|
-| **1. Source code** | Zero HTTP/HTTPS/FTP/SMTP/IMAP/TCP/UDP calls across all 56 modules in `pst_to_md/`. `urllib.parse` is string-only. The sole `socket` call is `socket.gethostname()` in `duplicate_manager.py` for local lock-file ownership labels (no sockets or DNS). Outlook D&D uses local COM IPC only |
+| **1. Source code** | Zero HTTP/HTTPS/FTP/SMTP/IMAP/TCP/UDP calls across all 56 modules in `pst_to_md/`. `urllib.parse` is string-only. The sole `socket` call is `socket.gethostname()` in `duplicate_manager.py` for local lock-file ownership labels (no sockets or DNS). A license-check module from the former ZIP sales edition (`mr_license.py`) remains in the code, but it does not run or connect in the Microsoft Store or Trial edition. Outlook D&D uses local COM IPC only |
 | **2. CI AST static audit** | `scripts/run_security_and_compliance_checks.py` inspects the AST of the entire package and fails CI if forbidden imports (`requests`, `httpx`, `aiohttp`, `urllib.request`, `urllib3`, `http.client`, `ftplib`, `smtplib`, `poplib`, `imaplib`, `telnetlib`, `paramiko`), socket creation, `eval`/`exec`, `subprocess(shell=True)`, or unsafe `yaml.load()` appear |
 | **3. Binary & manifest exclusion** | `pst_to_md.spec` excludes `ssl`, `_ssl`, `http*`, `urllib.request`, `webbrowser`, `huggingface_hub`, `httpx`, `requests`, and `urllib3`, and physically deletes `libssl-3.dll` and `_ssl.pyd` from the release folder (keeping `libcrypto` solely for `hashlib`/SHA-256). The Store MSIX manifest omits `internetClient` |
 
@@ -167,8 +167,8 @@ Shipping in `one-directory` layout keeps `_internal/pypff.cp313-win_amd64.pyd` i
 ## 7. Build, CI Quality Gates, Verification, and Storage
 
 - **Automated CI gates**: GitHub Actions (Windows x64 / Python 3.13) runs `pytest` (66 files, 624 test functions), `pip-audit`, `ruff`, `bandit`, `detect-secrets`, AST zero-network audit, SBOM/license verification, and packaged EXE smoke tests.
-- **Editions**: Full and Trial (30-message cap) editions share the exact same conversion engine, NER model, and GUI + CLI executables (~262 MiB ZIP, 301 files).
-- **Code signing & integrity**: Portable ZIP executables are currently **unsigned** (SmartScreen warns on first run); verify integrity using `SHA256SUMS.txt` (covering all 301 files) and the published ZIP SHA-256. Microsoft Store MSIX packages are signed by Microsoft upon Store publication.
+- **Editions**: Full and Trial (30-message cap) editions share the exact same conversion engine, NER model, and GUI + CLI executables (the Trial ZIP is ~264 MB).
+- **Code signing & integrity**: The Microsoft Store edition is signed by Microsoft. The Trial ZIP on BOOTH is **unsigned** (SmartScreen warns on first run); verify it with the bundled `SHA256SUMS.txt` and the SHA-256 on the BOOTH product page.
 - **Local storage & registry**: The application makes **zero Windows Registry calls** (`winreg` unused).
   - Settings: `%LOCALAPPDATA%\MarkdownReady-Email\settings.json`
   - Isolated temp sessions: `%LOCALAPPDATA%\MarkdownReady-Email\temp\sessions\`
@@ -187,11 +187,3 @@ Shipping in `one-directory` layout keeps `_internal/pypff.cp313-win_amd64.pyd` i
 | **Automated anonymization limits** | Best-effort 4-layer + local NER detection (e.g., standalone uncontextualized abbreviations may be missed). The gate re-runs the same rule detectors, so a format the rules miss is also missed by the gate | Always review the Upload Readiness Gate report before sharing externally |
 | **NAS / OneDrive targets** | Direct output to network shares or cloud-synced folders is discouraged (auto-warned) | Output to a local SSD/HDD first to avoid SQLite lock errors or unintended sync |
 | **Two-stage knowledge distillation** | Scope is intentionally focused on faithful, auditable extraction | Feed the 2 MiB Markdown parts into an LLM for second-stage synthesis (decision logs, FAQs) |
-
-## Appendix: License activation (Gumroad ZIP edition only)
-
-- The ZIP edition sold on Gumroad asks for its license key on first launch. One key can be used on up to 2 PCs (a suite/bundle key is counted per PC: activating several apps on the same PC counts as one).
-- The app goes online only to activate and to re-check the license about every 30 days. It calls `https://api.gumroad.com/v2/licenses/verify` and sends only the license key, the product ID and whether to count this PC — never your files, their content, file names or usage data.
-- If the re-check cannot connect, the app keeps working. A refunded or revoked key stops working from the next launch after the re-check detects it.
-- The activation record (license key, hashed PC ID and a tamper-detection signature) is stored in `%LOCALAPPDATA%\MarkdownReady\Licenses\`. Copying the app folder to another PC does not carry the activation over.
-- The Microsoft Store, Trial and Free editions never perform this activation or any related network access.

@@ -6,7 +6,7 @@ title: MarkdownReady-Doc Technical Whitepaper
 
 **Architecture, multi-format structural parsing, offline 12-category + ONNX NER privacy protection, and local stdio MCP integration**
 
-<small>Version: v2.0.4.0 ・ Updated: 2026-12-22<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v2.0.4.0 ・ Updated: 2026-12-24<br>A PDF edition ships in the docs folder of the free/trial ZIP on BOOTH (this page is the latest).</small>
 
 ## 1. Executive Summary
 
@@ -108,7 +108,7 @@ Auditing all 48 Python modules for network APIs confirms:
 | Operation | External Network | Details |
 |---|---|---|
 | Conversion, Windows OCR, rule masking, downloaded NER inference, preview, safety audit, restoration, token analysis, right-click convert, MCP server | **Zero bytes** | Zero telemetry, analytics, or update checks |
-| License activation (Gumroad ZIP edition only; first activation and a re-check about every 30 days) | Activation and re-check only | `mr_license.py` uses the Windows built-in `curl.exe` to call `https://api.gumroad.com/v2/licenses/verify`; document content and file names are never sent (see Appendix) |
+| License activation | **None** | A license-check module from the former ZIP sales edition (`mr_license.py`) remains in the code, but it does not run or connect in the Microsoft Store or Free edition |
 | Optional local AI NER model download (only when user clicks Download or runs `ner-pack --download`) | Explicit opt-in | `ner_engine.py` downloads model files via `urllib.request` from `https://huggingface.co/{model_id}/resolve/main/...` into `%LOCALAPPDATA%\MarkdownReady-Doc\models\pii_ner\` |
 | Free Edition Store link (Free Edition only, on explicit user click) | On click only | `free_edition.py` passes `ms-windows-store://search/?query=MarkdownReady-Doc` to Windows |
 
@@ -144,13 +144,13 @@ Runtime and bundled third-party components verified from `_internal/` and `pdf_t
 
 !!! note
 
-    The portable ZIP ships a consolidated `THIRD_PARTY_NOTICES.txt` next to the EXE and a `licenses\` folder holding each bundled component's full license text (including the CPython, Tcl/Tk, PDFium and ONNX Runtime third-party notices).
+    The app folder contains a consolidated `THIRD_PARTY_NOTICES.txt` and a `licenses\` folder holding each bundled component's full license text (including the CPython, Tcl/Tk, PDFium and ONNX Runtime third-party notices).
 
 
 ## 7. Build, Packaging, and Integrity Verification
 
-- **Build & startup optimization**: `build_exe.ps1` packages GUI and CLI sharing `_internal/` via PyInstaller `onedir` (`optimize=1`, `upx=False`, pruning ~750 unused Tcl/Tk files and lazy-importing OCR/NER), producing a ~63.3 MB Portable ZIP (391 files + `.sha256`). `build_msix.ps1` builds the ~65.0 MB Store MSIX (441 files + `.sha256`) using Windows SDK `makepri`/`makeappx`.
-- **Code signing**: Portable ZIP executables are currently **unsigned** (SmartScreen warns on first launch; verify integrity via published SHA-256). Microsoft Store MSIX packages are signed by Microsoft upon publication.
+- **Build & startup optimization**: `build_exe.ps1` packages GUI and CLI sharing `_internal/` via PyInstaller `onedir` (`optimize=1`, `upx=False`, pruning ~750 unused Tcl/Tk files and lazy-importing OCR/NER), producing the app folder (the Free edition ZIP is ~63.3 MB). `build_msix.ps1` builds the ~65.0 MB Store MSIX (441 files + `.sha256`) using Windows SDK `makepri`/`makeappx`.
+- **Code signing**: The Microsoft Store edition is signed by Microsoft. The Free edition ZIP on BOOTH is **unsigned**, so SmartScreen warns on first launch (compare it with the SHA-256 on the BOOTH product page).
 - **Registry footprint**: Zero registry writes during normal operation; only optional Explorer context-menu registration writes to `HKCU\Software\Classes\*\shell\MarkdownReadyConvert` (cleanly removed on unregister).
 
 ## 8. Limitations, Trade-offs, and Out of Scope
@@ -163,11 +163,3 @@ Runtime and bundled third-party components verified from `_internal/` and `pdf_t
 | **Approximate token counts** | Lightweight offline formula (`CJK*1.15 + non_CJK_words*1.3`) instead of bundling model-specific tokenizers | Typically within a few percent to ~10% of actual tokenizer counts; labeled as estimates in UI |
 | **Windows OCR dependency** | Requires matching Windows OCR language packs installed in OS | Handwriting and severely degraded scans remain bounded by OS OCR engine capability |
 | **Out-of-scope formats** | Bulk PST mailboxes, video/audio transcription, and huge unpacked server log archives | Handled by sister apps **MarkdownReady-Email**, **MarkdownReady-Media**, and **MarkdownReady-Archive** |
-
-## Appendix: License activation (Gumroad ZIP edition only)
-
-- The ZIP edition sold on Gumroad asks for its license key on first launch. One key can be used on up to 2 PCs (a suite/bundle key is counted per PC: activating several apps on the same PC counts as one).
-- The app goes online only to activate and to re-check the license about every 30 days. It calls `https://api.gumroad.com/v2/licenses/verify` and sends only the license key, the product ID and whether to count this PC — never your files, their content, file names or usage data.
-- If the re-check cannot connect, the app keeps working. A refunded or revoked key stops working from the next launch after the re-check detects it.
-- The activation record (license key, hashed PC ID and a tamper-detection signature) is stored in `%LOCALAPPDATA%\MarkdownReady\Licenses\`. Copying the app folder to another PC does not carry the activation over.
-- The Microsoft Store, Trial and Free editions never perform this activation or any related network access.

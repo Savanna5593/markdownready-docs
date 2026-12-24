@@ -6,7 +6,7 @@ title: MarkdownReady-Archive ユーザーマニュアル
 
 **圧縮アーカイブを解凍せず閲覧・検索・切り出し・機密マスクし、AI 向け Markdown へ抽出する Windows アプリ**
 
-<small>対象バージョン: v1.0.1.0 ・ 更新日: 2026-12-24<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
+<small>対象バージョン: v1.0.1.0 ・ 更新日: 2026-12-24</small>
 
 ## 1. はじめに
 
@@ -182,6 +182,11 @@ IP アドレス（IPv4/IPv6）、メールアドレス、API キー／JWT／パ�
 
 `MarkdownReady-Archive.exe` はそのままコマンドラインツールとしても動作します。引数にアーカイブパスを 1 つ渡すと GUI でそのアーカイブを開きます。
 
+!!! warning
+
+    Microsoft Store 版は、Windows の制限により PowerShell やコマンドプロンプトから `MarkdownReady-Archive.exe` を直接起動できません（「アクセスが拒否されました」と表示されます）。次のコマンド例は、現在の Store 版では利用できません。同じ処理はアプリの画面から行ってください。
+
+
 ```powershell
 # アーカイブ内のファイル一覧を表示
 .\MarkdownReady-Archive.exe --list "C:\Logs\bundle.tar.gz"
@@ -235,6 +240,6 @@ ZIP の暗号化は **ZipCrypto 方式のみ対応** しており、AES-128 / AE
 
 ## 11. ライセンスとサポート
 
-- 本アプリの利用条件は同梱の `はじめにお読みください.txt` / `README_EN.txt` をご確認ください。再配布・転売は禁止です。
+- 本アプリは商用・非商用を問わずご利用いただけます。再配布・転売は禁止です。
 - 使用しているサードパーティ製オープンソースソフトウェアの一覧とライセンス種別は「技術ホワイトペーパー」に記載しています。ライセンス全文はアプリ フォルダー内の `THIRD_PARTY_NOTICES.txt` と `licenses\` フォルダーに同梱しています。
 - サポートは再現可能な不具合報告を対象とします。お問い合わせは tri.harbor5593@gmail.com へお送りください。

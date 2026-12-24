@@ -6,7 +6,7 @@ title: MarkdownReady-Archive 技術ホワイトペーパー
 
 **解凍不要のインメモリ多重アーカイブ走査・16 カテゴリ機密マスク・ローカル完結処理を支えるアーキテクチャと検証済み技術仕様**
 
-<small>対象バージョン: v1.0.1.0 ・ 更新日: 2026-12-09<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
+<small>対象バージョン: v1.0.1.0 ・ 更新日: 2026-12-24</small>
 
 ## 1. エグゼクティブサマリー
 
@@ -18,7 +18,7 @@ title: MarkdownReady-Archive 技術ホワイトペーパー
 
 ### 設計の 4 原則
 
-1. **処理はすべて PC 内で完結（Local Processing）**：アーカイブの読み込み・検索・マスク・抽出・復元で外部通信やテレメトリを行いません。通信するのは Gumroad の ZIP 版のライセンス認証だけです（付録参照）。ビルド設定からも `PySide6.QtNetwork`・`http`・`libssl-3.dll` を除外しています。
+1. **処理はすべて PC 内で完結（Local Processing）**：アーカイブの読み込み・検索・マスク・抽出・復元で外部通信やテレメトリを行いません。ビルド設定からも `PySide6.QtNetwork`・`http`・`libssl-3.dll` を除外しています。
 2. **解凍不要のインメモリ仮想ツリーと読み取り専用保証（Read-Only In-Memory）**：入力アーカイブは常に `"rb"`（読み取り専用）で開き、多重ネスト構造を仮想パスチェーンとしてメモリ上で表現し、必要なエントリだけを狙い撃ち抽出します。
 3. **決定論的高精度マスキングとローカル復元（Deterministic Masking & Unmask）**：AI/LLM に依存しない 16 カテゴリの決定論的ルール・辞書・検証・エントロピー・文脈スコア・2 パス横断伝播により、再現性・高速性・精度を両立し、別フォルダ隔離の対応表 JSON でローカル復元できます。
 4. **GUI / CLI 統一コア（Dual-Mode Architecture）**：GUI 非依存の `core/` パッケージを共有し、CLI 実行時は Qt を一切インポートせず高速ヘッドレス動作します。
@@ -93,7 +93,7 @@ MarkdownReady-Archive v1.0.1.0 (CPython 3.13.15 / PySide6 6.12.1 / Win x64)
 
 | 層 | コード・ビルド実測結果 |
 |---|---|
-| **ソースコード層** | `main.py`・`core/`・`gui/` 全体で `socket`, `urllib`, `requests`, `http.client`, `QNetwork`, `QDesktopServices`, `webbrowser` の呼び出しは **ゼロ**。テレメトリ・自動更新なし。例外はライセンス認証モジュール（`core/mr_license.py`）だけで、Gumroad の ZIP 版に限り `subprocess` で Windows 標準の `curl.exe` を起動します（付録参照）。`os.startfile()` は、出力フォルダーを開く時と、認証画面の「購入ページを開く」ボタンを押した時にだけ使います |
+| **ソースコード層** | `main.py`・`core/`・`gui/` 全体で `socket`, `urllib`, `requests`, `http.client`, `QNetwork`, `QDesktopServices`, `webbrowser` の呼び出しは **ゼロ**。テレメトリ・自動更新なし。以前の ZIP 販売版向けのライセンス確認モジュール（`core/mr_license.py`）がコードに残っていますが、Microsoft Store 版では動作せず、通信もしません。`os.startfile()` は出力フォルダーを開く時に使います |
 | **ビルド層（`MarkdownReady-Archive.spec`）** | `http`, `xmlrpc`, `webbrowser`, `PySide6.QtNetwork` を除外し、`qt6network.dll`, `libcrypto-3.dll`, `libssl-3.dll` を配布物から物理削除（MSIX マニフェストにも `internetClient` 権限なし） |
 
 ### 5.2 Zip-Slip 防御・一時ファイル・保存データの透明性
@@ -131,8 +131,8 @@ MarkdownReady-Archive v1.0.1.0 (CPython 3.13.15 / PySide6 6.12.1 / Win x64)
 
 ## 7. ビルド・パッケージング・改ざん検証
 
-- **ビルド手順**：`python build_portable.py`（PyInstaller OneDir `dist/MarkdownReady-Archive/`）→ `python tools/package_booth.py`（ポータブル ZIP 約 27.9 MB・175 ファイル＋`.sha256`）および `python tools/build_msix.py`（Windows SDK `makepri`/`makeappx` による Store 用 MSIX 約 29.2 MB・231 ファイル＋`.sha256`）。
-- **コード署名**：ポータブル ZIP 版 EXE は現時点で **未署名** のため初回 SmartScreen 警告が表示されます（配布ページの SHA-256 と照合可能）。Microsoft Store MSIX 版は Partner Center 提出後に Microsoft により署名されます。
+- **ビルド手順**：`python build_portable.py`（PyInstaller OneDir `dist/MarkdownReady-Archive/`）→ `python tools/build_msix.py`（Windows SDK `makepri`/`makeappx` による Store 用 MSIX 約 29.2 MB・231 ファイル＋`.sha256`）。
+- **コード署名**：Microsoft Store の MSIX で配布し、Microsoft により署名されます。
 
 ## 8. 制約事項・設計上のトレードオフ・適用外スコープ
 
@@ -147,12 +147,3 @@ MarkdownReady-Archive v1.0.1.0 (CPython 3.13.15 / PySide6 6.12.1 / Win x64)
 | **自動マスクの限界** | 決定論的ルール・辞書・エントロピー方式（AI/LLM 非使用） | 敬称・ラベルのない自由文中の人名や法人格なし社名等は漏れる可能性があるため、Dry-run プレビューとカスタム辞書／Allowlist を併用してください |
 | **元形式同時出力時の注意** | マスク ON でも「元の形式も同時に出力」した原本ファイル自体は未マスク | クラウド AI や社外には必ずマスク済み `.md` ファイルのみ共有してください |
 | **一般アーカイブの Zip Bomb 防御** | EVF 展開にはエントリ数・サイズ詐称ガードあり。一般 ZIP/TAR 抽出の展開総量上限は未実装 | 信頼できない出所の極端な高圧縮アーカイブを展開する際は空きディスク容量にご注意ください |
-
-## 付録: ライセンス認証（Gumroad で販売する ZIP 製品版のみ）
-
-- Gumroad で購入した ZIP 製品版は、初回起動時にライセンスキーを入力して認証します。1 つのキーで使える PC は 2 台までです（セット商品のキーは PC 単位で数え、同じ PC で複数のアプリを認証しても 1 台です）。
-- 通信するのは、認証の時と、その後およそ 30 日ごとの再確認の時だけです。送信先は `https://api.gumroad.com/v2/licenses/verify`、送る内容はライセンスキー・製品 ID・台数を数えるかどうかだけで、ファイルやその内容、ファイル名、利用状況は送りません。
-- Windows 標準の `curl.exe` を使って HTTPS で接続します。
-- 再確認で通信できない時も、そのまま使い続けられます。返金・取り消しされたキーは、再確認で検出した次の起動から使えなくなります。
-- 認証記録（ライセンスキー・ハッシュ化した PC の ID・改ざん検知用の署名）は `%LOCALAPPDATA%\MarkdownReady\Licenses\` に保存します。フォルダーを他の PC へコピーしても認証は引き継がれません。
-- Microsoft Store 版・体験版・無料版は、この認証も通信も行いません。

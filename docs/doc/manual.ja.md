@@ -6,7 +6,7 @@ title: MarkdownReady-Doc ユーザーマニュアル
 
 **PDF・Office・メール・ZIP・画像を完全ローカルで AI / RAG 向け Markdown へ一括変換する Windows アプリ**
 
-<small>対象バージョン: v2.0.4.0 ・ 更新日: 2026-12-22<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
+<small>対象バージョン: v2.0.4.0 ・ 更新日: 2026-12-24<br>PDF 版は BOOTH の無料版・体験版 ZIP の docs フォルダーに同梱しています（このページが最新です）。</small>
 
 ## 1. はじめに
 
@@ -23,7 +23,7 @@ MarkdownReady-Doc は、PDF・Word・Excel・PowerPoint・メール（`.eml` / `
 |---|---|
 | OS | Windows 10（バージョン 1809 / Build 17763 以降）または Windows 11（64 ビット x64） |
 | 不要なもの | Python や Microsoft Office のインストールは不要 |
-| 配布形式 | Microsoft Store（MSIX）またはポータブル ZIP（インストーラーなし） |
+| 配布形式 | 製品版：Microsoft Store（MSIX）。Free 版：Microsoft Store または BOOTH の ZIP |
 | 対象外 | 32 ビット Windows、ARM64、macOS、Linux |
 
 ### 製品版と Free 版の違い
@@ -42,12 +42,16 @@ MarkdownReady-Doc は、PDF・Word・Excel・PowerPoint・メール（`.eml` / `
 
 ## 2. はじめて使う
 
-### 展開と起動（ポータブル ZIP 版）
+### 起動（Microsoft Store 版）
+
+Microsoft Store からインストールし、スタートメニューから **MarkdownReady-Doc** を起動します。
+
+### 展開と起動（BOOTH の Free 版 ZIP）
 
 1. ダウンロードした ZIP ファイルを右クリック → **プロパティ** を開き、「セキュリティ」欄に **許可する** がある場合はチェックを入れて **OK** を押します。
 2. ZIP を右クリック → **すべて展開** で任意の場所に展開します（ZIP の中から直接起動しないでください）。
 3. 展開したフォルダーの `MarkdownReady-Doc.exe` をダブルクリックします。
-4. 初回に「Windows によって PC が保護されました」と表示された場合は、**詳細情報** → **実行** を選びます（ポータブル版はコード署名を行っていないため表示されます）。
+4. 初回に「Windows によって PC が保護されました」と表示された場合は、**詳細情報** → **実行** を選びます（BOOTH の ZIP はコード署名を行っていないため表示されます）。
 
 !!! info
 
@@ -196,7 +200,7 @@ MarkdownReady-Doc は、PDF・Word・Excel・PowerPoint・メール（`.eml` / `
 
 ### ローカル MCP サーバー連携
 
-Claude Desktop・Cursor・VS Code などの MCP 対応クライアントから、ローカル文書を安全に検索・オンデマンド変換できる **stdio 型 MCP サーバー**（ポート開放なし）を内蔵しています。**設定 → 表示・連携 → MCP サーバー連携設定…** で対象フォルダー（`--root`）とマスクレベルを選び、生成された JSON 設定をクライアントへ貼り付けて利用します。
+Claude Desktop・Cursor・VS Code などの MCP 対応クライアントから、ローカル文書を安全に検索・オンデマンド変換できる **stdio 型 MCP サーバー**（ポート開放なし）を内蔵しています。**設定 → 表示・連携 → MCP サーバー連携設定…** で対象フォルダー（`--root`）とマスクレベルを選び、生成された JSON 設定をクライアントへ貼り付けて利用します。Microsoft Store 版での制限は「9. コマンドライン（CLI）」をご確認ください。
 
 ## 8. 出力ファイル構成
 
@@ -218,6 +222,11 @@ Claude Desktop・Cursor・VS Code などの MCP 対応クライアントから�
 ## 9. コマンドライン（CLI）
 
 `MarkdownReady-Doc-CLI.exe` は 9 つのサブコマンド（`convert`, `inspect`, `restore`, `tokens`, `mcp`, `quick-copy`, `context-menu`, `ner-pack`, `gui`）を備えています。
+
+!!! warning
+
+    Microsoft Store 版は、Windows の制限により PowerShell やコマンドプロンプトから `MarkdownReady-Doc-CLI.exe` を直接起動できません（「アクセスが拒否されました」と表示されます）。このため、次のコマンド例と、同じ EXE を外部から起動する MCP サーバー連携は、Store 版では利用できません。変換・マスク・AI 回答の復元はアプリの画面から行えます。
+
 
 ```powershell
 # フォルダー一括変換（クラウド安全モード・トークン分割・OCR有効）
@@ -241,12 +250,12 @@ Claude Desktop・Cursor・VS Code などの MCP 対応クライアントから�
 
 ## 10. よくある質問とトラブル対処
 
-#### 初回起動時に SmartScreen 警告が出る（ポータブル ZIP 版）
+#### 初回起動時に SmartScreen 警告が出る（BOOTH の Free 版 ZIP）
 
-ポータブル版はコード署名を行っていないため表示されます。ZIP のプロパティで「許可する」にチェックして展開し、**詳細情報 → 実行** で起動してください。配布ページの SHA-256 と照合して改ざんがないことを確認できます。
+BOOTH の ZIP はコード署名を行っていないため表示されます。ZIP のプロパティで「許可する」にチェックして展開し、**詳細情報 → 実行** で起動してください。BOOTH の商品ページに記載の SHA-256 と照合して改ざんがないことを確認できます。
 
 ```powershell
-Get-FileHash .\MarkdownReady-Doc-v2.0.4.0-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\MarkdownReady-Doc-Free-v2.0.4-win-x64.zip -Algorithm SHA256
 ```
 
 #### Windows OCR で日本語が読み取れない
@@ -276,11 +285,11 @@ Windows の **設定 → 時刻と言語 → 言語と地域** で日本語（OC
 
 1. 右クリックメニューを登録している場合は、先に **設定 → 表示・連携** から解除してください（または CLI で `context-menu --uninstall`）。
 2. **Microsoft Store（MSIX）版**：Windows の **設定 → アプリ → インストールされているアプリ** から `MarkdownReady-Doc` をアンインストールします。
-3. **ポータブル ZIP 版**：展開したフォルダーを削除します。
+3. **BOOTH の Free 版 ZIP**：展開したフォルダーを削除します。
 4. 設定や取得済み AI モデルも消す場合は `%LOCALAPPDATA%\MarkdownReady-Doc` を削除します（変換済み Markdown は削除されません）。
 
 ## 12. ライセンスとサポート
 
 - 本アプリは商用・非商用を問わずご利用いただけるプロプライエタリ製品です。再配布・転売は禁止です。
 - 組み込まれているサードパーティ製オープンソースソフトウェアの一覧とライセンス種別は「技術ホワイトペーパー」に記載しています。ライセンス全文はアプリ フォルダー内の `THIRD_PARTY_NOTICES.txt` と `licenses\` フォルダーに同梱しています。
-- サポートは再現可能な不具合報告を対象とします。購入時のレシートメールへの返信、またはストアのサポート窓口よりご連絡ください。
+- サポートは再現可能な不具合報告を対象とします。お問い合わせは tri.harbor5593@gmail.com へお送りください（BOOTH の Free 版は BOOTH メッセージでも受け付けます）。機密文書は送らないでください。

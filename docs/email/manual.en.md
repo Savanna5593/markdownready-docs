@@ -6,7 +6,7 @@ title: MarkdownReady-Email User Manual
 
 **Convert Outlook and Thunderbird mail into AI-ready Markdown on Windows**
 
-<small>Version: v3.5.5 ・ Updated: 2026-12-22<br>A PDF edition ships in the docs folder of the product ZIP.</small>
+<small>Version: v3.5.5 ・ Updated: 2026-12-24<br>A PDF edition ships in the docs folder of the free/trial ZIP on BOOTH (this page is the latest).</small>
 
 ## 1. Introduction
 
@@ -23,7 +23,7 @@ MarkdownReady-Email batch-converts Outlook (`.pst` / `.ost` / `.msg`) and Thunde
 |---|---|
 | OS | Windows 11 (64-bit) |
 | Not needed | Python, Java or Outlook do not have to be installed |
-| Distribution | Portable ZIP (no installer) |
+| Distribution | Full version: Microsoft Store (MSIX). Trial: Microsoft Store or ZIP on BOOTH |
 | Not supported | Windows Server, ARM64, macOS, Linux (Windows 10 is untested) |
 
 ### Full version and Trial
@@ -35,11 +35,15 @@ MarkdownReady-Email batch-converts Outlook (`.pst` / `.ost` / `.msg`) and Thunde
 
 ## 2. Getting started
 
-### Extract and start
+### Start (Microsoft Store)
+
+Install the app from Microsoft Store and start **MarkdownReady-Email** from the Start menu.
+
+### Extract and start (Trial ZIP on BOOTH)
 
 1. Right-click the downloaded ZIP → **Extract All**, and extract it anywhere you like. Do not run the app from inside the ZIP.
 2. Double-click `MarkdownReady-Email.exe` in the extracted folder.
-3. If Windows shows "Windows protected your PC" the first time, choose **More info** → **Run anyway**. This appears because the app is not code-signed.
+3. If Windows shows "Windows protected your PC" the first time, choose **More info** → **Run anyway**. This appears because the BOOTH ZIP is not code-signed.
 
 ### Before you convert
 
@@ -52,7 +56,7 @@ MarkdownReady-Email batch-converts Outlook (`.pst` / `.ost` / `.msg`) and Thunde
 - Choose a short path on a local SSD / HDD as the output folder (for example `C:\MailOut`). Writing directly to NAS / UNC paths or OneDrive-synced folders is not recommended. Locations that cannot be written are detected before the conversion starts.
 - Password-protected or encrypted PST files and repairing badly damaged PST files are not supported.
 
-### Folder contents
+### Folder contents (Trial ZIP on BOOTH)
 
 | File | Description |
 |---|---|
@@ -274,6 +278,11 @@ Attachments are saved separately in `<output name>_attachments_local`, outside t
 
 `MarkdownReady-Email-CLI.exe` can be used from PowerShell or Command Prompt.
 
+!!! warning
+
+    In the Microsoft Store edition, Windows does not let PowerShell or Command Prompt start `MarkdownReady-Email-CLI.exe` directly (it reports "Access is denied"). The commands below work with the Trial ZIP on BOOTH (first 30 messages only). In the Store edition, convert in the app window.
+
+
 ```powershell
 # Inspect an archive (no files are written)
 .\MarkdownReady-Email-CLI.exe inspect --pst "C:\Mail\archive.pst" --report-dir "C:\Out\_inspect"
@@ -313,12 +322,12 @@ Close Outlook completely and try again. Also check in Task Manager that `OUTLOOK
 
 Completed messages are skipped (the conversion resumes). To start over, choose a different output folder or set the existing-output policy to `restart` via the CLI or config file.
 
-#### A SmartScreen warning appears
+#### A SmartScreen warning appears (Trial ZIP on BOOTH)
 
-The app is not code-signed. Start it with **More info → Run anyway**. To make sure the file was not altered, compare the ZIP's hash with the SHA-256 shown on the download page:
+The BOOTH ZIP is not code-signed. Start it with **More info → Run anyway**. To make sure the file was not altered, compare the ZIP's hash with the SHA-256 shown on the BOOTH product page:
 
 ```powershell
-Get-FileHash .\MarkdownReady-Email-v3.5.5-portable.zip -Algorithm SHA256
+Get-FileHash .\MarkdownReady-Email-v3.5.5-Trial-portable.zip -Algorithm SHA256
 ```
 
 #### The gate says REVIEW_REQUIRED
@@ -331,7 +340,7 @@ If the reason is "its folder also holds older unmasked output", this run's outpu
 
 #### Japanese text is garbled
 
-Enable TNEF encoding diagnostics via the CLI or external config file, convert again, and inspect `_reports/tnef_decode_diagnostic.*`. To send information to support, create a diagnostics ZIP with the CLI `diagnostics` command (or `Collect-Diagnostics.bat`); it contains no message bodies or attachments.
+Enable TNEF encoding diagnostics via the CLI or external config file, convert again, and inspect `_reports/tnef_decode_diagnostic.*`. To send information to support from the Trial ZIP on BOOTH, create a diagnostics ZIP with the CLI `diagnostics` command (or `Collect-Diagnostics.bat`); it contains no message bodies or attachments.
 
 ## 11. Where data is stored / uninstall
 
@@ -345,7 +354,7 @@ Enable TNEF encoding diagnostics via the CLI or external config file, convert ag
 
 ### Uninstall
 
-1. Delete the extracted folder.
+1. **Microsoft Store**: uninstall the app in Windows **Settings → Apps → Installed apps**. **Trial ZIP on BOOTH**: delete the extracted folder.
 2. To remove settings and logs as well, delete `%LOCALAPPDATA%\MarkdownReady-Email`, `%LOCALAPPDATA%\PST-to-Markdown`, and `%LOCALAPPDATA%\MailToMarkdownConverter`.
 
 Converted Markdown files and output folders are not deleted. The app writes nothing to the registry.
@@ -354,4 +363,4 @@ Converted Markdown files and output folders are not deleted. The app writes noth
 
 - See the bundled `LICENSE_TERMS.md` for the terms of use. Redistribution and resale are prohibited.
 - Licenses of bundled third-party software are in the bundled license files and in the Technical Whitepaper.
-- Support covers reproducible bug reports. Reply to your purchase receipt email.
+- Support covers reproducible bug reports. Contact: tri.harbor5593@gmail.com (for the Trial on BOOTH, BOOTH messages also work). Do not send confidential documents.

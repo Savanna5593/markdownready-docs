@@ -6,7 +6,7 @@ title: MarkdownReady-Email 技術ホワイトペーパー
 
 **完全オフラインのメール構造化・5 層匿名化・原本非破壊・完全会計照合を支えるアーキテクチャと検証可能なセキュリティ設計**
 
-<small>対象バージョン: v3.5.5 ・ 更新日: 2026-12-22<br>PDF 版は製品 ZIP 内の docs フォルダーに同梱しています。</small>
+<small>対象バージョン: v3.5.5 ・ 更新日: 2026-12-24<br>PDF 版は BOOTH の無料版・体験版 ZIP の docs フォルダーに同梱しています（このページが最新です）。</small>
 
 ## 1. エグゼクティブサマリー
 
@@ -112,7 +112,7 @@ MarkdownReady-Email v3.5.5 (CPython 3.13.15 / PyInstaller one-dir / Win11 x64)
 
 | 防御層 | 検証手段・実装事実 |
 |---|---|
-| **1. ソースコード実装** | `pst_to_md/*.py` 全 56 ファイルに HTTP/HTTPS/FTP/SMTP/IMAP/TCP/UDP 通信呼び出しはゼロ。`urllib.parse` はローカル文字列解析のみ。唯一の `socket` 参照は `duplicate_manager.py` の `socket.gethostname()`（ローカル排他ロックファイルの所有者ラベル取得用、ソケット生成・DNS 通信なし）。Outlook D&D はローカル COM IPC のみ |
+| **1. ソースコード実装** | `pst_to_md/*.py` 全 56 ファイルに HTTP/HTTPS/FTP/SMTP/IMAP/TCP/UDP 通信呼び出しはゼロ。`urllib.parse` はローカル文字列解析のみ。唯一の `socket` 参照は `duplicate_manager.py` の `socket.gethostname()`（ローカル排他ロックファイルの所有者ラベル取得用、ソケット生成・DNS 通信なし）。Outlook D&D はローカル COM IPC のみ。以前の ZIP 販売版向けのライセンス確認モジュール（`mr_license.py`）がコードに残っていますが、Microsoft Store 版・体験版では動作せず、通信もしません |
 | **2. CI 自動 AST 静的監査** | `scripts/run_security_and_compliance_checks.py` が全 Python ファイルの抽象構文木（AST）を検査し、`requests`, `httpx`, `aiohttp`, `urllib.request`, `urllib3`, `http.client`, `ftplib`, `smtplib`, `poplib`, `imaplib`, `telnetlib`, `paramiko`, `socket.socket()`, `create_connection()`, `getaddrinfo()`, `eval`/`exec`, `subprocess(shell=True)`, 非安全 `yaml.load()` の混入を CI で自動遮断 |
 | **3. 配布バイナリの物理除去** | `pst_to_md.spec` が `ssl`, `_ssl`, `http*`, `urllib.request`, `webbrowser`, `huggingface_hub`, `httpx`, `requests`, `urllib3` を除外し、配布物から `libssl-3.dll`・`_ssl.pyd` を物理削除（`libcrypto` のみ `hashlib` / SHA-256 用に保持）。Microsoft Store MSIX マニフェストにも `internetClient` 権限を要求しない |
 
@@ -170,10 +170,10 @@ MarkdownReady-Email v3.5.5 (CPython 3.13.15 / PyInstaller one-dir / Win11 x64)
 ## 7. ビルド・CI 検証・改ざん検証・保存先
 
 - **自動品質ゲート（CI）**：GitHub Actions（Windows x64 / Python 3.13）にて、`pytest`（66 テストファイル・624 テスト関数）、`pip-audit`、`ruff`、`bandit`、`detect-secrets`、オフライン AST 静的監査、SBOM・ライセンス整合チェック、EXE ビルド＋スモークテストを実行しています。
-- **エディション構造**：製品版と無料体験版（Trial、先頭 30 通上限）は同一エンジン・同一 NER モデルを同梱し、エントリポイントの上限設定のみ異なります（両版とも GUI EXE + CLI EXE を収録、約 262 MiB ZIP / 301 ファイル）。
+- **エディション構造**：製品版と無料体験版（Trial、先頭 30 通上限）は同一エンジン・同一 NER モデルを同梱し、エントリポイントの上限設定のみ異なります（両版とも GUI EXE + CLI EXE を収録。体験版 ZIP は約 264 MB）。
 - **コード署名と完全性検証**：
-  - ポータブル ZIP 版 EXE は現時点で **未署名** のため、初回起動時に SmartScreen 警告が表示されます。同梱の `SHA256SUMS.txt`（全 301 ファイル記録）および配布ページの ZIP SHA-256 ハッシュ照合により改ざんがないことを確認できます。
-  - Microsoft Store MSIX 版は Store 提出時に Microsoft による署名が付与されます。
+  - Microsoft Store 版は Microsoft により署名されます。
+  - BOOTH で配布する体験版の ZIP は **未署名** のため、初回起動時に SmartScreen 警告が表示されます。同梱の `SHA256SUMS.txt` と、BOOTH の商品ページに記載の SHA-256 で、改ざんがないことを確認できます。
 - **ローカルデータ保存先とレジストリ**：
   - アプリケーション本体は Windows レジストリへ**一切読み書きしません**（`winreg` 呼び出しゼロ）。
   - 設定：`%LOCALAPPDATA%\MarkdownReady-Email\settings.json`
@@ -193,11 +193,3 @@ MarkdownReady-Email v3.5.5 (CPython 3.13.15 / PyInstaller one-dir / Win11 x64)
 | **自動匿名化の限界** | 4 層＋ローカル NER によるベストエフォート検出（文脈未出現の略称社名等は見逃す可能性あり）。判定は同じルール検出器を再適用するため、ルールが見逃す形式は判定でも見逃す | Upload Readiness Gate の結果を確認し、最終的な外部アップロード判断はユーザーが行ってください |
 | **NAS / OneDrive 出力先** | ネットワークドライブや同期フォルダー直接出力は非推奨（自動警告） | SQLite ロック・原子リネーム・意図しないクラウド同期を防ぐため、ローカル SSD/HDD へ出力してください |
 | **二段階ナレッジ蒸留の推奨** | 本アプリは「原本情報の忠実かつ安全な Markdown 抽出」に責務を限定 | 変換後の Markdown（2 MiB 分割単位）を LLM に渡し、意思決定ログや FAQ へ二次蒸留するワークフローを推奨します |
-
-## 付録: ライセンス認証（Gumroad で販売する ZIP 製品版のみ）
-
-- Gumroad で購入した ZIP 製品版は、初回起動時にライセンスキーを入力して認証します。1 つのキーで使える PC は 2 台までです（セット商品のキーは PC 単位で数え、同じ PC で複数のアプリを認証しても 1 台です）。
-- 通信するのは、認証の時と、その後およそ 30 日ごとの再確認の時だけです。送信先は `https://api.gumroad.com/v2/licenses/verify`、送る内容はライセンスキー・製品 ID・台数を数えるかどうかだけで、ファイルやその内容、ファイル名、利用状況は送りません。
-- 再確認で通信できない時も、そのまま使い続けられます。返金・取り消しされたキーは、再確認で検出した次の起動から使えなくなります。
-- 認証記録（ライセンスキー・ハッシュ化した PC の ID・改ざん検知用の署名）は `%LOCALAPPDATA%\MarkdownReady\Licenses\` に保存します。フォルダーを他の PC へコピーしても認証は引き継がれません。
-- Microsoft Store 版・体験版・無料版は、この認証も通信も行いません。
