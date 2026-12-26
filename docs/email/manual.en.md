@@ -6,7 +6,7 @@ title: MarkdownReady-Email User Manual
 
 **Convert Outlook and Thunderbird mail into AI-ready Markdown on Windows**
 
-<small>Version: v3.5.8 ・ Updated: 2026-12-24</small>
+<small>Version: v3.6.0 ・ Updated: 2026-12-26</small>
 
 ## 1. Introduction
 
@@ -193,6 +193,10 @@ Choose it in the main window or in the conversion settings.
 - Because the same person or company always gets the same pseudonym, the AI can still follow who asked whom to do what.
 - No table linking pseudonyms to real names is saved. To keep numbers consistent when you convert again into the same output folder, `_reports\.pseudonym_vault.sqlite` stores **only salted HMAC-SHA256 hashes**.
 - Japanese surnames written without an honorific are also hidden by matching them against the sender, recipients and signature (3.5.8 and later). A surname can stay readable if the name appears in none of those places. Add names that must always be hidden to the custom dictionary.
+- People named in the From, To and Cc lines of quoted mails are hidden in every message of the conversion, including messages that come before the name first appears (3.6.0 and later). Learned names are never saved to disk.
+- Common Japanese surnames are hidden where the sentence clearly means a person, even if no header names them (3.6.0 and later).
+- Mail reference numbers such as `Ref:MSG…`, and numbers after labels such as "Ticket number", stay readable so that you can follow a case (3.6.0 and later).
+- Automatic name detection can miss names. Review the output before sharing it.
 - Honorifics, technical terms (Windows / AWS / Teams, …), code blocks and URLs are kept.
 
 ### Main settings
