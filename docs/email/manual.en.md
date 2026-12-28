@@ -6,7 +6,7 @@ title: MarkdownReady-Email User Manual
 
 **Convert Outlook and Thunderbird mail into AI-ready Markdown on Windows**
 
-<small>Version: v3.6.0 ・ Updated: 2026-12-26</small>
+<small>Version: v3.7.1 ・ Updated: 2026-12-29</small>
 
 ## 1. Introduction
 
@@ -55,7 +55,7 @@ Install the app from Microsoft Store and start **MarkdownReady-Email** from the 
 | Area | Description |
 |---|---|
 | Input | Mail files or folders to convert. Drag & drop them onto the window or use the browse button. You can also drag messages straight from Outlook or Thunderbird |
-| Output folder | Where the Markdown files are saved |
+| Output folder | Where the Markdown files are saved. The **Conversion settings** button is on the right (3.7.1 and later) |
 | Output mode & split size | How messages are grouped and the maximum size of one file |
 | Masking switch | Turns anonymization of personal and secret data on or off (ON at first use), sets the masking level (**Recommended** / **Strict**), and chooses **Replace** (pseudonyms) or **Redact** (blacked out, cannot be restored) |
 | Start conversion automatically on drop | ON (default): dropping starts conversion at once. OFF: items are only added to the input list; press **Start conversion** to convert them together |
@@ -107,9 +107,16 @@ The **Conversion settings** window has three tabs (**Output & Split**, **Cleanup
 
 ### Tab 1: Output & split
 
-Output mode, also writing per-thread files (with `both`), split size, duplicate skipping, threads that span months, and **Also save the original HTML** (default OFF).
+Output mode, also writing per-thread files (with `both`), split size, duplicate skipping, threads that span months, **Also save the original HTML** (default OFF), **Also save .txt files for Copilot agents** (default OFF), and attachment links.
 
 When original HTML is ON, an `_original.html` file that shows the original layout in a browser is saved for each message in the same `…_files` folder as the attachments, and a `[View original HTML]` link is added at the top of the Markdown. Scripts and forms are removed, and images on external servers are not loaded, to prevent read tracking.
+
+**Also save .txt files for Copilot agents** (3.7.1 and later) saves the converted Markdown as `.txt` in the `04_Copilot_Agent` folder as well. Upload the `.txt` files from this folder to your Microsoft 365 Copilot agent. An agent accepts up to 20 files, so messages are packed into as few files as possible. The Upload Readiness Gate and automatic masking cover these files too.
+
+Attachment links have two separate settings (3.7.1 and later):
+
+- **Standard: Link attachments in Markdown** (default ON): when OFF, attachments are still saved, but the attachment list shows names only.
+- **Cloud AI Safe: Separate linked Markdown for local use only** (default OFF): for each message with attachments, a Markdown copy with links is saved in `<output name>_attachments_local\_Linked_Mail`. It is meant for viewing on your own PC. Attachments are neither checked nor masked, so do not share this folder.
 
 ### Tab 2: Quotes, signatures & format
 
@@ -117,7 +124,7 @@ While masking is ON (the first-run default), signatures and disclaimers are set 
 
 | Item | Details |
 |---|---|
-| Duplicate quote cleanup | Only quotes whose original message is present in the same conversion and verified to match are removed. Full-width `＞` multi-level quotes are supported as well as `>`. Quotes whose original is not found are kept to avoid losing information; only the leading quote marks are removed to make them easier to read |
+| Duplicate quote cleanup | From 3.7.1, also applies to files with one message each. Only quotes whose original message is present in the same conversion and verified to match are removed. Full-width `＞` multi-level quotes are supported as well as `>`. Quotes whose original is not found are kept to avoid losing information; only the leading quote marks are removed to make them easier to read |
 | Signatures | Keep / Remove duplicates (keep the first one per sender) / Remove all. Paragraphs with technical information such as case numbers, IP addresses, paths or error logs are kept |
 | Disclaimers | Keep / Remove duplicates / Remove all for boilerplate such as external-mail warnings, `CONFIDENTIALITY NOTICE` and unsubscribe footers |
 | Link normalization | Simplifies `mailto:` links, restores Microsoft Safe Links to the original URL and removes tracking parameters such as `utm_*` and `fbclid` (automatic) |
@@ -274,6 +281,8 @@ Attachments are saved separately in `<output name>_attachments_local`, outside t
 |---|---|
 | `*.md` | Converted Markdown (monthly, per thread, per message or combined, depending on the mode) |
 | `…_files` folders | Attachments and, when enabled, `_original.html`. While masking is ON (the first-run default) they are saved inside `<output name>_attachments_local` |
+| `04_Copilot_Agent` folder | `.txt` files for Copilot agents (when enabled) |
+| `<output name>_attachments_local\_Linked_Mail` | Markdown copies with attachment links for local viewing (when enabled in Cloud AI Safe mode; do not share) |
 | `_reports/conversion_summary.txt` | Totals: input, converted, skipped on resume, duplicates skipped, excluded, failed, reconciliation (`unexplained_diff`) and confirmation that the source hash did not change |
 | `_reports/messages.csv`, `issues_only.csv`, `failed_items.csv` | Result and error reason for each message |
 | `_reports/item_audit.jsonl` | Audit record for each message |
@@ -284,6 +293,13 @@ Attachments are saved separately in `<output name>_attachments_local`, outside t
 
     When `unexplained_diff` in `conversion_summary.txt` is `0`, every input message is accounted for as converted, skipped, excluded or failed.
 
+
+!!! info
+
+    After updating to 3.7.1 or later, convert into a new, empty output folder. Continuing in a folder made by an earlier version can duplicate messages, and in Cloud AI Safe mode the Upload Readiness Gate reports that the output must not be uploaded. If the PC loses power during a conversion, also start again in a new, empty folder.
+
+
+Converting other messages of the same month into the same folder does not overwrite the earlier file. They are saved to a separate file such as `2026-01_2.md` (3.7.1 and later).
 
 ## 9. Command line (CLI)
 
@@ -321,6 +337,7 @@ MarkdownReady-Email-CLI.exe diagnostics --zip "C:\Out\diagnostics.zip"
 | `--custom-dict PATH` | Custom dictionary |
 | `--readiness-gate` / `--no-readiness-gate` | Run / skip the Upload Readiness Gate |
 | `--html-archive` / `--no-html-archive` | Save the original HTML |
+| `--copilot-agent-txt` / `--no-copilot-agent-txt` | Save `.txt` files for Copilot agents (3.7.1 and later) |
 
 When the gate result is `BLOCKED`, the CLI returns exit code `3` even if the conversion itself succeeded. Add `--help` to any command to see all options.
 
