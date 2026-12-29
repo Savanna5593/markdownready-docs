@@ -87,13 +87,13 @@ If the conversion is cancelled or the PC shuts down, unfinished temporary files 
 
 ## 5. Output modes and splitting
 
-| Mode | Output | Best for |
+| Mode | Output | Features |
 |---|---|---|
-| Monthly + Individual (`both`, default) | Monthly files and one file per message | Feeding AI and keeping per-message records at the same time |
-| Monthly (`monthly`) | One Markdown file per month | NotebookLM / ChatGPT / Copilot |
+| Monthly + Individual (`both`, default) | Monthly files and one file per message | Read in bulk or look up single messages |
+| Monthly (`monthly`) | One Markdown file per month | Few files, readable month by month |
 | Threads (`threads`) | One Markdown file per conversation | Following a case or inquiry from start to finish |
 | Case number or keyword (`cases`) | One Markdown file per number or keyword found in the subject (`01_Cases`) | Reading everything about a case in one file. Unmatched messages go into Other |
-| Individual (`individual`) | One file per message | Managing messages one by one in Obsidian |
+| Individual (`individual`) | One file per message | Managing messages one by one |
 | Combined (`combined`) | Everything in one file in date order (`Combined_YYYYMMDD_HHMMSS.md`) | Small to medium mailboxes |
 
 - **Split size**: 1 / 2 (default) / 3 / 5 / 10 / 20 MiB, no split, or custom. Files over the limit are split at message boundaries into `_part001`, `_part002`, … A single message that is larger than the limit is never cut.
@@ -164,7 +164,7 @@ In the GUI, safe defaults (manifest resume ON, SHA-256 verification ON, incremen
 
 ## 7. Cloud AI Safe mode
 
-A mode for mail you will upload to a cloud AI such as ChatGPT, Copilot or NotebookLM. It anonymizes personal data as well as secrets.
+A mode for mail you will upload to a cloud AI. It anonymizes personal data as well as secrets.
 
 - **First use**: it is already ON at the Recommended level. Nothing to set up.
 - **Updating from an earlier version**: your saved settings are kept. If masking is OFF, turn it on with the masking switch in the main window or in **Conversion settings → Secret detection → Enable Cloud AI Safe mode**.
