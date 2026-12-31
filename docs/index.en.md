@@ -45,7 +45,7 @@ Each app has a **User Manual** (how to use it) and a **Technical Whitepaper** (t
 
     [User Manual](archive/manual.md) · [Technical Whitepaper](archive/whitepaper.md) · [Get it from Microsoft Store](https://apps.microsoft.com/detail/9PMBX78R75ZX)
 
--   :material-shield-check: **MarkdownReady-Mask** <small>v1.0.0</small>
+-   :material-shield-check: **MarkdownReady-Mask** <small>v1.2.0</small>
 
     ---
 
